@@ -1,0 +1,15 @@
+export const boards = [
+  {"id":"pi4","name":"Raspberry Pi 4 B","pcbMm":[85,56,1.6]},
+  {"id":"zero","name":"Pi Zero 2 W","pcbMm":[65,30,1.6]},
+  {"id":"esp32","name":"ESP32 DevKitC V4","pcbMm":[48.26,27.94,1.6]},
+  {"id":"s3","name":"ESP32-S3 DevKitC-1","pcbMm":[56.4,25.4,1.6]},
+  {"id":"uno","name":"Arduino Uno R3","pcbMm":[68.6,53.4,1.6]},
+  {"id":"nano","name":"Arduino Nano","pcbMm":[45,18,1.6]},
+  {"id":"t18","name":"1.8″ TFT · 160×128","pcbMm":[56,34,1.6]},
+  {"id":"t20","name":"2.0″ IPS · 320×240","pcbMm":[59.2,35.5,1.6]},
+  {"id":"t28","name":"2.8″ Touch · 320×240","pcbMm":[81.3,62.5,1.6]},
+  {"id":"custom","name":"Custom PCB","pcbMm":[65,45,1.6]},
+  {"id":"es3c28p","name":"LCDWiki 2.8″ Touch","pcbMm":[50,86,1.6]},
+  {"id":"es3n28p","name":"LCDWiki 2.8″ Non-touch","pcbMm":[50,86,1.6]},
+  {"id":"hud","name":"HUD · CrowPanel 5″","pcbMm":[132,80.3,1.6]},
+]

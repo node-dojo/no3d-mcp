@@ -1,40 +1,53 @@
-# NO3D Components
+# NO3D MCP
 
-Public device models for enclosure design. Browse the [published catalog](catalog.json) or search the [available STEP files](sources.json). A device enters the catalog when someone requests it. The first source is [Adafruit CAD Parts](https://github.com/adafruit/Adafruit_CAD_Parts). Coverage currently focuses on microcontroller boards.
+Ask your agent to design a case for a board or lay out bins for a drawer. It returns an editable [NO3Dfinity](https://no3d.app) link. Open the 3D model, check clearances, adjust the design and export from your browser.
 
-## Request a board
+**[Get started at no3d.app/agents](https://no3d.app/agents)** · [Plain-text setup](https://no3d.app/agents/setup.md) · [Component library](LIBRARY.md)
 
-Find its ID in the source list, then open an issue with the exact title `Add adafruit-4884`, substituting your product ID. Leave the body blank. The title and GitHub account are public. Keep designs, photos, local files and project details private.
+> Use NO3D to make a desktop stand for my 5-inch CrowPanel with a lattice back and a bezel. Give me an editable link. Then try a solid back and keep both versions.
 
-A GitHub workflow fetches the published manufacturer model, derives the board dimensions and preview, then commits a device and catalog entry together. Duplicate requests keep the first record. Maintainers can also run the workflow with the `board` input. The importer accepts a known product ID. It does not read user attachments, custom URLs or a designer's enclosure.
+## Connect an agent
 
-## Use the files
+The public MCP server uses Streamable HTTP at `https://no3d.app/mcp`. No API key is needed. Connect it once, then ask for a design. For desktop apps that support remote MCP, add the URL as a custom connector. [Setup by client](https://no3d.app/agents#connect).
 
-Read `catalog.json` at a Git revision and fetch `devices/<id>.json` at the same revision. Pin the record with your design to reproduce it offline. Each record includes the upstream commit, source URL, SHA-256 digest, CAD notice and model.
+### Codex
 
-- All distances are millimetres. The origin is at the centre of the rectangular PCB footprint on its underside. +Z points toward the component side.
-- `w`, `d` and `t` describe the PCB. `h` is the maximum Z above its underside. `below` covers components behind it. Bounds are derived from the dominant PCB solid.
-- Circular cutouts give candidate mounting positions and diameters. The smallest matching diameter supplies the common bore. Port tuples give label, edge, centre along edge, width, height, estimated clearance, connector type and bottom Z. USB and JST openings use estimates from named STEP bodies.
-- The preview represents the actual tessellated CAD assembly. Decode `mesh.data` as base64 and inflate raw DEFLATE. Read signed little-endian 16-bit XYZ triangle vertices at 0.01 mm per unit. Each consecutive group gives RGB and vertex count.
-- Profiles are drafts. Check the board revision, holes, component clearance, connector openings, cable paths and printed fit. Unrecognized connectors need manual placement.
+```sh
+codex mcp add no3d-public --url https://no3d.app/mcp
+```
 
-## Local development
+### Claude Code
 
-Use Node 24. `npm ci --ignore-scripts` installs the STEP reader. `npm test` includes one real download. Run `node scripts/import.js adafruit-4884` and `node scripts/catalog.js` to create an entry locally. `npm run refresh` refreshes the source index for review without modifying any published device.
+```sh
+claude mcp add --transport http no3d-public https://no3d.app/mcp
+```
 
-Upstream Adafruit CAD data and derivatives retain the [Adafruit MIT notice](NOTICE). This repository contains the component importer and public model data. The enclosure application and users’ design files live separately.
+### Local stdio with Node.js 24+
 
-## Components and hardware
+```sh
+git clone https://github.com/node-dojo/no3d-mcp.git
+cd no3d-mcp
+npm ci
+npm test
+```
 
-[Component history](parts/) · [Searchable STEP sources](part-sources.json) · [Revision format](parts/README.md)
+Set the client command to `node` and its single argument to the absolute path of `bin/no3d-mcp.js` in that checkout. The local server constructs links offline. Open them online to render and export. No npm registry release is required.
 
-The broader component index covers all STEP files in the pinned upstream tree. Use `findParts("mini oval speaker")` to disambiguate variants. Use `buildPart("adafruit-3923")` to download a source model, measure the complete envelope and render a centred triangle mesh. In this format, divide coordinates by `mesh.scale` when present or by 100 otherwise. Use `build` for a primary PCB and `buildPart` for a placed accessory.
+## Tools
 
-A supplier drawing can also describe an arbitrary component, connector or piece of hardware as a dimensioned envelope. Signed-in maintainers can publish records and corrections through the local component tools. Published dimensions describe the reusable item. Placement, print tolerances and design edits remain with the design. Use the separate numeric revision for each published part. The original [PCB catalog](catalog.json) remains readable by existing clients.
+| Tool | Result |
+| --- | --- |
+| `list_boards` | Supported enclosure IDs and PCB dimensions in mm |
+| `create_enclosure` | Editable case link with board, front, back, mounting, clearance and lattice settings |
+| `create_bins` | Editable bin layout from drawer dimensions, wall height, spacing and seed |
+| `inspect_design` | Starting parameters encoded in a link |
+| `update_design` | Another link with specific changes, preserving the original |
+| `search_components` | Hardware records, dimensions and manufacturer STEP references in this release |
 
-For a STEP file obtained separately, call `measureStep(bytes)`. It returns a complete centred preview, source digest and bounding dimensions. The function reads bytes in memory. The caller controls local storage. Record a source URL and public dimensions separately from any private model.
+Always share the full URL including the fragment. Later edits live in the browser. Download the design to preserve a complete copy. Tool results report adjustments to the editor's parameter ranges. Verify the board revision, connector openings and fit before printing.
 
-## Examples
+## Component library
 
-- [Mini oval speaker, revision 1](parts/adafruit-3923/1.json) records the full CAD envelope. [Revision 2](parts/adafruit-3923/2.json) adds body measurements, lead length, mass and connector pitch from the [manufacturer](https://www.adafruit.com/product/3923). Dimensions follow the model axes.
-- [M3 × 8 socket head screw](parts/din-912-m3x8/1.json) records the head, shank and nominal pitch. The overall height includes the head.
+The [library](LIBRARY.md) supports the tools with manufacturer references, derived board models and versioned corrections. A catalog record alone does not add a fitted editor preset. Use `list_boards` for supported presets. See [component revisions](parts/README.md) for the correction format.
+
+Public MCP tools have read-only access to the packaged data. They never publish a design or submit a library change. Shared additions use the [public contribution workflow](LIBRARY.md#request-a-board). Send only the parameters needed for the design to the hosted service. People with a link can see those parameters.

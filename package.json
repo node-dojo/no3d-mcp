@@ -1,6 +1,6 @@
 {
   "name": "no3d-mcp",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Create and revise editable NO3D enclosures and bin layouts with MCP.",
   "type": "module",
   "exports": {
@@ -21,7 +21,8 @@
     "boards.js",
     "catalog.json",
     "parts",
-    "LIBRARY.md"
+    "LIBRARY.md",
+    "library.js"
   ],
   "scripts": {
     "refresh": "node scripts/sources.js && node scripts/parts.js",

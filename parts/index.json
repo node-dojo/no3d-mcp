@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "adafruit-3923",
+      "name": "Adafruit Mini Oval Speaker",
+      "category": "speaker",
+      "revision": 2,
+      "sizeMm": [
+        19.9,
+        32.472,
+        6.499
+      ],
+      "spec": {
+        "bodyMm": [
+          20,
+          30,
+          5
+        ],
+        "leadLengthMm": 30,
+        "massG": 3,
+        "pitchMm": 1.25
+      }
+    },
+    {
+      "id": "din-912-m3x8",
+      "name": "M3 × 8 socket head screw · DIN 912",
+      "category": "hardware",
+      "revision": 1,
+      "sizeMm": [
+        5.5,
+        5.5,
+        11
+      ],
+      "spec": {
+        "diameterMm": 3,
+        "headHeightMm": 3,
+        "pitchMm": 0.5,
+        "lengthMm": 8
+      }
+    }
+  ]
+}

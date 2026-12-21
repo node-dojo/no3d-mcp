@@ -1,5 +1,7 @@
 # NO3D Components
 
+[NO3D MCP](README.md) uses this library to look up hardware. The [component index](parts/index.json) tracks the highest numeric revision of each published part. A GitHub workflow refreshes it after a part changes on main. To rebuild it from the repository root, run `node scripts/parts-index.js`.
+
 Public device models for enclosure design. Browse the [published catalog](catalog.json) or search the [available STEP files](sources.json). A device enters the catalog when someone requests it. The first source is [Adafruit CAD Parts](https://github.com/adafruit/Adafruit_CAD_Parts). Coverage currently focuses on microcontroller boards.
 
 ## Request a board

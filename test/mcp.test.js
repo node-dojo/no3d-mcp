@@ -47,3 +47,31 @@ test('stateless HTTP editor round trip', async t => {
   assert.equal((await fetch(url)).status,405)
   assert.equal((await fetch(url,{method:'POST',headers:{origin:'https://invalid.example'}})).status,403)
 })
+
+test('hosted library picks up new revisions and keeps its cache when GitHub is down', async () => {
+  const {hostedLibrary} = await import('../library.js')
+  let time = 1000, calls = 0, revision = 1
+  const library = hostedLibrary(async url => {
+    calls++
+    if (!revision) throw Error('offline')
+    const items = url.endsWith('/parts/index.json')
+      ? [{id:'test-part',name:'Test',revision,category:'hardware',sizeMm:[12,4,8]}] : []
+    return Response.json({schema:1,items})
+  }, () => time)
+  const [first, other] = await Promise.all([library(), library()])
+  assert.equal(calls,2)
+  assert.equal(first,other)
+  assert.equal(first.source,'github')
+  assert.equal(first.components.find(c => c.id === 'test-part').revision,1)
+  revision++
+  time += 300001
+  const updated = await library()
+  assert.equal(updated.components.find(c => c.id === 'test-part').revision,2)
+  revision = 0
+  time += 300001
+  const stale = await library()
+  assert.equal(stale.source,'cached')
+  assert.equal(stale.components,updated.components)
+  const cold = hostedLibrary(async () => { throw Error('offline') })
+  assert.equal((await cold()).source,'bundled')
+})

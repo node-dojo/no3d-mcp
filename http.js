@@ -1,6 +1,8 @@
 import { NodeStreamableHTTPServerTransport } from '@modelcontextprotocol/node'
 import { createServer } from './mcp.js'
+import { hostedLibrary } from './library.js'
 
+const library = hostedLibrary()
 const origins = new Set(['https://no3d.app', 'https://chatgpt.com', 'https://claude.ai'])
 
 export default async function handleMcp(req, res) {
@@ -18,7 +20,7 @@ export default async function handleMcp(req, res) {
     sessionIdGenerator: undefined,
     enableJsonResponse: true,
   })
-  const server = createServer()
+  const server = createServer(library)
   res.once('close', () => { void server.close() })
   await server.connect(transport)
   await transport.handleRequest(req, res, req.body)

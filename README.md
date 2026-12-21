@@ -42,7 +42,7 @@ Set the client command to `node` and its single argument to the absolute path of
 | `create_bins` | Editable bin layout from drawer dimensions, wall height, spacing and seed |
 | `inspect_design` | Starting parameters encoded in a link |
 | `update_design` | Another link with specific changes, preserving the original |
-| `search_components` | Hardware records, dimensions and manufacturer STEP references in this release |
+| `search_components` | Hardware records, dimensions and manufacturer STEP references and the data source |
 
 Always share the full URL including the fragment. Later edits live in the browser. Download the design to preserve a complete copy. Tool results report adjustments to the editor's parameter ranges. Verify the board revision, connector openings and fit before printing.
 
@@ -50,4 +50,6 @@ Always share the full URL including the fragment. Later edits live in the browse
 
 The [library](LIBRARY.md) supports the tools with manufacturer references, derived board models and versioned corrections. A catalog record alone does not add a fitted editor preset. Use `list_boards` for supported presets. See [component revisions](parts/README.md) for the correction format.
 
-Public MCP tools have read-only access to the packaged data. They never publish a design or submit a library change. Shared additions use the [public contribution workflow](LIBRARY.md#request-a-board). Send only the parameters needed for the design to the hosted service. People with a link can see those parameters.
+Hosted search refreshes the public [board](catalog.json) and [component](parts/index.json) indexes at five-minute intervals on demand. Searches run on the server. No query or design goes to GitHub. Check the returned source (`github`, `cached` or `bundled`) if a recent correction is missing. Local stdio uses the bundled snapshot. Pull the latest changes to update it.
+
+The six public tools never publish a design or submit a library change. Shared additions use the [public contribution workflow](LIBRARY.md#request-a-board). Send only the parameters needed for the design to the hosted service. People with a link can see those parameters.

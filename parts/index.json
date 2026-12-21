@@ -110,6 +110,20 @@
         "pitchMm": 0.5,
         "lengthMm": 8
       }
+    },
+    {
+      "id": "panasonic-cr2032",
+      "name": "Panasonic CR2032 lithium coin cell",
+      "category": "battery",
+      "revision": 1,
+      "sizeMm": [
+        20,
+        20,
+        3.2
+      ],
+      "spec": {
+        "diameterMm": 20
+      }
     }
   ]
 }

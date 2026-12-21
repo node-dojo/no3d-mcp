@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "Panasonic CR2032 lithium coin cell",
+  "category": "battery",
+  "sizeMm": [
+    20,
+    20,
+    3.2
+  ],
+  "shape": "cylinder",
+  "spec": {
+    "diameterMm": 20
+  },
+  "id": "panasonic-cr2032",
+  "revision": 1,
+  "source": "https://energy.panasonic.com/content/dam/panasonic-energy/master/pdf/en/datasheet/lithium/CR2032_Datasheet_EN.pdf"
+}

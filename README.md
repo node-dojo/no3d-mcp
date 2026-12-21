@@ -66,7 +66,7 @@ A workspace owner may need to add the connector for your team. [Claude connector
 1. In ChatGPT on the web, open **Plugins → + → Add custom MCP server**.
 2. Use **NO3D** for the name and **Design editable enclosures and drawer organizers** for the description.
 3. Enter `https://no3d.app/mcp` as the public endpoint and select no authentication.
-4. Review the connection, create the plugin and check the six tools below.
+4. Review the connection, create the plugin and check the tools below.
 
 Custom servers depend on your account and workspace permissions. [ChatGPT connection guide ↗](https://developers.openai.com/apps-sdk/deploy/connect-chatgpt)
 
@@ -145,6 +145,9 @@ The drawer fits 8 × 5 cells on a 42 mm grid. Select the 3 × 3 bin at the front
 | --- | --- | --- |
 | Find a board the editor can fit | `list_boards` | Preset IDs and PCB dimensions in mm |
 | Look up a connector, board or fastener | `search_components` | Matching hardware, model references and published measurements where available |
+| Inspect a part or a prior revision | `get_component` | Dimensions, source and publication status |
+| Add missing hardware | `source_component` | A measured STEP model, standard fastener or a part from a supplier drawing |
+| Correct shared measurements | `correct_component` | A new revision and an optional revised design link |
 | Make a case or stand | `create_enclosure` | An editable link with board, cover, placement and clearance settings |
 | Organize a drawer | `create_bins` | A link with drawer dimensions, bin wall height, spacing and layout seed |
 | Read an existing link | `inspect_design` | The starting parameters encoded in the URL |
@@ -160,11 +163,15 @@ The drawer fits 8 × 5 cells on a 42 mm grid. Select the 3 × 3 bin at the front
 
 ## Component library
 
-Use `list_boards` for enclosure presets. Use `search_components` for the wider [component library](LIBRARY.md). A matching STEP file can help you check dimensions even when the editor has no fitted preset for that part.
+Ask for a board from `list_boards`, then add hardware from the [library](LIBRARY.md). The server can measure indexed manufacturer STEP models and look up common DIN fasteners. For an unlisted part, your agent can use a supplier drawing to supply the dimensions and a public reference.
 
-Hosted search checks the published board and hardware indexes on demand and caches results for five minutes. The local server uses the snapshot in your checkout. To improve the library, [request an indexed board](LIBRARY.md#request-a-board) or [document a hardware correction](parts/README.md).
+> Fit a 5-inch CrowPanel, add the Adafruit 3923 speaker behind the board, and make a rear sound opening. Check the fit and give me the link.
 
-**Privacy** · The hosted service receives the arguments your client sends. Search queries stay out of GitHub. The six public tools never post designs or write to the repository. Anyone with a design URL can read its parameters.
+Open **Edit assembly** to arrange parts, check clearance and change openings. A design keeps the dimensions of the specific revisions you used. Ask for an updated link when you want a newer revision.
+
+**Public contributions** · Sourcing or placing public hardware automatically contributes reusable facts. Corrections append a revision. The shared queue feeds GitHub in batches. Look for `queued`, `published`, or `design-only` in the tool result. Treat community measurements as unverified until you check the original drawing.
+
+**Privacy** · Use `share: false` for private measurements. Keep private files, links, project names and credentials out of part fields. The hosted service receives your tool arguments. The queue and repository receive only public component data, including its source. Placement and fit settings stay in the design link, visible to anyone with that link.
 
 ## Local stdio with Node.js 24+
 
@@ -201,7 +208,7 @@ Replace the path with the absolute path to your checkout. If your client cannot 
 
 </details>
 
-The local tools can build links offline. You need internet access to open the editor and run the manufacturer CAD tests. To update a clean checkout, run `git pull --ff-only` and `npm ci`, then restart the server.
+The local tools can build preset links offline. Sourcing, shared records and publication use the network. You need internet access to open the editor and run the manufacturer CAD tests. To update a clean checkout, run `git pull --ff-only` and `npm ci`, then restart the server.
 
 ## Troubleshooting
 

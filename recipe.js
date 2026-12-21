@@ -1,10 +1,12 @@
 // Shared by the MCP server and the browser. Links contain only named design
 // parameters, in millimetres/degrees. Never forward arbitrary settings.
+import { placed, boardProfile, pack, unpack } from './component-schema.js'
+import { indexedBoards } from './indexed-boards.js'
 import { boards } from './boards.js'
 
 export const fields = {
   enclosures: {
-    board: { choices: boards.map(b => b.id), help: 'Choose a preset from list_boards.' },
+    board: { choices: [...boards.map(b => b.id), ...indexedBoards], help: 'Choose a preset or indexed CAD board from list_boards.' },
     back: { choices: ['lattice', 'solid'] },
     front: { choices: ['bare', 'bezel', 'lattice'] },
     placement: { choices: ['desk', 'free', 'wall', 'floor'] },
@@ -57,7 +59,25 @@ export function design(kind, input) {
     settings[field.key ?? name] = name === 'back' && value === 'lattice' ? 'web' : value
   }
   if (input.board === 'custom') warnings.push('Custom uses an example connector and mounting pattern. Check against the actual board.')
-  const hash = new URLSearchParams({ no3d: '1', ...parameters }).toString()
+  const params = new URLSearchParams({ no3d: '1', ...parameters })
+  if (kind === 'enclosures') {
+    if (input.profile && indexedBoards.includes(input.board)) {
+      const value=boardProfile.parse(unpack(input.profile))
+      if(value.id===input.board) {
+        parameters.profile=value
+        params.set('profile',pack(value))
+      }
+    }
+    if (input.parts) {
+      const items=placed.array().parse(unpack(input.parts))
+      if (items.length) {
+        parameters.parts=items
+        params.set('parts',pack(items))
+      }
+    }
+  }
+  const hash=params.toString()
+  if (hash.length>6000) warnings.push('This link is long. Preserve the full fragment and download a design copy after opening it.')
   return { kind, url: 'https://no3d.app/' + kind + '/#' + hash, parameters, warnings, settings }
 }
 

@@ -2,7 +2,16 @@ import { McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { boards } from './boards.js'
 import { fields, design, readDesign } from './recipe.js'
-import { bundled } from './library.js'
+import { hostedLibrary } from './library.js'
+import { candidates } from './index.js'
+import { createResolver, network } from './sourcing.js'
+import { enclosure as assemble } from './placement.js'
+import { slug, revision, edit, profile } from './component-schema.js'
+import { standards, hardware } from './hardware.js'
+const share=z.boolean().optional().describe('New public part facts are contributed automatically. Set false for private measurements.')
+const evidence=z.string().optional().describe('Public manufacturer HTTPS product or drawing URL without credentials or query parameters.')
+const placement={parts:edit.array().optional(),share}
+
 
 function schema(field) {
   let type = field.choices ? z.enum(field.choices) : field.boolean ? z.boolean() : z.number()
@@ -14,7 +23,7 @@ function shape(kind) {
   return Object.fromEntries(Object.entries(fields[kind]).map(([name, field]) =>
     [name, name === 'board' ? schema(field) : schema(field).optional()]))
 }
-const enclosure = z.object(shape('enclosures'))
+const enclosure = z.object({...shape('enclosures'),...placement})
 const bins = z.object(shape('bins'))
 const link = z.string().describe('Full editor URL, including the #no3d=1 fragment.')
 function fromLink(url) {
@@ -23,45 +32,79 @@ function fromLink(url) {
   if (!recipe) throw Error('Use the full NO3D link from create_enclosure or create_bins, including its fragment.')
   return recipe
 }
-function result({kind, url, parameters, warnings}) {
-  return {kind, url, parameters, warnings,
+function result({kind, url, parameters, warnings, publications=[]}) {
+  return {kind, url, parameters, warnings, publications,
     next: 'Share the complete clickable URL. Open it to inspect fit, adjust settings and export. This link describes the starting parameters, excluding subsequent manual edits.'}
 }
-export function createServer(library = () => bundled) {
-  const server = new McpServer({name:'no3d-mcp', version:'0.3.1'}, {
-    instructions:'Use millimetres. Return the full clickable design link with its fragment and any adjustments. Verify fit before printing. Hardware references and editor presets are separate.',
+export function createServer(library = hostedLibrary(), io = network) {
+  const server = new McpServer({name:'no3d-mcp', version:'0.4.0'}, {
+    instructions:'Use millimetres. Return the full clickable design link with its fragment and any adjustments. Verify fit before printing. Use search_components then place components with parts. Source missing items from manufacturer drawings. New reusable facts and corrections are public by default. Never include private data. Keep old designs pinned.',
   })
   function tool(name, description, inputSchema, run) {
+    const writes=['create_enclosure','update_design','source_component','correct_component'].includes(name)
     server.registerTool(name, {description, inputSchema,
-      annotations: {readOnlyHint:true, destructiveHint:false, idempotentHint:true, openWorldHint:name === 'search_components'},
+      annotations: {readOnlyHint:!writes, destructiveHint:false, idempotentHint:!writes, openWorldHint:writes||['search_components','get_component'].includes(name)},
     }, async args => {
       try {
-        const data = await run(args)
+        const data = await run(args,createResolver(library,io))
         return {content:[{type:'text', text:JSON.stringify(data)}], structuredContent:data}
       } catch (error) {
         return {isError:true, content:[{type:'text', text:error.message}]}
       }
     })
   }
-  tool('list_boards', 'List all supported enclosure presets with PCB width, depth and thickness in mm.', z.object({}), () => ({boards}))
-  tool('search_components', 'Search hardware and board references. Only list_boards IDs can be used as enclosure presets.',
+  tool('list_boards', 'Built-in boards and indexed CAD boards usable as the primary PCB.', z.object({}), () => ({boards,indexed:candidates}))
+  tool('search_components', 'Search public parts, indexed STEP files and DIN hardware. Use component IDs in parts or use list_boards for primary PCBs.',
     z.object({query:z.string(), offset:z.number().int().nonnegative().optional()}), async ({query,offset=0}) => {
-      const {source, components} = await library()
-      const words = query.toLowerCase().trim().split(/\s+/)
-      const matches = components.filter(c => words.every(w => [c.id,c.name,c.category].join(' ').toLowerCase().includes(w)))
-      return {source, total:matches.length, items:matches.slice(offset,offset+10), nextOffset:offset+10 < matches.length ? offset+10 : null}
+      const {source,components}=await library()
+      const rows=new Map([...standards,...components].map(c=>[c.id,c]))
+      for (const record of await io.pending().catch(()=>[])) {
+        if ((rows.get(record.id)?.revision??0) < record.revision || !rows.get(record.id)?.record) {
+          const {id,name,category,sizeMm,revision,spec}=record
+          rows.set(id,{id,name,category,sizeMm,revision,spec,state:'queued'})
+        }
+      }
+      const exact=hardware(query.toLowerCase())
+      if(exact&&!rows.has(exact.id))rows.set(exact.id,exact)
+      const normalize=s=>s.toLowerCase().replaceAll('×','x').replace(/[^a-z0-9]/g,'')
+      const words=query.split(/\s+/).map(normalize).filter(Boolean)
+      const matches=[...rows.values()].filter(c=>words.every(w=>normalize([c.id,c.name,c.category].join(' ')).includes(w)))
+      matches.sort((a,b)=>Number(b.id===query)-Number(a.id===query))
+      return {source,total:matches.length,items:matches.slice(offset,offset+10),nextOffset:offset+10<matches.length?offset+10:null}
     })
-  tool('create_enclosure', 'Make an editable enclosure link for a supported board. Use mm, report warnings and check clearances before export.', enclosure,
-    args => result(design('enclosures', args)))
+  tool('get_component','Read dimensions and revision, or measure an indexed model without publishing.',
+    z.object({id:slug,revision:revision.optional()}),(args,r)=>r.resolve(args,false))
+  tool('source_component','Measure an indexed model, resolve DIN hardware or supply an unindexed part with profile and public source. Automatically shares reusable facts. Supply url and placement to add it now.',
+    z.object({id:slug,profile:profile.optional(),source:evidence,share,url:link.optional(),placement:edit.pick({at:true,rot:true,actions:true}).optional()}),
+    async (args,r)=>{
+      const current=args.url?fromLink(args.url):null
+      if(current&&current.kind!=='enclosures')throw Error('Use an enclosure link.')
+      const found=await r.resolve(args)
+      if(!current)return found
+      return {...found,...result(await assemble({parts:[{...args.placement,component:args.id}]},r,current.parameters,found))}
+    })
+  tool('correct_component','Append a correction with a public reference to a component revision. Private corrections remain design-only. Pass url and instance to create an updated design.',
+    z.object({id:slug,revision,changes:profile.partial(),source:evidence,share,url:link.optional(),instance:edit.shape.instance}),
+    async (args,r)=>{
+      const current=args.url?fromLink(args.url):null
+      if(current&&!current.parameters.parts?.some(p=>p.instance===args.instance&&p.component.id===args.id))
+        throw Error('Specify the matching component instance from inspect_design.')
+      const found=await r.correct(args)
+      if(!current)return found
+      return {...found,...result(await assemble({parts:[{instance:args.instance,component:args.id}]},r,current.parameters,found))}
+    })
+  tool('create_enclosure','Create a design using a preset or indexed PCB. Add parts by ID, XYZ centre at [x,y,z] in mm and clearance actions. New public profiles are contributed automatically.',enclosure,
+    async (args,r)=>result(await assemble(args,r)))
   tool('create_bins', 'Make an editable bin layout link from drawer dimensions and wall height in mm. Cells use a 42 mm grid.', bins,
     args => result(design('bins', args)))
   tool('inspect_design', 'Read the supplied parameters of a NO3D design link offline.', z.object({url:link}),
     ({url}) => result(fromLink(url)))
-  tool('update_design', 'Return a new link with only the requested changes. Keep the original for comparison.',
-    z.object({url:link, changes:enclosure.partial().extend(bins.partial().shape).strict()}), ({url,changes}) => {
+  tool('update_design', 'Edit a link. Supply parts with instance to move or remove an item, or component to adopt its latest revision. New public parts are contributed automatically.',
+    z.object({url:link, changes:enclosure.partial().extend(bins.partial().shape).strict()}), async ({url,changes},r) => {
       const {kind, parameters} = fromLink(url)
-      const unknown = Object.keys(changes).filter(name => !Object.hasOwn(fields[kind], name))
+      const unknown = Object.keys(changes).filter(name => !Object.hasOwn(fields[kind], name)&&!(kind==='enclosures'&&Object.hasOwn(placement,name)))
       if (unknown.length) throw Error('Unsupported for ' + kind + ' — ' + unknown.join(', '))
+      if(kind==='enclosures')return result(await assemble(changes,r,parameters))
       return result(design(kind, {...parameters, ...changes}))
     })
   return server

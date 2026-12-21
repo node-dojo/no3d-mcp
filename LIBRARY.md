@@ -4,6 +4,10 @@
 
 Public device models for enclosure design. Browse the [published catalog](catalog.json) or search the [available STEP files](sources.json). A device enters the catalog when someone requests it. The first source is [Adafruit CAD Parts](https://github.com/adafruit/Adafruit_CAD_Parts). Coverage currently focuses on microcontroller boards.
 
+## Automatic contributions
+
+Both the public server and its local stdio client support [source, placement and correction tools](docs/tools.md#add-hardware-and-share-corrections). The publisher reads only component records and appends numbered JSON files on GitHub. Manufacturer CAD comes from the pinned index. The [publish workflow](.github/workflows/contributions.yml) runs on a schedule. Existing records are immutable. Published dimensions are community contributions and may need verification.
+
 ## Request a board
 
 Find its ID in the source list, then open an issue with the exact title `Add adafruit-4884`, substituting your product ID. Leave the body blank. The title and GitHub account are public. Keep designs, photos, local files and project details private.

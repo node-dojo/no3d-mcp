@@ -12,7 +12,7 @@ Dimensions are millimetres. Tilt is in degrees. Supply numbers without units. Th
 {"name":"list_boards","arguments":{}}
 ```
 
-Match the hardware revision to a returned `boards[]` entry. Each entry gives an `id`, a name and `pcbMm` in width, depth, thickness order. For example, the CrowPanel 5″ uses `hud` and measures **132 × 80.3 × 1.6 mm** at the PCB. The finished case needs more room.
+Use `boards[]` for stock presets or `indexed[]` for boards measured on demand from manufacturer CAD. Each entry gives an `id`, a name and `pcbMm` in width, depth, thickness order. For example, the CrowPanel 5″ uses `hud` and measures **132 × 80.3 × 1.6 mm** at the PCB. The finished case needs more room.
 
 | Board family | Preset IDs |
 | --- | --- |
@@ -30,7 +30,7 @@ Match the hardware revision to a returned `boards[]` entry. Each entry gives an 
 
 Search by keywords, part number or category. `query` is required. Each page has up to ten `items`. Use `nextOffset` as the next `offset` until it is null. A record can include a STEP reference, measured dimensions, a drawing or a numbered revision. Confirm the source and units before using those dimensions.
 
-**A search hit alone does not establish fit.** Only IDs from `list_boards` are accepted by `create_enclosure`. If you cannot identify the exact board, ask for a revision or measurements. Do not quietly substitute a similar preset.
+**A search hit alone does not establish fit.** Use IDs from `list_boards` for the primary PCB. Use other hardware IDs in `parts`. If you cannot identify the exact board, ask for a revision or measurements. Do not quietly substitute a similar preset.
 
 ## 2. Create a design
 
@@ -123,3 +123,27 @@ All fields are optional. Start with the usable drawer interior. Cells are packed
 The design tools return `kind`, `url`, `parameters`, `warnings` and `next`. Show the user a clickable link and explain any adjustments. Keep the original link when offering a variation. The server reads the URL fragment directly, so it cannot see hand edits saved in another browser. To continue from those edits, ask for a downloaded design and review its settings.
 
 [Return to the setup guide](../README.md) · [Parameter definitions](../recipe.js) · [Tool implementation](../mcp.js)
+
+## Add hardware and share corrections
+
+Use `get_component` for a read-only lookup. Omit the revision for the latest.
+
+```json
+{"name":"get_component","arguments":{"id":"din-912-m3x8","revision":1}}
+```
+
+Use `source_component` with a design URL to add the part directly. Without a URL the tool returns a component for use in a later call. For unindexed items, use a stable part-number slug and a `profile` with `name`, `category`, `sizeMm` (XYZ envelope), optional `shape` and `spec`. Let the agent find the manufacturer's drawing and pass its public HTTPS URL as `source`. The server downloads only indexed CAD.
+
+```json
+{"name":"source_component","arguments":{"id":"din-912-m3x12","url":"https://no3d.app/enclosures/#no3d=1&board=hud&back=solid&depth=26","placement":{"at":[32,10,-12],"actions":["clear"]},"share":false}}
+```
+
+Pass `parts` to `create_enclosure` or inside `update_design.changes`. Each item takes a `component` ID, optional `revision`, `at` (XYZ centre in millimetres relative to the PCB underside, negative Z behind the board), `rot` (XYZ degrees) and `actions` (`clear`, `pad`, `capture`, `open` or `reference`). The default clearance is a starting point. Check fit in **Edit assembly**. Target an existing `instance` such as `p1` to move it or set `remove` to true. Repeating its component ID adopts the latest revision.
+
+Use `correct_component` after inspecting the current revision. This example previews a [supplier measurement](https://www.wasishop.de/pdf_datenblatt/din912_en.pdf) privately. Pass `url` and `instance` to generate a variant with the correction. Existing links retain their prior dimensions.
+
+```json
+{"name":"correct_component","arguments":{"id":"din-912-m3x8","revision":1,"changes":{"spec":{"dimensionsMm":{"hexKey":2.5}}},"source":"https://www.wasishop.de/pdf_datenblatt/din912_en.pdf","share":false}}
+```
+
+Automatic sharing is on by default for reusable public facts. Use `share:false` for private data. Supply a public reference for new dimensions or corrections. Public contributions can appear immediately in search as queued and reach GitHub after the next successful publishing run. If sharing fails or two writers disagree, keep the design and review the returned status. Report a queued contribution as pending.

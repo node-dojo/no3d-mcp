@@ -1,0 +1,83 @@
+{
+  "table": [
+    [
+      "M2",
+      2,
+      0.4,
+      3.8,
+      1.4,
+      4,
+      1.6,
+      5,
+      2.2,
+      0.3
+    ],
+    [
+      "M2.5",
+      2.5,
+      0.45,
+      4.5,
+      1.7,
+      5,
+      2,
+      6,
+      2.7,
+      0.5
+    ],
+    [
+      "M3",
+      3,
+      0.5,
+      5.5,
+      2,
+      5.5,
+      2.4,
+      7,
+      3.2,
+      0.5
+    ],
+    [
+      "M4",
+      4,
+      0.7,
+      7,
+      2.8,
+      7,
+      3.2,
+      9,
+      4.3,
+      0.8
+    ],
+    [
+      "M5",
+      5,
+      0.8,
+      8.5,
+      3.5,
+      8,
+      4,
+      10,
+      5.3,
+      1
+    ],
+    [
+      "M6",
+      6,
+      1,
+      10,
+      4,
+      10,
+      5,
+      12,
+      6.4,
+      1.6
+    ]
+  ],
+  "sources": {
+    "DIN 912": "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf",
+    "DIN 933": "https://eshop.boellhoff.de/out/media/pdf/DIN_933_Edelstahl_A2___en.pdf",
+    "DIN 934": "https://www.valuefastener.com/documents/products/metdin934.pdf",
+    "DIN 125 A": "https://www.wasishop.de/pdf_datenblatt/din125a_en.pdf",
+    "ISO 273": "https://www.noramark.com/resources/charts/clearance-hole-chart/"
+  }
+}

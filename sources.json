@@ -1,0 +1,266 @@
+{
+  "repo": "adafruit/Adafruit_CAD_Parts",
+  "sha": "0be074c1c4855bdb660f1d18809d5897756d6f3c",
+  "candidates": [
+    {
+      "id": "adafruit-1501",
+      "name": "Adafruit Trinket 5V",
+      "path": "1501 Trinket 5V/1501 Trinket 5V.step"
+    },
+    {
+      "id": "adafruit-2000",
+      "name": "Adafruit ProTrinket 5V",
+      "path": "2000 ProTrinket 5V/PCB Component.step"
+    },
+    {
+      "id": "adafruit-2010",
+      "name": "Adafruit ProTrinket 3V",
+      "path": "2010 ProTrinket 3V/2010 ProTrinket 3V.step"
+    },
+    {
+      "id": "adafruit-2471",
+      "name": "Adafruit HUZZAH ESP8266 Breakout",
+      "path": "2471 HUZZAH ESP8266 Breakout/2471 HUZZAH ESP8266 Breakout.step"
+    },
+    {
+      "id": "adafruit-2488",
+      "name": "Adafruit Metro 328",
+      "path": "2488 Adafruit Metro 328/2488 Adafruit Metro 328.step"
+    },
+    {
+      "id": "adafruit-2590",
+      "name": "Adafruit Metro Mini V2",
+      "path": "2590 Metro Mini V2/2590 Metro Mini V2.step"
+    },
+    {
+      "id": "adafruit-2795",
+      "name": "Adafruit Feather 32u4 Adalogger",
+      "path": "2795 Feather 32u4 Adalogger/2795 Feather 32u4 Adalogger.step"
+    },
+    {
+      "id": "adafruit-2821",
+      "name": "Adafruit Feather HUZZAH ESP8266",
+      "path": "2821 Feather HUZZAH ESP8266/2821 Adafruit ESP8266 Feather.step"
+    },
+    {
+      "id": "adafruit-2829",
+      "name": "Adafruit Feather Bluefruit 32u4",
+      "path": "2829 Adafruit Feather Bluefruit 32u4/2829 Adafruit Feather Bluefruit 32u4.step"
+    },
+    {
+      "id": "adafruit-2995",
+      "name": "Adafruit Feather M0 Bluefruit LE",
+      "path": "2995 Feather M0 Bluefruit LE/2995 Feather M0 Bluefruit LE.step"
+    },
+    {
+      "id": "adafruit-3010",
+      "name": "Adafruit Feather M0 WiFi",
+      "path": "3010 Adafruit Feather M0 WiFi/3010 Adafruit Feather M0 WiFi.step"
+    },
+    {
+      "id": "adafruit-3027",
+      "name": "Adafruit FONA Feather 32u4",
+      "path": "3027 Adafruit FONA Feather 32u4/3027 Adafruit FONA Feather 32u4.step"
+    },
+    {
+      "id": "adafruit-3178",
+      "name": "Adafruit Feather M0 RFM95",
+      "path": "3178 Feather M0 RFM95/3178 Feather M0 RFM95.step"
+    },
+    {
+      "id": "adafruit-3382",
+      "name": "Adafruit Metro M4",
+      "path": "3382 Metro M4/3382 Metro M4.step"
+    },
+    {
+      "id": "adafruit-3403",
+      "name": "Adafruit Feather M0 Express",
+      "path": "3403 Feather M0 Express/3403 Feather M0 Express.step"
+    },
+    {
+      "id": "adafruit-3405",
+      "name": "Adafruit ESP32 Feather HUZZAH",
+      "path": "3405 ESP32 Feather HUZZAH/3405 Adafruit HUZZAH32 ESP32 Feather.step"
+    },
+    {
+      "id": "adafruit-3500",
+      "name": "Adafruit Trinket M0",
+      "path": "3500 Trinket M0/Trinket M0.step"
+    },
+    {
+      "id": "adafruit-3727",
+      "name": "Adafruit ItsyBitsy M0",
+      "path": "3727 ItsyBitsy M0/3727 Adafruit ItsyBitsy M0.step"
+    },
+    {
+      "id": "adafruit-3800",
+      "name": "Adafruit ItsyBitsy M4",
+      "path": "3800 ItsyBitsy M4/3800-ItsyBitsy-M4.step"
+    },
+    {
+      "id": "adafruit-3857",
+      "name": "Adafruit Feather M4 Express",
+      "path": "3857 Feather M4 Express/3857 Adafruit Feather M4 Express.step"
+    },
+    {
+      "id": "adafruit-4062",
+      "name": "Adafruit nRF52840 Feather",
+      "path": "4062 nRF52840 Feather/4062-nRF52830-Feather.step"
+    },
+    {
+      "id": "adafruit-4481",
+      "name": "Adafruit ItsyBitsy nRF52840",
+      "path": "4481 ItsyBitsy nRF52840/4481 ItsyBitsy nRF52840.step"
+    },
+    {
+      "id": "adafruit-4516",
+      "name": "Adafruit Feather nRF52840 Sense",
+      "path": "4516 Feather nRF52840 Sense/4516 Feather nRF52840 Sense.step"
+    },
+    {
+      "id": "adafruit-4600",
+      "name": "Adafruit QT Py",
+      "path": "4600 QT Py/4600 QTPy.step"
+    },
+    {
+      "id": "adafruit-4759",
+      "name": "Adafruit Feather M4 CAN Express",
+      "path": "4759 Feather M4 CAN Express/4759 Feather M4 CAN Express.step"
+    },
+    {
+      "id": "adafruit-4775",
+      "name": "Adafruit Metro ESP32-S2",
+      "path": "4775 Metro ESP32-S2/4775 Metro ESP32-S2.step"
+    },
+    {
+      "id": "adafruit-4884",
+      "name": "Adafruit Feather RP2040",
+      "path": "4884 Feather RP2040/4884 Feather RP2040.step"
+    },
+    {
+      "id": "adafruit-4888",
+      "name": "Adafruit ItsyBitsy RP2040",
+      "path": "4888 ItsyBitsy RP2040/4888 ItsyBitsy RP2040.step"
+    },
+    {
+      "id": "adafruit-4900",
+      "name": "Adafruit QT Py RP2040",
+      "path": "4900 QTPy RP2040/4900 QTPY-RP2040.step"
+    },
+    {
+      "id": "adafruit-5300",
+      "name": "Adafruit ESP32-S2 TFT Feather",
+      "path": "5300 ESP32-S2 TFT Feather/5300 ESP32-S2 TFT Feather.step"
+    },
+    {
+      "id": "adafruit-5303",
+      "name": "Adafruit Feather ESP32-S2",
+      "path": "5303 Feather ESP32-S2/5303 Feather ESP32-S2.step"
+    },
+    {
+      "id": "adafruit-5323",
+      "name": "Adafruit Feather ESP32-S3",
+      "path": "5323 Feather ESP32-S3/5323 Feather ESP32-S3.step"
+    },
+    {
+      "id": "adafruit-5325",
+      "name": "Adafruit QT Py ESP32S2",
+      "path": "5325 QTPy ESP32S2/5325 QTPy ESP32S2.step"
+    },
+    {
+      "id": "adafruit-5345",
+      "name": "Adafruit Feather ESP32-S2 TFT Reverse",
+      "path": "5345 Feather ESP32-S2 TFT Reverse/5345 Feather ESP32-S2 TFT Reverse.step"
+    },
+    {
+      "id": "adafruit-5395",
+      "name": "Adafruit QT Py ESP32 PICO",
+      "path": "5395 QT Py ESP32 PICO/5395 QT Py ESP32 PICO.step"
+    },
+    {
+      "id": "adafruit-5400",
+      "name": "Adafruit ESP32 Feather V2",
+      "path": "5400 ESP32 Feather V2/5400 ESP32 Feather V2.step"
+    },
+    {
+      "id": "adafruit-5405",
+      "name": "Adafruit QT Py ESP32 C3",
+      "path": "5405 QTPy ESP32 C3/5405 QTPy ESP32 C3.step"
+    },
+    {
+      "id": "adafruit-5426",
+      "name": "Adafruit QT Py ESP32-S3",
+      "path": "5426 QT Py ESP32-S3/5426 QT Py ESP32-S3.step"
+    },
+    {
+      "id": "adafruit-5483",
+      "name": "Adafruit Feather ESP32-S3 TFT",
+      "path": "5483 Feather ESP32-S3 TFT/5483 Feather ESP32-S3 TFT.step"
+    },
+    {
+      "id": "adafruit-5650",
+      "name": "Adafruit Feather RP2040 Scorpio",
+      "path": "5650 Feather RP2040 Scorpio/5650 Feather RP2040 Scorpio.step"
+    },
+    {
+      "id": "adafruit-5691",
+      "name": "Adafruit Feather ESP32 S3 Reverse TFT",
+      "path": "5691 Feather ESP32 S3 Reverse TFT/5691 ESP32 S3 Reverse TFT Feather.step"
+    },
+    {
+      "id": "adafruit-5710",
+      "name": "Adafruit Feather RP2040 DVI",
+      "path": "5710 Feather RP2040 DVI/5710 Feather RP2040 DVI.step"
+    },
+    {
+      "id": "adafruit-5712",
+      "name": "Adafruit Feather RP2040 RFM69",
+      "path": "5712 Feather RP2040 RFM69/5712 Feather RP2040 RFM69.step"
+    },
+    {
+      "id": "adafruit-5723",
+      "name": "Adafruit Feather RP2040 USB Host",
+      "path": "5723 Feather RP2040 USB Host/5723 Feather RP2040 USB Host.step"
+    },
+    {
+      "id": "adafruit-5724",
+      "name": "Adafruit Feather RP2040 CAN",
+      "path": "5724 Feather RP2040 CAN/5724 Feather RP2040 CAN.step"
+    },
+    {
+      "id": "adafruit-5768",
+      "name": "Adafruit Feather RP2040 PropMaker",
+      "path": "5768 Feather RP2040 PropMaker/5768 Feather RP2040 PropMaker.step"
+    },
+    {
+      "id": "adafruit-5800",
+      "name": "Adafruit Qualia ESP32-S3",
+      "path": "5800 Qualia ESP32-S3/5800-Qualia-ESP32-S3.step"
+    },
+    {
+      "id": "adafruit-5889",
+      "name": "Adafruit ItsyBitsy ESP32",
+      "path": "5889 ItsyBitsy ESP32/5889 ItsyBitsy ESP32.step"
+    },
+    {
+      "id": "adafruit-5980",
+      "name": "Adafruit Feather RP2040 Adalogger",
+      "path": "5980 Feather RP2040 Adalogger/5980 Feather RP2040 Adalogger.step"
+    },
+    {
+      "id": "adafruit-6000",
+      "name": "Adafruit Feather RP2350",
+      "path": "6000 Feather RP2350/6000 Feather RP2350.step"
+    },
+    {
+      "id": "adafruit-6003",
+      "name": "Adafruit Metro RP2350",
+      "path": "6003 Metro RP2350/6003 Metro RP2350.step"
+    },
+    {
+      "id": "adafruit-6536",
+      "name": "Adafruit Metro ESP32-P4 rev A1",
+      "path": "6536 Metro ESP32-P4 rev A1/6536 Metro ESP32-P4 rev A1.step"
+    }
+  ]
+}

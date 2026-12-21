@@ -1,0 +1,11 @@
+{
+  "name": "no3d-components",
+  "version": "0.1.0",
+  "description": "Source-backed board models for the NO3D enclosure tools",
+  "type": "module",
+  "exports": "./index.js",
+  "files": ["index.js", "sources.json", "NOTICE"],
+  "scripts": { "refresh": "node scripts/sources.js", "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=24" },
+  "dependencies": { "occt-import-js": "0.0.23" }
+}

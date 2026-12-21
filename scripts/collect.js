@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { contribution } from '../component-schema.js'
@@ -18,10 +18,8 @@ for (const input of records.sort((a,b)=>a.revision-b.revision)) {
     const path=join(directory,revision+'.json')
     if(existsSync(path)){
       // The API checks GitHub main independently before retiring any row.
-      if(isDeepStrictEqual(contribution(JSON.parse(readFileSync(path))),record)){
-        await fetch(endpoint,{method:'DELETE',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({id,revision}),signal:AbortSignal.timeout(8000),redirect:'error'})
-      }
+      await fetch(endpoint,{method:'DELETE',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({id,revision}),signal:AbortSignal.timeout(8000),redirect:'error'})
       continue
     }
     if(revision>1&&!existsSync(join(directory,(revision-1)+'.json'))){skipped++;continue}

@@ -61,7 +61,8 @@ export function createServer(library = hostedLibrary(), io = network) {
       for (const record of await io.pending().catch(()=>[])) {
         if ((rows.get(record.id)?.revision??0) < record.revision || !rows.get(record.id)?.record) {
           const {id,name,category,sizeMm,revision,spec}=record
-          rows.set(id,{id,name,category,sizeMm,revision,spec,state:'queued'})
+          rows.set(id,{id,name,category,sizeMm,revision,spec,state:record.confirmed?'published':'queued',
+            ...(record.confirmed?{record:'https://github.com/node-dojo/no3d-mcp/blob/main/parts/'+id+'/'+revision+'.json'}:{})})
         }
       }
       const exact=hardware(query.toLowerCase())

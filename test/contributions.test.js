@@ -4,7 +4,6 @@ import { createResolver } from '../sourcing.js'
 import { enclosure } from '../placement.js'
 import { readDesign } from '../recipe.js'
 import { contribution } from '../component-schema.js'
-import { bundled } from '../library.js'
 import { hardware } from '../hardware.js'
 
 function storage(){
@@ -14,7 +13,7 @@ function storage(){
     pending:async id=>rows.filter(p=>p.id===id),
     submit:async row=>{rows.push(row);return {state:'queued'}},
   }
-  return {rows,io,resolver:()=>createResolver(async()=>bundled,io)}
+  return {rows,io,resolver:()=>createResolver(async()=>({components:[]}),io)}
 }
 test('source, place, correct, move, remove and reopen a pinned part', async()=>{
   const db=storage()
@@ -57,4 +56,16 @@ test('only typed fields leave the design and no input can select a file path',()
   assert.deepEqual(safe,contribution(base))
   assert.throws(()=>contribution({...base,id:'../bad'}))
   assert.throws(()=>contribution({...base,source:'https://person:pass@example.org/drawing'}))
+})
+
+test('a confirmed receipt bridges an older GitHub index without losing a revision', async()=>{
+  const row={...hardware('din-912-m3x10'),revision:2,previous:1,changed:['spec'],confirmed:true}
+  const stale={components:[{id:row.id,revision:1}]}
+  const db=storage()
+  db.rows.push(row)
+  const result=await createResolver(async()=>stale,db.io).resolve({id:row.id})
+  assert.equal(result.component.revision,2)
+  assert.equal(result.publication.state,'published')
+  assert.match(result.publication.url,/m3x10\/2\.json$/)
+  assert.equal(db.rows.length,1)
 })

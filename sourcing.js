@@ -50,7 +50,7 @@ export function createResolver(library, io=network) {
     const known=db.components.find(c=>c.id===id)?.revision
     const queued=pending.filter(p=>p.id===id&&(!n||p.revision===n)).sort((a,b)=>b.revision-a.revision)[0]
     let result
-    if(queued&&(!known||known<queued.revision))result=summary(facts.parse(queued),'queued')
+    if(queued&&(!known||known<queued.revision))result=summary(facts.parse(queued),queued.confirmed?'published':'queued')
     else if(known||n){
       const rev=n||known
       try {
@@ -58,7 +58,7 @@ export function createResolver(library, io=network) {
         if(item.id!==id||item.revision!==rev)throw Error('Wrong revision')
         result=summary(item,'published')
       } catch{
-        if(queued)result=summary(facts.parse(queued),'queued')
+        if(queued)result=summary(facts.parse(queued),queued.confirmed?'published':'queued')
         else if(known||rev!==1)throw Error('Cannot retrieve '+id+' revision '+rev+'. Try again when the library is available.')
       }
     }

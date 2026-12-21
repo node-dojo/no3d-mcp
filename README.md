@@ -31,3 +31,10 @@ Upstream Adafruit CAD data and derivatives retain the [Adafruit MIT notice](NOTI
 The broader component index covers all STEP files in the pinned upstream tree. Use `findParts("mini oval speaker")` to disambiguate variants. Use `buildPart("adafruit-3923")` to download a source model, measure the complete envelope and render a centred triangle mesh. In this format, divide coordinates by `mesh.scale` when present or by 100 otherwise. Use `build` for a primary PCB and `buildPart` for a placed accessory.
 
 A supplier drawing can also describe an arbitrary component, connector or piece of hardware as a dimensioned envelope. Signed-in maintainers can publish records and corrections through the local component tools. Published dimensions describe the reusable item. Placement, print tolerances and design edits remain with the design. Use the separate numeric revision for each published part. The original [PCB catalog](catalog.json) remains readable by existing clients.
+
+For a STEP file obtained separately, call `measureStep(bytes)`. It returns a complete centred preview, source digest and bounding dimensions. The function reads bytes in memory. The caller controls local storage. Record a source URL and public dimensions separately from any private model.
+
+## Examples
+
+- [Mini oval speaker, revision 1](parts/adafruit-3923/1.json) records the full CAD envelope. [Revision 2](parts/adafruit-3923/2.json) adds body measurements, lead length, mass and connector pitch from the [manufacturer](https://www.adafruit.com/product/3923). Dimensions follow the model axes.
+- [M3 × 8 socket head screw](parts/din-912-m3x8/1.json) records the head, shank and nominal pitch. The overall height includes the head.

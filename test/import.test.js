@@ -41,3 +41,14 @@ test('STEP envelope spans all solids in the assembly',async()=>{
   }
   assert.equal(result.cad.provider,'adafruit')
 })
+
+import {measureStep} from '../index.js'
+test('separately supplied STEP bytes need no provider ID or upload',async()=>{
+  const p=await buildPart('adafruit-3923')
+  const r=await fetch(p.source)
+  assert.ok(r.ok)
+  const separate=await measureStep(await r.arrayBuffer())
+  assert.deepEqual(separate.sizeMm,p.sizeMm)
+  assert.equal(separate.sha256,p.cad.sha256)
+  assert.deepEqual(separate.mesh,p.mesh)
+})

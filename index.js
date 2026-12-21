@@ -119,13 +119,17 @@ async function importStep(ref,download){
   const r=await download(url,{signal:AbortSignal.timeout(30000)})
   if(!r.ok)throw Error('STEP download failed (HTTP '+r.status+')')
   const input=Buffer.from(await r.arrayBuffer())
+  return {...await parseStep(input),url}
+}
+
+async function parseStep(input){
   kernel??=import('occt-import-js').then(m=>m.default())
   const data=(await kernel).ReadStepFile(input,{
     linearUnit:'millimeter',linearDeflectionType:'absolute_value',linearDeflection:.06,angularDeflection:.52
   })
   if(!data.success||!data.meshes.length)throw Error('The STEP reader could not load this assembly.')
   const parts=data.meshes.map(bounds).sort((a,b)=>b.area-a.area)
-  return {parts,url,sha256:createHash('sha256').update(input).digest('hex')}
+  return {parts,sha256:createHash('sha256').update(input).digest('hex')}
 }
 
 export const partCandidates=partSources.map(({id,name,category})=>({id,name,category}))
@@ -139,15 +143,24 @@ export function findParts(query){
 export async function buildPart(id,download=fetch){
   const ref=partSources.find(p=>p.id===id)
   const {parts,url,sha256}=await importStep(ref,download)
+  return {id,name:ref.name,category:ref.category,shape:'cad',source:url,
+    cad:{provider:'adafruit',id,sha256,revision:sources.sha,license:'MIT'},
+    notice,...envelope(parts)}
+}
+
+// A caller can supply a vendor STEP without publishing the file or its path.
+export async function measureStep(bytes){
+  const {parts,sha256}=await parseStep(Buffer.from(bytes))
+  return {sha256,...envelope(parts)}
+}
+function envelope(parts){
   const axes=[0,1,2]
   const lo=axes.map(i=>Math.min(...parts.map(b=>b.lo[i])))
   const hi=axes.map(i=>Math.max(...parts.map(b=>b.hi[i])))
   const sizeMm=axes.map(i=>round(hi[i]-lo[i]))
   const center=axes.map(i=>(hi[i]+lo[i])/2)
   const scale=Math.min(100,65000/Math.max(...sizeMm))
-  return {id,name:ref.name,category:ref.category,shape:'cad',sizeMm,source:url,
-    cad:{provider:'adafruit',id,sha256,revision:sources.sha,license:'MIT'},
-    notice,mesh:preview(parts,center,scale)}
+  return {sizeMm,mesh:preview(parts,center,scale)}
 }
 
 export async function build(id,download=fetch){

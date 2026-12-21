@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "adafruit-3923",
+  "name": "Adafruit Mini Oval Speaker",
+  "category": "speaker",
+  "sizeMm": [
+    19.9,
+    32.472,
+    6.499
+  ],
+  "shape": "cad",
+  "source": "https://www.adafruit.com/product/3923",
+  "revision": 2,
+  "previous": 1,
+  "changed": [
+    "spec"
+  ],
+  "cad": {
+    "provider": "adafruit",
+    "id": "adafruit-3923",
+    "sha256": "d2f8e1981d47382d63b105b375fc113a4278b3500cd80900a7f82500fc9b7120",
+    "revision": "0be074c1c4855bdb660f1d18809d5897756d6f3c",
+    "license": "MIT"
+  },
+  "modelSizeMm": [
+    19.9,
+    32.472,
+    6.499
+  ],
+  "spec": {
+    "bodyMm": [
+      20,
+      30,
+      5
+    ],
+    "leadLengthMm": 30,
+    "massG": 3,
+    "pitchMm": 1.25
+  }
+}

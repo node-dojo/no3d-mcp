@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "name": "Adafruit Feather RP2040",
+  "category": "component",
+  "sizeMm": [
+    51.946,
+    22.86,
+    6.37
+  ],
+  "shape": "cad",
+  "spec": {
+    "pcbMm": [
+      50.8,
+      22.86,
+      1.57
+    ],
+    "holeDiameterMm": 2.5,
+    "holeCentersMm": [
+      [
+        -22.86,
+        -8.89
+      ],
+      [
+        -22.86,
+        8.89
+      ],
+      [
+        22.86,
+        -8.89
+      ],
+      [
+        22.86,
+        8.89
+      ]
+    ]
+  },
+  "id": "adafruit-4884",
+  "revision": 1,
+  "source": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/0be074c1c4855bdb660f1d18809d5897756d6f3c/4884%20Feather%20RP2040/4884%20Feather%20RP2040.step",
+  "modelSizeMm": [
+    51.946,
+    22.86,
+    6.37
+  ],
+  "cad": {
+    "provider": "adafruit",
+    "id": "adafruit-4884",
+    "sha256": "de85fb7f6644cdea17808208d888e64264d691573da8cd0fee808e2fd44d477f",
+    "revision": "0be074c1c4855bdb660f1d18809d5897756d6f3c",
+    "license": "MIT"
+  }
+}

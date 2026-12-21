@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "M2.5 washer · DIN 125 A",
+  "category": "hardware",
+  "sizeMm": [
+    6,
+    6,
+    0.5
+  ],
+  "shape": "washer",
+  "spec": {
+    "diameterMm": 2.7
+  },
+  "id": "din-125a-m2-5",
+  "revision": 1,
+  "source": "https://www.wasishop.de/pdf_datenblatt/din125a_en.pdf"
+}

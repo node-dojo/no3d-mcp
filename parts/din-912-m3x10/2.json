@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "name": "M3 × 10 socket head screw · DIN 912",
+  "category": "hardware",
+  "sizeMm": [
+    5.5,
+    5.5,
+    13
+  ],
+  "shape": "screw",
+  "spec": {
+    "dimensionsMm": {
+      "hexKey": 2.5,
+      "socketDepth": 1.3
+    },
+    "diameterMm": 3,
+    "headHeightMm": 3,
+    "pitchMm": 0.5,
+    "lengthMm": 10
+  },
+  "id": "din-912-m3x10",
+  "revision": 2,
+  "previous": 1,
+  "changed": [
+    "spec"
+  ],
+  "source": "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf"
+}

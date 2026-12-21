@@ -1,0 +1,51 @@
+name: Publish a public PCB
+on:
+  workflow_dispatch:
+    inputs:
+      board:
+        description: Public product ID (for example adafruit-4884)
+        required: true
+        type: string
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'Add adafruit-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: main
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Import the pinned manufacturer model
+        env:
+          PRODUCT: ${{ inputs.board }}
+          REQUEST: ${{ github.event.issue.title }}
+        run: |
+          set -euo pipefail
+          id="${PRODUCT:-${REQUEST#Add }}"
+          [[ "$id" =~ ^adafruit-[0-9]+$ ]] || exit 0
+          target="devices/$id.json"
+          if test -f "$target"; then exit 0; fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/import.js "$id"
+          mv "$target" "$RUNNER_TEMP/device.json"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git switch --detach FETCH_HEAD
+            if test -f "$target"; then exit 0; fi
+            cp "$RUNNER_TEMP/device.json" "$target"
+            node scripts/catalog.js
+            git add -- "$target" catalog.json
+            git commit -m "Add $id from Adafruit CAD"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "din-912-m3x8",
+  "name": "M3 × 8 socket head screw · DIN 912",
+  "category": "hardware",
+  "sizeMm": [
+    5.5,
+    5.5,
+    11
+  ],
+  "shape": "screw",
+  "source": "https://www.wasishop.de/pdf_datenblatt/din912_en.pdf",
+  "revision": 1,
+  "spec": {
+    "diameterMm": 3,
+    "headHeightMm": 3,
+    "pitchMm": 0.5,
+    "lengthMm": 8
+  }
+}

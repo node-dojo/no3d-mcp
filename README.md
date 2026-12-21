@@ -23,3 +23,11 @@ Read `catalog.json` at a Git revision and fetch `devices/<id>.json` at the same 
 Use Node 24. `npm ci --ignore-scripts` installs the STEP reader. `npm test` includes one real download. Run `node scripts/import.js adafruit-4884` and `node scripts/catalog.js` to create an entry locally. `npm run refresh` refreshes the source index for review without modifying any published device.
 
 Upstream Adafruit CAD data and derivatives retain the [Adafruit MIT notice](NOTICE). This repository contains the component importer and public model data. The enclosure application and users’ design files live separately.
+
+## Components and hardware
+
+[Component history](parts/) · [Searchable STEP sources](part-sources.json) · [Revision format](parts/README.md)
+
+The broader component index covers all STEP files in the pinned upstream tree. Use `findParts("mini oval speaker")` to disambiguate variants. Use `buildPart("adafruit-3923")` to download a source model, measure the complete envelope and render a centred triangle mesh. In this format, divide coordinates by `mesh.scale` when present or by 100 otherwise. Use `build` for a primary PCB and `buildPart` for a placed accessory.
+
+A supplier drawing can also describe an arbitrary component, connector or piece of hardware as a dimensioned envelope. Signed-in maintainers can publish records and corrections through the local component tools. Published dimensions describe the reusable item. Placement, print tolerances and design edits remain with the design. Use the separate numeric revision for each published part. The original [PCB catalog](catalog.json) remains readable by existing clients.

@@ -1,0 +1,2948 @@
+[
+  {
+    "id": "adafruit-1048",
+    "name": "Adafruit 1.2in 8x8 Matrix Backpack",
+    "category": "component",
+    "path": "1048 1.2in 8x8 Matrix Backpack/1048 1.2in 8x8 matrix backpack.step"
+  },
+  {
+    "id": "adafruit-1054",
+    "name": "Adafruit Laser Diode",
+    "category": "component",
+    "path": "1054 Laser Diode/Laser Diode.step"
+  },
+  {
+    "id": "adafruit-1085",
+    "name": "Adafruit ADS1115 ADC",
+    "category": "component",
+    "path": "1085 ADS1115 ADC/1085 ADS1115 ADC.step"
+  },
+  {
+    "id": "adafruit-1092",
+    "name": "Adafruit Tactile On Off Switch",
+    "category": "control",
+    "path": "1092 Tactile On Off Switch/1092 Tactile On Off Switch.step"
+  },
+  {
+    "id": "adafruit-1119",
+    "name": "Adafruit Tactile Switch 12mm (B3F-40XX)",
+    "category": "control",
+    "path": "1119 Tactile Switch 12mm (B3F-40XX)/1119-12mm-TactileSwitch.step"
+  },
+  {
+    "id": "adafruit-1143",
+    "name": "Adafruit Micro Servo - High Torque Metal Gear",
+    "category": "motor",
+    "path": "1143 Micro Servo - High Torque Metal Gear/1143 Micro Servo High Torque Metal Gear.step"
+  },
+  {
+    "id": "adafruit-1145",
+    "name": "Adafruit 16mm button",
+    "category": "control",
+    "path": "1145 16mm button/1445 16mm button.step"
+  },
+  {
+    "id": "adafruit-1185",
+    "name": "Adafruit Massive Arcade Button 100mm",
+    "category": "control",
+    "path": "1185 Massive Arcade Button 100mm/1185 Massive Arcade Button 100mm.step"
+  },
+  {
+    "id": "adafruit-1214",
+    "name": "Adafruit PermaProto Small Mint",
+    "category": "component",
+    "path": "1214 PermaProto Small Mint/1214 Perma-Proto Small Mint.step"
+  },
+  {
+    "id": "adafruit-1221",
+    "name": "Adafruit 2020 Extrusion",
+    "category": "component",
+    "path": "1221 Adafruit 2020 Extrusion/1221 Adafruit 2020 Extrusion.step"
+  },
+  {
+    "id": "adafruit-1253",
+    "name": "Adafruit Aluminum Timing Pulley",
+    "category": "component",
+    "path": "1253 Aluminum Timing Pulley/1253 Aluminum Timing Pulley.step"
+  },
+  {
+    "id": "adafruit-1264",
+    "name": "Adafruit 1.2in 7 Segment Display",
+    "category": "display",
+    "path": "1264 1.2in 7 Segment Display/1.2in 7 Segment Display.step"
+  },
+  {
+    "id": "adafruit-1271",
+    "name": "Adafruit 1.2in 7 Segment Backpack",
+    "category": "component",
+    "path": "1271 1.2in 7 Segment Backpack/1271 1.2in 7 Segment Backpack.step"
+  },
+  {
+    "id": "adafruit-1304",
+    "name": "Adafruit MicroLipo Charger",
+    "category": "battery",
+    "path": "1304 MicroLipo Charger/1304 MicroLipo Charger V2.step"
+  },
+  {
+    "id": "adafruit-1313",
+    "name": "Adafruit Speaker 3in 8Ohm 1W",
+    "category": "speaker",
+    "path": "1313 Speaker 3in 8Ohm 1W/1313 Speaker 3in 8Ohm 1W.step"
+  },
+  {
+    "id": "adafruit-1317",
+    "name": "Adafruit 150mAh Lipo Battery",
+    "category": "battery",
+    "path": "1317 150mAh Lipo Battery/1317 150mAh Lipo Battery.step"
+  },
+  {
+    "id": "adafruit-1321",
+    "name": "Adafruit Battery 9V",
+    "category": "battery",
+    "path": "1321 Battery 9V/1321 Battery 9V.step"
+  },
+  {
+    "id": "adafruit-1374",
+    "name": "Adafruit Capacitive Touch Breakout ATA42QT1010",
+    "category": "component",
+    "path": "1374 Capacitive Touch Breakout ATA42QT1010/1374 AT42QT1010 Breakout.step"
+  },
+  {
+    "id": "adafruit-1376",
+    "name": "Adafruit NeoPixel Strip",
+    "category": "component",
+    "path": "1376 NeoPixel Strip/1376 NeoPixel Strip.step"
+  },
+  {
+    "id": "adafruit-1400",
+    "name": "Adafruit Push Button Power Switch",
+    "category": "control",
+    "path": "1400 Push Button Power Switch/1400 Push Button Power Switch.step"
+  },
+  {
+    "id": "adafruit-1426",
+    "name": "Adafruit 8x NeoPixel Stick",
+    "category": "component",
+    "path": "1426 8x NeoPixel Stick/1426 8x NeoPixel Stick.step"
+  },
+  {
+    "id": "adafruit-1438",
+    "name": "Adafruit MotorShield",
+    "category": "motor",
+    "path": "1438 Adafruit MotorShield/1438 Adafruit MotorShield.step"
+  },
+  {
+    "id": "adafruit-1455",
+    "name": "Adafruit LED driver TLC59711",
+    "category": "component",
+    "path": "1455 LED driver TLC59711/1455 LED-Driver-TLC59711.step"
+  },
+  {
+    "id": "adafruit-1463",
+    "name": "Adafruit 16x NeoPixel Ring",
+    "category": "component",
+    "path": "1463 16x NeoPixel Ring/1463 16x NeoPixel Ring.step"
+  },
+  {
+    "id": "adafruit-1487",
+    "name": "Adafruit NeoMatrix 8x8",
+    "category": "component",
+    "path": "1487 NeoMatrix 8x8/1487 NeoMatrix 8x8.step"
+  },
+  {
+    "id": "adafruit-1501",
+    "name": "Adafruit Trinket 5V",
+    "category": "component",
+    "path": "1501 Trinket 5V/1501 Trinket 5V.step"
+  },
+  {
+    "id": "adafruit-1570",
+    "name": "Adafruit 100mAh Lipo Battery",
+    "category": "battery",
+    "path": "1570 100mAh Lipo Battery/1570 100mAh Lipo Battery.step"
+  },
+  {
+    "id": "adafruit-1578",
+    "name": "Adafruit 500mAh battery",
+    "category": "battery",
+    "path": "1578 500mAh battery/1578 500mAh battery.step"
+  },
+  {
+    "id": "adafruit-1586-8791f5e5",
+    "name": "Adafruit 24x NeoRing",
+    "category": "component",
+    "path": "1586 24x NeoRing/1586 24x NeoRing.step"
+  },
+  {
+    "id": "adafruit-1586-a26c6d32",
+    "name": "Adafruit x NeoPixel Ring 1586",
+    "category": "component",
+    "path": "1586 NeoPixel Ring 24x/24x NeoPixel Ring 1586.step"
+  },
+  {
+    "id": "adafruit-1590",
+    "name": "Adafruit RA8875 Breakout",
+    "category": "component",
+    "path": "1590 Adafruit RA8875 Breakout/Adafruit RA8875 TFT Breakout.step"
+  },
+  {
+    "id": "adafruit-1606",
+    "name": "Adafruit Perma-Proto FullSize",
+    "category": "component",
+    "path": "1606 Perma-Proto FullSize/1606 Perma-Proto FullSize.step"
+  },
+  {
+    "id": "adafruit-1608",
+    "name": "Adafruit perma-proto quarter",
+    "category": "component",
+    "path": "1608 perma-proto quarter/1608 perma-proto quarter.step"
+  },
+  {
+    "id": "adafruit-1609",
+    "name": "Adafruit Perma-Proto HalfSize",
+    "category": "component",
+    "path": "1609 Perma-Proto HalfSize/1609 Perma-Proto HalfSize.step"
+  },
+  {
+    "id": "adafruit-1680",
+    "name": "Adafruit 5in TFT Display",
+    "category": "display",
+    "path": "1680 5in TFT Display/1680 5in TFT Display.step"
+  },
+  {
+    "id": "adafruit-1739",
+    "name": "Adafruit Pizero Large",
+    "category": "component",
+    "path": "1739 Pizero Large/1739 Pizero Large.step"
+  },
+  {
+    "id": "adafruit-1752",
+    "name": "Adafruit MAX9744",
+    "category": "component",
+    "path": "1752 MAX9744/1752 MAX9744.step"
+  },
+  {
+    "id": "adafruit-1781",
+    "name": "Adafruit 2200mAh Battery",
+    "category": "battery",
+    "path": "1781 2200mAh Battery/1781 2200mAh Battery.step"
+  },
+  {
+    "id": "adafruit-1782",
+    "name": "Adafruit MCP9808",
+    "category": "component",
+    "path": "1782 MCP9808/1782 MCP9808.step"
+  },
+  {
+    "id": "adafruit-1833-d748cbd1",
+    "name": "Adafruit micro USB Breakout",
+    "category": "connector",
+    "path": "1833 micro USB Breakout/1833 micro USB Breakout.step"
+  },
+  {
+    "id": "adafruit-1833-e736f8cc",
+    "name": "Adafruit microUSB breakout",
+    "category": "connector",
+    "path": "1833 microUSB breakout/1833 microUSB breakout.step"
+  },
+  {
+    "id": "adafruit-1866",
+    "name": "Adafruit Slide Rail Platform",
+    "category": "component",
+    "path": "1866 Slide Rail Platform/1866 Slide Rail Platform.step"
+  },
+  {
+    "id": "adafruit-1867",
+    "name": "Adafruit 12mm Coincell Switched",
+    "category": "control",
+    "path": "1867 12mm Coincell Switched/1867 12mm Coincell Switched.step"
+  },
+  {
+    "id": "adafruit-1870",
+    "name": "Adafruit Coin Cell CR2032",
+    "category": "component",
+    "path": "1870 Coin Cell CR2032/1870 Coin Cell CR2032.step"
+  },
+  {
+    "id": "adafruit-1871",
+    "name": "Adafruit CR2032 Breakout Switch",
+    "category": "control",
+    "path": "1871 CR2032 Breakout Switch/1871 CR2032 Breakout Switch.step"
+  },
+  {
+    "id": "adafruit-1893",
+    "name": "Adafruit Altimeter MLP3115A2",
+    "category": "component",
+    "path": "1893 Altimeter MLP3115A2/1893 Altimeter MLP3115A2.step"
+  },
+  {
+    "id": "adafruit-1904",
+    "name": "Adafruit MicroUSB Lipo Charger",
+    "category": "battery",
+    "path": "1904 MicroUSB Lipo Charger/1904 MicroUSB Lipo Charger.step"
+  },
+  {
+    "id": "adafruit-1910",
+    "name": "Adafruit Alphanumeric Backpack STEMMA QT",
+    "category": "component",
+    "path": "1910 Alphanumeric Backpack STEMMA QT/1910 Alphanumeric Backpack STEMMA QT.step"
+  },
+  {
+    "id": "adafruit-1911",
+    "name": "Adafruit Alphanumberic Display STEMMA QT",
+    "category": "display",
+    "path": "1911 Alphanumberic Display STEMMA QT/1911 Alphanumberic Display STEMMA QT.step"
+  },
+  {
+    "id": "adafruit-1946",
+    "name": "Adafruit FONA",
+    "category": "component",
+    "path": "1946 Adafruit FONA/1946 Adafruit FONA 800 GSM.step"
+  },
+  {
+    "id": "adafruit-1982-8065c834",
+    "name": "Adafruit MPR121Q QT",
+    "category": "component",
+    "path": "1982 MPR121 Stemma Breakout/1982 MPR121Q QT.step"
+  },
+  {
+    "id": "adafruit-1982-c93e9d67",
+    "name": "Adafruit MPR121",
+    "category": "component",
+    "path": "1982 MPR121/1982 MPR121.step"
+  },
+  {
+    "id": "adafruit-2000",
+    "name": "Adafruit ProTrinket 5V",
+    "category": "component",
+    "path": "2000 ProTrinket 5V/PCB Component.step"
+  },
+  {
+    "id": "adafruit-2010",
+    "name": "Adafruit ProTrinket 3V",
+    "category": "component",
+    "path": "2010 ProTrinket 3V/2010 ProTrinket 3V.step"
+  },
+  {
+    "id": "adafruit-2011",
+    "name": "Adafruit 2000mAh Battery",
+    "category": "battery",
+    "path": "2011 2000mAh Battery/2000mAh Battery.step"
+  },
+  {
+    "id": "adafruit-2088",
+    "name": "Adafruit 1.44in TFT Display",
+    "category": "display",
+    "path": "2088 1.44in TFT Display/2088 1.44in TFT Display-revC.step"
+  },
+  {
+    "id": "adafruit-2090",
+    "name": "Adafruit 2.8in TFT Cap Touch",
+    "category": "display",
+    "path": "2090 2.8in TFT Cap Touch/2090 2.8in TFT Cap Touch.step"
+  },
+  {
+    "id": "adafruit-2124",
+    "name": "Adafruit Trinket Lipo Backpack",
+    "category": "battery",
+    "path": "2124 Trinket Lipo Backpack/2124 Trinket Lipo Backpack.step"
+  },
+  {
+    "id": "adafruit-2130",
+    "name": "Adafruit PAM8302",
+    "category": "component",
+    "path": "2130 PAM8302/2130 PAM8302.step"
+  },
+  {
+    "id": "adafruit-2133",
+    "name": "Adafruit Audio FX Soundboard with Headphone",
+    "category": "component",
+    "path": "2133 Audio FX Soundboard with Headphone/2133 Adafruit EZ-SFX with Headphone.step"
+  },
+  {
+    "id": "adafruit-2190",
+    "name": "Adafruit Verter 5V USB",
+    "category": "connector",
+    "path": "2190 Verter 5V USB/2190 Verter 5V USB.step"
+  },
+  {
+    "id": "adafruit-2201",
+    "name": "Adafruit Submicro servo",
+    "category": "motor",
+    "path": "2201 Submicro servo/2201 Submicro Servo SG51R.step"
+  },
+  {
+    "id": "adafruit-2217",
+    "name": "Adafruit FX Soundboard with Amp",
+    "category": "component",
+    "path": "2217 Adafruit FX Soundboard with Amp/2217 Adafruit EZ-SFX with Amp.step"
+  },
+  {
+    "id": "adafruit-2218",
+    "name": "Adafruit HDMI TPF401 Breakout",
+    "category": "component",
+    "path": "2218 HDMI TPF401 Breakout/2218 HDMI TPF401 Breakout.step"
+  },
+  {
+    "id": "adafruit-2219",
+    "name": "Adafruit TFP401 HDMI Breakout",
+    "category": "component",
+    "path": "2219 TFP401 HDMI Breakout/2219 TFP401 HDMI Breakout.step"
+  },
+  {
+    "id": "adafruit-2226",
+    "name": "Adafruit NeoPixel Jewel",
+    "category": "component",
+    "path": "2226 NeoPixel Jewel/2226 NeoPixel Jewel.step"
+  },
+  {
+    "id": "adafruit-2230",
+    "name": "Adafruit Extruded aluminum box 94mm",
+    "category": "component",
+    "path": "2230 Extruded aluminum box 94mm/2230 Extruded aluminum box 94mm.step"
+  },
+  {
+    "id": "adafruit-2232",
+    "name": "Adafruit 5in HDMI Backpack",
+    "category": "component",
+    "path": "2232 5in HDMI Backpack/2232 5in HDMI Backpack.step"
+  },
+  {
+    "id": "adafruit-2277",
+    "name": "Adafruit RGB Matrix 5mm",
+    "category": "component",
+    "path": "2277 RGB Matrix 5mm/2277 RGB Matrix.step"
+  },
+  {
+    "id": "adafruit-2278",
+    "name": "Adafruit RGB Matrix 4mm",
+    "category": "component",
+    "path": "2278 RGB Matrix 4mm/2278 RGB Matrix 4mm.step"
+  },
+  {
+    "id": "adafruit-2305",
+    "name": "Adafruit DRV2605L",
+    "category": "component",
+    "path": "2305 DRV2605L/2305 DRV2605L.step"
+  },
+  {
+    "id": "adafruit-2307",
+    "name": "Adafruit MicroServo MG923B",
+    "category": "motor",
+    "path": "2307 MicroServo MG923B/2307 MicroServo MG923B.step"
+  },
+  {
+    "id": "adafruit-2315",
+    "name": "Adafruit PiTFT 2.2",
+    "category": "display",
+    "path": "2315 PiTFT 2.2/2315 PiTFT 2.2.step"
+  },
+  {
+    "id": "adafruit-2341",
+    "name": "Adafruit EZ-SFX Mini",
+    "category": "component",
+    "path": "2341 Adafruit EZ-SFX Mini/2341 Adafruit EZ-SFX Mini.step"
+  },
+  {
+    "id": "adafruit-2348",
+    "name": "Adafruit Motor HAT",
+    "category": "motor",
+    "path": "2348 Adafruit Motor HAT/2348 Adafruit Motor HAT.step"
+  },
+  {
+    "id": "adafruit-2354",
+    "name": "Adafruit 7in TFT Touchscreen",
+    "category": "display",
+    "path": "2354 7in TFT Touchscreen/Adafruit 2354 7in TFT Touchscreen v3.step"
+  },
+  {
+    "id": "adafruit-2423",
+    "name": "Adafruit PiTFT 2.8",
+    "category": "display",
+    "path": "2423 PiTFT 2.8/2423 PiTFT 2.8.step"
+  },
+  {
+    "id": "adafruit-2441",
+    "name": "Adafruit PiTFT 3.5",
+    "category": "display",
+    "path": "2441 PiTFT 3.5/2441 PiTFT 3.5.step"
+  },
+  {
+    "id": "adafruit-2465",
+    "name": "Adafruit Powerboost 1000C",
+    "category": "component",
+    "path": "2465 Powerboost 1000C/2465 Adafruit PowerBoost 1000C Rev B.step"
+  },
+  {
+    "id": "adafruit-2471",
+    "name": "Adafruit HUZZAH ESP8266 Breakout",
+    "category": "component",
+    "path": "2471 HUZZAH ESP8266 Breakout/2471 HUZZAH ESP8266 Breakout.step"
+  },
+  {
+    "id": "adafruit-2472",
+    "name": "Adafruit BNO055 Breakout",
+    "category": "component",
+    "path": "2472 BNO055 Breakout/2472 BNO055 Breakout.step"
+  },
+  {
+    "id": "adafruit-2488",
+    "name": "Adafruit Metro 328",
+    "category": "component",
+    "path": "2488 Adafruit Metro 328/2488 Adafruit Metro 328.step"
+  },
+  {
+    "id": "adafruit-2530",
+    "name": "Adafruit 3W RGB LED",
+    "category": "component",
+    "path": "2530 3W RGB LED/2530 3W RGB LED.step"
+  },
+  {
+    "id": "adafruit-258",
+    "name": "Adafruit 1200mAh lipo",
+    "category": "battery",
+    "path": "258 1200mAh lipo/258 1200mAh lipo.step"
+  },
+  {
+    "id": "adafruit-259",
+    "name": "Adafruit USB Lilon Lipoly Charger",
+    "category": "battery",
+    "path": "259 USB Lilon Lipoly Charger/259 USB Lilon Lipoly Charger.step"
+  },
+  {
+    "id": "adafruit-2590-ab4a27d8",
+    "name": "Adafruit Metro Mini V2",
+    "category": "component",
+    "path": "2590 Metro Mini V2/2590 Metro Mini V2.step"
+  },
+  {
+    "id": "adafruit-2590-caeb8262",
+    "name": "Adafruit Metro Mini Rev B",
+    "category": "component",
+    "path": "2590 Metro Mini/2590 Metro Mini Rev B.step"
+  },
+  {
+    "id": "adafruit-2629",
+    "name": "Adafruit Quarter Inch D-Ring Tripod Mount",
+    "category": "component",
+    "path": "2629 Quarter Inch D-Ring Tripod Mount/2629 Quarter Inch D-Ring Tripod Mount.step"
+  },
+  {
+    "id": "adafruit-2643",
+    "name": "Adafruit NeoPixel Ring 12",
+    "category": "component",
+    "path": "2643 NeoPixel Ring 12/2643 NeoPixel Ring 12.step"
+  },
+  {
+    "id": "adafruit-2652-5e6c4c0c",
+    "name": "Adafruit BMP280 STEMMA QT",
+    "category": "component",
+    "path": "2652 Adafruit BME280/2652 BMP280 STEMMA QT.step"
+  },
+  {
+    "id": "adafruit-2652-cd04d982",
+    "name": "Adafruit BME280",
+    "category": "component",
+    "path": "2652 Adafruit BME280/Adafruit BME280.step"
+  },
+  {
+    "id": "adafruit-2687",
+    "name": "Adafruit FONA 3G",
+    "category": "component",
+    "path": "2687 Adafruit FONA 3G/2687 Adafruit FONA SIM5320 3G.step"
+  },
+  {
+    "id": "adafruit-2719",
+    "name": "Adafruit OLED 2.4in",
+    "category": "display",
+    "path": "2719 OLED 2.4in/2719 OLED 2.4in.step"
+  },
+  {
+    "id": "adafruit-2756",
+    "name": "Adafruit Teensy 3.2",
+    "category": "component",
+    "path": "2756 Teensy 3.2/2756 Teensy 3.2.step"
+  },
+  {
+    "id": "adafruit-2795",
+    "name": "Adafruit Feather 32u4 Adalogger",
+    "category": "component",
+    "path": "2795 Feather 32u4 Adalogger/2795 Feather 32u4 Adalogger.step"
+  },
+  {
+    "id": "adafruit-2809",
+    "name": "Adafruit LIS3DH",
+    "category": "component",
+    "path": "2809 LIS3DH/2809 LIS3DH.step"
+  },
+  {
+    "id": "adafruit-2821",
+    "name": "Adafruit Feather HUZZAH ESP8266",
+    "category": "component",
+    "path": "2821 Feather HUZZAH ESP8266/2821 Adafruit ESP8266 Feather.step"
+  },
+  {
+    "id": "adafruit-2829",
+    "name": "Adafruit Feather Bluefruit 32u4",
+    "category": "component",
+    "path": "2829 Adafruit Feather Bluefruit 32u4/2829 Adafruit Feather Bluefruit 32u4.step"
+  },
+  {
+    "id": "adafruit-2831",
+    "name": "Adafruit Photo Transistor Light Sensor",
+    "category": "sensor",
+    "path": "2831 Photo Transistor Light Sensor/2831 Photo Transistor Light Sensor.step"
+  },
+  {
+    "id": "adafruit-2857",
+    "name": "Adafruit SHT31-D",
+    "category": "component",
+    "path": "2857 SHT31-D/2857 SHT31-D.step"
+  },
+  {
+    "id": "adafruit-2884",
+    "name": "Adafruit Proto FeatherWing",
+    "category": "component",
+    "path": "2884 Proto FeatherWing/2884 Proto FeatherWing.step"
+  },
+  {
+    "id": "adafruit-2890",
+    "name": "Adafruit Doubler FeatherWing",
+    "category": "component",
+    "path": "2890 Doubler FeatherWing/2890 Doubler FeatherWing.step"
+  },
+  {
+    "id": "adafruit-2900",
+    "name": "Adafruit Feather OLED Wing",
+    "category": "display",
+    "path": "2900 Feather OLED Wing/2900 Feather OLED Wing.step"
+  },
+  {
+    "id": "adafruit-292",
+    "name": "Adafruit LCD Backpack I2C SPI",
+    "category": "display",
+    "path": "292 LCD Backpack I2C SPI/292 LCD Backpack I2C SPI.step"
+  },
+  {
+    "id": "adafruit-2922",
+    "name": "Adafruit FeatherWing Adalogger",
+    "category": "component",
+    "path": "2922 FeatherWing Adalogger/2922 FeatherWing Adalogger.step"
+  },
+  {
+    "id": "adafruit-2926",
+    "name": "Adafruit Terminal Block FeatherWing",
+    "category": "component",
+    "path": "2926 Terminal Block FeatherWing/2926 Terminal Block FeatherWing.step"
+  },
+  {
+    "id": "adafruit-2927",
+    "name": "Adafruit Motor FeatherWing",
+    "category": "motor",
+    "path": "2927 Motor FeatherWing/2927 Motor FeatherWing.step"
+  },
+  {
+    "id": "adafruit-2928",
+    "name": "Adafruit Servo PWM FeatherWing",
+    "category": "motor",
+    "path": "2928 Servo PWM FeatherWing/2928 Servo PWM FeatherWing.step"
+  },
+  {
+    "id": "adafruit-2941",
+    "name": "Adafruit DC Motor in Servo Body",
+    "category": "motor",
+    "path": "2941 DC Motor in Servo Body/2941 Micro DC Motor.step"
+  },
+  {
+    "id": "adafruit-2995",
+    "name": "Adafruit Feather M0 Bluefruit LE",
+    "category": "component",
+    "path": "2995 Feather M0 Bluefruit LE/2995 Feather M0 Bluefruit LE.step"
+  },
+  {
+    "id": "adafruit-3000",
+    "name": "Adafruit Circuit Playground Classic",
+    "category": "component",
+    "path": "3000 Circuit Playground Classic/3000 Circuit Playground Classic.step"
+  },
+  {
+    "id": "adafruit-3006",
+    "name": "Adafruit MAX98357",
+    "category": "component",
+    "path": "3006 MAX98357/3006 MAX98357.step"
+  },
+  {
+    "id": "adafruit-3010-c9e75020",
+    "name": "Adafruit Feather M0 WiFi",
+    "category": "component",
+    "path": "3010 Adafruit Feather M0 WiFi/3010 Adafruit Feather M0 WiFi.step"
+  },
+  {
+    "id": "adafruit-3010-87f15add",
+    "name": "Adafruit Feather M0 Wifi",
+    "category": "component",
+    "path": "3010 Feather M0 Wifi/3010 Feather M0 Wifi.step"
+  },
+  {
+    "id": "adafruit-3013",
+    "name": "Adafruit DS3231 RTC",
+    "category": "component",
+    "path": "3013 DS3231 RTC/3013 DS3231 RTC.step"
+  },
+  {
+    "id": "adafruit-3027",
+    "name": "Adafruit FONA Feather 32u4",
+    "category": "component",
+    "path": "3027 Adafruit FONA Feather 32u4/3027 Adafruit FONA Feather 32u4.step"
+  },
+  {
+    "id": "adafruit-3093-7126550d",
+    "name": "Adafruit Crickit CPX",
+    "category": "component",
+    "path": "3093 Crickit CPX/3093 Crickit CPX.step"
+  },
+  {
+    "id": "adafruit-3093-ccc37c96",
+    "name": "Adafruit Crickit CPX Assembly",
+    "category": "component",
+    "path": "3093 Crickit CPX/Crickit CPX Assembly.step"
+  },
+  {
+    "id": "adafruit-3101",
+    "name": "Adafruit 8mm soft button",
+    "category": "control",
+    "path": "3101 8mm soft button/3101 8mm soft button.step"
+  },
+  {
+    "id": "adafruit-3102",
+    "name": "Adafruit Mini Joystick",
+    "category": "control",
+    "path": "3102 Mini Joystick/3102 Mini Joystick.step"
+  },
+  {
+    "id": "adafruit-3104",
+    "name": "Adafruit 3105 Mini Illuminated Momentary Pushbutton",
+    "category": "control",
+    "path": "3104 3105 Mini Illuminated Momentary Pushbutton/3104 3105 Mini Illuminated Momentary Pushbutton v7.step"
+  },
+  {
+    "id": "adafruit-3133",
+    "name": "Adafruit Ultimate GPS FeatherWing",
+    "category": "component",
+    "path": "3133 Ultimate GPS FeatherWing/3133 Adafruit Ultimate GPS FeatherWing.step"
+  },
+  {
+    "id": "adafruit-3178",
+    "name": "Adafruit Feather M0 RFM95",
+    "category": "component",
+    "path": "3178 Feather M0 RFM95/3178 Feather M0 RFM95.step"
+  },
+  {
+    "id": "adafruit-3190",
+    "name": "Adafruit DRV8871 Breakout",
+    "category": "component",
+    "path": "3190 DRV8871 Breakout/3190 DRV8871 Breakout.step"
+  },
+  {
+    "id": "adafruit-3191",
+    "name": "Adafruit Power Relay FeatherWing",
+    "category": "component",
+    "path": "3191 Power Relay FeatherWing/3191 Power Relay FeatherWing.step"
+  },
+  {
+    "id": "adafruit-3200",
+    "name": "Adafruit Teensy Feather Adapter",
+    "category": "component",
+    "path": "3200 Teensy Feather Adapter/3200 Teensy Feather Adapter.step"
+  },
+  {
+    "id": "adafruit-3201",
+    "name": "Adafruit Ethernet FeatherWing",
+    "category": "component",
+    "path": "3201 Ethernet FeatherWing/3201 Ethernet FeatherWing.step"
+  },
+  {
+    "id": "adafruit-3202",
+    "name": "Adafruit Spy Camera",
+    "category": "component",
+    "path": "3202 Spy Camera/3202 Spy Camera.step"
+  },
+  {
+    "id": "adafruit-3211",
+    "name": "Adafruit RGB Matrix Bonnet",
+    "category": "component",
+    "path": "3211 RGB Matrix Bonnet/3211 RGB Matrix Bonnet.step"
+  },
+  {
+    "id": "adafruit-3221",
+    "name": "Adafruit Toggle Switch",
+    "category": "control",
+    "path": "3221 Toggle Switch/3221 Toggle Switch.step"
+  },
+  {
+    "id": "adafruit-3229",
+    "name": "Adafruit Radio FeatherWing",
+    "category": "component",
+    "path": "3229 Radio FeatherWing/3229 Radio FeatherWing.step"
+  },
+  {
+    "id": "adafruit-324",
+    "name": "Adafruit NEMA-17 Stepper Motor",
+    "category": "motor",
+    "path": "324 NEMA-17 Stepper Motor/324 NEMA-17 Stepper Motor.step"
+  },
+  {
+    "id": "adafruit-3258",
+    "name": "Adafruit USB Panel Mout Cable",
+    "category": "connector",
+    "path": "3258 USB Panel Mout Cable/3258 microUSB panel mount.step"
+  },
+  {
+    "id": "adafruit-328",
+    "name": "Adafruit 2500mAh battery",
+    "category": "battery",
+    "path": "328 2500mAh battery/328 2500mAh battery.step"
+  },
+  {
+    "id": "adafruit-3315",
+    "name": "Adafruit 2.4 TFT FeatherWing",
+    "category": "display",
+    "path": "3315 2.4 TFT FeatherWing/3315 2.4 TFT FeatherWing.step"
+  },
+  {
+    "id": "adafruit-3316",
+    "name": "Adafruit VL6180 ToF Sensor",
+    "category": "sensor",
+    "path": "3316 VL6180 ToF Sensor/3316 VL6180 ToF Sensor.step"
+  },
+  {
+    "id": "adafruit-3321",
+    "name": "Adafruit Mini TFT Wing",
+    "category": "display",
+    "path": "3321 Mini TFT Wing/3321-Mini-TFT-Wing.step"
+  },
+  {
+    "id": "adafruit-3333",
+    "name": "Adafruit Circuit Playground Express",
+    "category": "component",
+    "path": "3333 Circuit Playground Express/3333 Circuit Playground Express.step"
+  },
+  {
+    "id": "adafruit-3346-6b5c3e2e",
+    "name": "Adafruit Speaker Bonnet for Pi Rev D",
+    "category": "speaker",
+    "path": "3346 Adafruit Speaker Bonnet for Pi/3346 Adafruit Speaker Bonnet for Pi Rev D.step"
+  },
+  {
+    "id": "adafruit-3346-7f0e0366",
+    "name": "Adafruit Speaker Bonnet for Pi",
+    "category": "speaker",
+    "path": "3346 Adafruit Speaker Bonnet for Pi/3346 Adafruit Speaker Bonnet for Pi.step"
+  },
+  {
+    "id": "adafruit-3347",
+    "name": "Adafruit Metal Ball Tactile Button 6mm",
+    "category": "control",
+    "path": "3347 Metal Ball Tactile Button 6mm/3347 Metal Ball Tactile Button 6mm.step"
+  },
+  {
+    "id": "adafruit-3350",
+    "name": "Adafruit RGB button",
+    "category": "control",
+    "path": "3350 RGB button/3350 RGB button.step"
+  },
+  {
+    "id": "adafruit-3351",
+    "name": "Adafruit Enclosed Speaker 3W 4Ohm",
+    "category": "speaker",
+    "path": "3351 Enclosed Speaker 3W 4Ohm/3351 Enclosed Speaker 3W 4Ohm.step"
+  },
+  {
+    "id": "adafruit-3382",
+    "name": "Adafruit Metro M4",
+    "category": "component",
+    "path": "3382 Metro M4/3382 Metro M4.step"
+  },
+  {
+    "id": "adafruit-3386",
+    "name": "Adafruit PiRTC PCF8523",
+    "category": "component",
+    "path": "3386 PiRTC PCF8523/3386 PiRTC PCF8523.step"
+  },
+  {
+    "id": "adafruit-3403",
+    "name": "Adafruit Feather M0 Express",
+    "category": "component",
+    "path": "3403 Feather M0 Express/3403 Feather M0 Express.step"
+  },
+  {
+    "id": "adafruit-3405",
+    "name": "Adafruit ESP32 Feather HUZZAH",
+    "category": "component",
+    "path": "3405 ESP32 Feather HUZZAH/3405 Adafruit HUZZAH32 ESP32 Feather.step"
+  },
+  {
+    "id": "adafruit-3417",
+    "name": "Adafruit Tripler FeatherWing",
+    "category": "component",
+    "path": "3417 Tripler FeatherWing/3417 Tripler FeatherWing.step"
+  },
+  {
+    "id": "adafruit-3422",
+    "name": "Adafruit Arcade Bonnet",
+    "category": "component",
+    "path": "3422 Adafruit Arcade Bonnet/3422 Adafruit Arcade Bonnet.step"
+  },
+  {
+    "id": "adafruit-3436",
+    "name": "Adafruit Music Maker Amp Feather Wing",
+    "category": "component",
+    "path": "3436 Adafruit Music Maker Amp Feather Wing/3436 Adafruit Music Maker Amp Feather Wing.step"
+  },
+  {
+    "id": "adafruit-3464",
+    "name": "Adafruit Joy Bonnet",
+    "category": "component",
+    "path": "3464 Joy Bonnet/3464 Joy Bonnet.f3d.step"
+  },
+  {
+    "id": "adafruit-3500",
+    "name": "Adafruit Trinket M0",
+    "category": "component",
+    "path": "3500 Trinket M0/Trinket M0.step"
+  },
+  {
+    "id": "adafruit-3501",
+    "name": "Adafruit GEMMA M0",
+    "category": "component",
+    "path": "3501 GEMMA M0/3501 GEMMA M0.step"
+  },
+  {
+    "id": "adafruit-3502",
+    "name": "Adafruit Sharp Memory Display Breakout",
+    "category": "display",
+    "path": "3502 Sharp Memory Display Breakout/3502 Sharp Memory Display Breakout.step"
+  },
+  {
+    "id": "adafruit-353",
+    "name": "Adafruit 6600mAh Battery",
+    "category": "battery",
+    "path": "353 6600mAh Battery/353 6600mAh Battery.step"
+  },
+  {
+    "id": "adafruit-3538",
+    "name": "Adafruit AMG8833 IR Thermal Camera",
+    "category": "sensor",
+    "path": "3538 AMG8833 IR Thermal Camera/3538 AMG8833 IR Thermal Camera.step"
+  },
+  {
+    "id": "adafruit-354",
+    "name": "Adafruit 4400mah battery",
+    "category": "battery",
+    "path": "354 4400mah battery/354 4400mah battery.step"
+  },
+  {
+    "id": "adafruit-3577",
+    "name": "Adafruit PICO Hat",
+    "category": "component",
+    "path": "3577 PICO Hat/3577 PICO Hat.step"
+  },
+  {
+    "id": "adafruit-3595",
+    "name": "Adafruit APDS9960 Sensor",
+    "category": "sensor",
+    "path": "3595 APDS9960 Sensor/3595 APDS9960 Sensor.step"
+  },
+  {
+    "id": "adafruit-3632",
+    "name": "Adafruit Joy FeatherWing",
+    "category": "component",
+    "path": "3632 Joy FeatherWing/3632 Joy FeatherWing.step"
+  },
+  {
+    "id": "adafruit-364",
+    "name": "Adafruit NFC Breakout",
+    "category": "component",
+    "path": "364 NFC Breakout/364 NFC Breakout.step"
+  },
+  {
+    "id": "adafruit-3651-f82454f5",
+    "name": "Adafruit 3.5in TFT FeatherWing V2",
+    "category": "display",
+    "path": "3651 3.5in TFT FeatherWing/3651 3.5in TFT FeatherWing V2.step"
+  },
+  {
+    "id": "adafruit-3651-aed9184a",
+    "name": "Adafruit 3.5in TFT FeatherWing",
+    "category": "display",
+    "path": "3651 3.5in TFT FeatherWing/3651 3.5in TFT FeatherWing.step"
+  },
+  {
+    "id": "adafruit-3660",
+    "name": "Adafruit BME680",
+    "category": "component",
+    "path": "3660 BME680/3660 BME680.step"
+  },
+  {
+    "id": "adafruit-3692",
+    "name": "Adafruit TRS Jack",
+    "category": "connector",
+    "path": "3692 TRS Jack/3692 TRS Jack.step"
+  },
+  {
+    "id": "adafruit-3722",
+    "name": "Adafruit Snowglobe",
+    "category": "component",
+    "path": "3722 Snowglobe/3722 Snow Globe.step"
+  },
+  {
+    "id": "adafruit-3727",
+    "name": "Adafruit ItsyBitsy M0",
+    "category": "component",
+    "path": "3727 ItsyBitsy M0/3727 Adafruit ItsyBitsy M0.step"
+  },
+  {
+    "id": "adafruit-3777",
+    "name": "Adafruit TT Motor",
+    "category": "motor",
+    "path": "3777 TT Motor/3777 TT Motor.step"
+  },
+  {
+    "id": "adafruit-3787",
+    "name": "Adafruit 1.5in TFT Display",
+    "category": "display",
+    "path": "3787 1.5in TFT Display/3787 1.54in TFT Display.step"
+  },
+  {
+    "id": "adafruit-3800",
+    "name": "Adafruit ItsyBitsy M4",
+    "category": "component",
+    "path": "3800 ItsyBitsy M4/3800-ItsyBitsy-M4.step"
+  },
+  {
+    "id": "adafruit-3802",
+    "name": "Adafruit TT Motor Metal Gear",
+    "category": "motor",
+    "path": "3802 TT Motor Metal Gear/3802 TT Motor Metal Gear.step"
+  },
+  {
+    "id": "adafruit-3842",
+    "name": "Adafruit 3xAA Battery",
+    "category": "battery",
+    "path": "3842 3xAA Battery/3842 3xAA Battery.step"
+  },
+  {
+    "id": "adafruit-3857",
+    "name": "Adafruit Feather M4 Express",
+    "category": "component",
+    "path": "3857 Feather M4 Express/3857 Adafruit Feather M4 Express.step"
+  },
+  {
+    "id": "adafruit-3885",
+    "name": "Adafruit STEMMA Speaker",
+    "category": "speaker",
+    "path": "3885 STEMMA Speaker/3885 STEMMA Speaker rev A.step"
+  },
+  {
+    "id": "adafruit-3898",
+    "name": "Adafruit 400mah Battery",
+    "category": "battery",
+    "path": "3898 400mah Battery/3898 400mAh Battery.step"
+  },
+  {
+    "id": "adafruit-3900-bf52cfff",
+    "name": "Adafruit HalloWing M0 Express Rev C",
+    "category": "component",
+    "path": "3900 Hallowing/3900 HalloWing M0 Express Rev C.step"
+  },
+  {
+    "id": "adafruit-3900-fc3bb8ef",
+    "name": "Adafruit Hallowing M0 Express",
+    "category": "component",
+    "path": "3900 Hallowing/3900 Hallowing M0 Express.step"
+  },
+  {
+    "id": "adafruit-3923",
+    "name": "Adafruit Mini Oval Speaker",
+    "category": "speaker",
+    "path": "3923 Mini Oval Speaker/3923 Mini Oval Speaker.step"
+  },
+  {
+    "id": "adafruit-3954",
+    "name": "Adafruit NeoTrellis",
+    "category": "component",
+    "path": "3954 Adafruit NeoTrellis/Adafruit NeoTrellis 4x4.step"
+  },
+  {
+    "id": "adafruit-3957",
+    "name": "Adafruit CRICKIT Hat",
+    "category": "component",
+    "path": "3957 CRICKIT Hat/3957 Adafruit Crickit HAT.stp"
+  },
+  {
+    "id": "adafruit-3965",
+    "name": "Adafruit MPRLS Pressure Sensor",
+    "category": "sensor",
+    "path": "3965 MPRLS Pressure Sensor/3965 MPRLS Pressure Sensor.step"
+  },
+  {
+    "id": "adafruit-3966",
+    "name": "Adafruit BMP388 QT",
+    "category": "component",
+    "path": "3966 BMP388 QT/3966 BMP388 QT.step"
+  },
+  {
+    "id": "adafruit-3967",
+    "name": "Adafruit VL5SL1X TOF Sensor",
+    "category": "sensor",
+    "path": "3967 VL5SL1X TOF Sensor/3967 VL5SL1X TOF Sensor.step"
+  },
+  {
+    "id": "adafruit-3968",
+    "name": "Adafruit Speaker 40mm",
+    "category": "speaker",
+    "path": "3968 Speaker 40mm/3968 Speaker 40mm.step"
+  },
+  {
+    "id": "adafruit-3988",
+    "name": "Adafruit Prop-Maker FeatherWing",
+    "category": "component",
+    "path": "3988 Prop-Maker FeatherWing/3988 Prop-Maker FeatherWing.step"
+  },
+  {
+    "id": "adafruit-4022-a52e94dc",
+    "name": "Adafruit MLX90393 QT",
+    "category": "component",
+    "path": "4022 MLX90393 QT/4022 MLX90393 QT.step"
+  },
+  {
+    "id": "adafruit-4022-2b09b49a",
+    "name": "Adafruit Wide-Range Triple-axis Magnetometer MLX90393",
+    "category": "component",
+    "path": "4022 Wide-Range Triple-axis Magnetometer MLX90393/4022 Wide-Range Triple-axis Magnetometer MLX90393.step"
+  },
+  {
+    "id": "adafruit-4026",
+    "name": "Adafruit STEMMA Soil Sensor",
+    "category": "sensor",
+    "path": "4026 STEMMA Soil Sensor/4026 STEMMA Soil Sensor.step"
+  },
+  {
+    "id": "adafruit-4056",
+    "name": "Adafruit USBC-to-microB-cable",
+    "category": "connector",
+    "path": "4056 USBC-to-microB-cable/4056-USB-C-to-micro-B.step"
+  },
+  {
+    "id": "adafruit-4062",
+    "name": "Adafruit nRF52840 Feather",
+    "category": "component",
+    "path": "4062 nRF52840 Feather/4062-nRF52830-Feather.step"
+  },
+  {
+    "id": "adafruit-4064",
+    "name": "Adafruit Grand Central M4",
+    "category": "component",
+    "path": "4064 Grand Central M4/4064 Grand Central M4.step"
+  },
+  {
+    "id": "adafruit-4074",
+    "name": "Adafruit LoRa Radio Bonnet",
+    "category": "component",
+    "path": "4074 LoRa Radio Bonnet/4074 LoRa Radio Bonnet.step"
+  },
+  {
+    "id": "adafruit-4086",
+    "name": "Adafruit TriColor ePaper Display",
+    "category": "display",
+    "path": "4086 TriColor ePaper Display/4086-tricolor-epaper-display.step"
+  },
+  {
+    "id": "adafruit-4089",
+    "name": "Adafruit ADT7410 Sensor",
+    "category": "sensor",
+    "path": "4089 ADT7410 Sensor/4089 ADT7410 Sensor.step"
+  },
+  {
+    "id": "adafruit-4090",
+    "name": "Adafruit USB C Breakout",
+    "category": "connector",
+    "path": "4090 USB C Breakout/4090 USB C Breakout.step"
+  },
+  {
+    "id": "adafruit-4097-5144e46b",
+    "name": "Adafruit ADXL343 STEMMA QT",
+    "category": "component",
+    "path": "4097 ADXL343 Accelerometer/4097 ADXL343 STEMMA QT.step"
+  },
+  {
+    "id": "adafruit-4097-8ae21904",
+    "name": "Adafruit ADXL343",
+    "category": "component",
+    "path": "4097 ADXL343 Accelerometer/4097 ADXL343.step"
+  },
+  {
+    "id": "adafruit-4116",
+    "name": "Adafruit PyPortal",
+    "category": "component",
+    "path": "4116 PyPortal/4116 PyPortal.step"
+  },
+  {
+    "id": "adafruit-4128",
+    "name": "Adafruit eInk FeatherWing",
+    "category": "display",
+    "path": "4128 eInk FeatherWing/2in-eInk-FeatherWing.step"
+  },
+  {
+    "id": "adafruit-413",
+    "name": "Adafruit Large Solenoid",
+    "category": "component",
+    "path": "413 Large Solenoid/413 Large Solenoid.step"
+  },
+  {
+    "id": "adafruit-4132",
+    "name": "Adafruit GPIO Expander Bonnet",
+    "category": "component",
+    "path": "4132 GPIO Expander Bonnet/4132 GPIO Expander Bonnet.step"
+  },
+  {
+    "id": "adafruit-4161",
+    "name": "Adafruit VCNL4040 Sensor",
+    "category": "sensor",
+    "path": "4161 VCNL4040 Sensor/4161 VCNL4040 Sensor.step"
+  },
+  {
+    "id": "adafruit-4196",
+    "name": "Adafruit 1.54in eink display SSD1681",
+    "category": "display",
+    "path": "4196 1.54in eink display SSD1681/4196 1.54in eink display SSD1681.step"
+  },
+  {
+    "id": "adafruit-4200",
+    "name": "Adafruit PyBadge",
+    "category": "component",
+    "path": "4200 PyBadge/4200 PyBadge.step"
+  },
+  {
+    "id": "adafruit-4222-82d3b7f2",
+    "name": "Adafruit NeoPixel Triple-Ring",
+    "category": "component",
+    "path": "4222 NeoPixel Triple-Ring Board/4222 NeoPixel Triple-Ring.step"
+  },
+  {
+    "id": "adafruit-4222-79fb9c0a",
+    "name": "Adafruit NeoPixel Triple Ring",
+    "category": "component",
+    "path": "4222 NeoPixel Triple-Ring/4222 NeoPixel Triple Ring.step"
+  },
+  {
+    "id": "adafruit-4242",
+    "name": "Adafruit PyGamer",
+    "category": "component",
+    "path": "4242 Adafruit PyGamer/Adafruit PyGamer.step"
+  },
+  {
+    "id": "adafruit-4264",
+    "name": "Adafruit AirLift FeatherWing",
+    "category": "component",
+    "path": "4264 AirLift FeatherWing/Adafruit AirLift FeatherWing.step"
+  },
+  {
+    "id": "adafruit-4280",
+    "name": "Adafruit DC Stepper Motor Bonnet",
+    "category": "motor",
+    "path": "4280 DC Stepper Motor Bonnet/4280 DC Stepper Motor Bonnet.step"
+  },
+  {
+    "id": "adafruit-4282",
+    "name": "Adafruit PiRTC DS3231",
+    "category": "component",
+    "path": "4282 PiRTC DS3231/4282 PiRTC DS3231.step"
+  },
+  {
+    "id": "adafruit-4286",
+    "name": "Adafruit DS3502 Digital Pot",
+    "category": "component",
+    "path": "4286 DS3502 Digital Pot/4286 Adafruit DS3502 v3.step"
+  },
+  {
+    "id": "adafruit-4300",
+    "name": "Adafruit HalloWing M4",
+    "category": "component",
+    "path": "4300 HalloWing M4/4300 HalloWing M4 Express.step"
+  },
+  {
+    "id": "adafruit-4311",
+    "name": "Adafruit 2in TFT IPS Display",
+    "category": "display",
+    "path": "4311 2in TFT IPS Display/4311 2in TFT IPS Display.step"
+  },
+  {
+    "id": "adafruit-4313",
+    "name": "Adafruit 1.3in TFT IPS Display",
+    "category": "display",
+    "path": "4313 1.3in TFT IPS Display/4313 1.3in-TFT-IPS-Display.step"
+  },
+  {
+    "id": "adafruit-4320",
+    "name": "Adafruit PermaProto Gizmo",
+    "category": "component",
+    "path": "4320 PermaProto Gizmo/4320 PermaProto Gizmo.step"
+  },
+  {
+    "id": "adafruit-4333",
+    "name": "Adafruit Circuit Playground Bluefruit",
+    "category": "component",
+    "path": "4333 Circuit Playground Bluefruit/Cricuit Playground Bluefruit.step"
+  },
+  {
+    "id": "adafruit-4343",
+    "name": "Adafruit Monster M4sk",
+    "category": "component",
+    "path": "4343 Monster M4sk/MONSTER M4SK revD.step"
+  },
+  {
+    "id": "adafruit-4344",
+    "name": "Adafruit MSA301 Accelerometer",
+    "category": "sensor",
+    "path": "4344 MSA301 Accelerometer/4344 Adafruit MSA301.step"
+  },
+  {
+    "id": "adafruit-4346",
+    "name": "Adafruit PDM Mic Breakout",
+    "category": "component",
+    "path": "4346 PDM Mic Breakout/PDM Mic with JST SH.step"
+  },
+  {
+    "id": "adafruit-4367",
+    "name": "Adafruit TFT Gizmo",
+    "category": "display",
+    "path": "4367 TFT Gizmo/4367 Circuit Playground TFT Gizmo.step"
+  },
+  {
+    "id": "adafruit-4374",
+    "name": "Adafruit BrainCraft HAT",
+    "category": "component",
+    "path": "4374 BrainCraft HAT/4374 BrainCraft HAT.step"
+  },
+  {
+    "id": "adafruit-4383",
+    "name": "Adafruit 1.14in TFT Display",
+    "category": "display",
+    "path": "4383 1.14in TFT Display/4383 1.14in TFT Display.step"
+  },
+  {
+    "id": "adafruit-4400",
+    "name": "Adafruit EdgeBadge",
+    "category": "component",
+    "path": "4400 EdgeBadge/4400 Adafruit EdgeBadge.step"
+  },
+  {
+    "id": "adafruit-4410",
+    "name": "Adafruit Micro Lipo USBC",
+    "category": "battery",
+    "path": "4410 Micro Lipo USBC/4410 Micro Lipo USBC.step"
+  },
+  {
+    "id": "adafruit-4415",
+    "name": "Adafruit Mini GPS PA1010D",
+    "category": "component",
+    "path": "4415 Mini GPS PA1010D/4415 Mini GPS PA1010D.step"
+  },
+  {
+    "id": "adafruit-4431",
+    "name": "Adafruit STEMMA Buttons",
+    "category": "control",
+    "path": "4431 STEMMA Buttons/4431 STEMMA Buttons.step"
+  },
+  {
+    "id": "adafruit-4440",
+    "name": "Adafruit 0.91 OLED I2C Display",
+    "category": "display",
+    "path": "4440 0.91 OLED I2C Display/4440 0.91 OLED I2C Display.step"
+  },
+  {
+    "id": "adafruit-4444",
+    "name": "Adafruit PyPortal Titano",
+    "category": "component",
+    "path": "4444 PyPortal Titano/4444 PyPortal Titano.step"
+  },
+  {
+    "id": "adafruit-4465",
+    "name": "Adafruit PyPortal Pynt",
+    "category": "component",
+    "path": "4465 PyPortal Pynt/4465 PyPortal Pynt.step"
+  },
+  {
+    "id": "adafruit-4469",
+    "name": "Adafruit MLX90640 Stemma",
+    "category": "component",
+    "path": "4469 MLX90640 Stemma/4469 MLX90640 Stemma.step"
+  },
+  {
+    "id": "adafruit-4471",
+    "name": "Adafruit MCP2221A Breakout",
+    "category": "component",
+    "path": "4471 MCP2221A Breakout/4471 MCP2221A Breakout.step"
+  },
+  {
+    "id": "adafruit-4479",
+    "name": "Adafruit LIS3MDL",
+    "category": "component",
+    "path": "4479 LIS3MDL/4479 LIS3MDL.step"
+  },
+  {
+    "id": "adafruit-4481",
+    "name": "Adafruit ItsyBitsy nRF52840",
+    "category": "component",
+    "path": "4481 ItsyBitsy nRF52840/4481 ItsyBitsy nRF52840.step"
+  },
+  {
+    "id": "adafruit-4494",
+    "name": "Adafruit DPS310 Sensor",
+    "category": "sensor",
+    "path": "4494 DPS310 Sensor/4494-DPS310-Sensor.step"
+  },
+  {
+    "id": "adafruit-4500",
+    "name": "Adafruit CLUE nRF52840",
+    "category": "component",
+    "path": "4500 CLUE nRF52840/4500 CLUE nRF52840.step"
+  },
+  {
+    "id": "adafruit-4502",
+    "name": "Adafruit 6DoF IMU",
+    "category": "component",
+    "path": "4502 6DoF IMU/4502 6DoF IMU.step"
+  },
+  {
+    "id": "adafruit-4506",
+    "name": "Adafruit TFT Bonnet",
+    "category": "display",
+    "path": "4506 TFT Bonnet/4506 TFT Bonnet.step"
+  },
+  {
+    "id": "adafruit-4516",
+    "name": "Adafruit Feather nRF52840 Sense",
+    "category": "component",
+    "path": "4516 Feather nRF52840 Sense/4516 Feather nRF52840 Sense.step"
+  },
+  {
+    "id": "adafruit-4517",
+    "name": "Adafruit LSM6DSOX-LIS3MDL",
+    "category": "component",
+    "path": "4517 LSM6DSOX-LIS3MDL/4517 LSM6DSOX-LIS3MDL.step"
+  },
+  {
+    "id": "adafruit-4538-780264e9",
+    "name": "Adafruit NAU7802 Rev B",
+    "category": "component",
+    "path": "4538 NAU7802/4538 NAU7802 Rev B.step"
+  },
+  {
+    "id": "adafruit-4538-e49f925b",
+    "name": "Adafruit NAU7802 Rev C",
+    "category": "component",
+    "path": "4538 NAU7802/4538 NAU7802 Rev C.step"
+  },
+  {
+    "id": "adafruit-4565",
+    "name": "Adafruit FeatherWing LIS3MDL LSM6DSOX",
+    "category": "component",
+    "path": "4565 FeatherWing LIS3MDL LSM6DSOX/4565 FeatherWing LIS3MDL LSM6DSOX.step"
+  },
+  {
+    "id": "adafruit-4566",
+    "name": "Adafruit AHT20 Sensor",
+    "category": "sensor",
+    "path": "4566 AHT20 Sensor/4566-AHT20-Sensor.step"
+  },
+  {
+    "id": "adafruit-4600",
+    "name": "Adafruit QT Py",
+    "category": "component",
+    "path": "4600 QT Py/4600 QTPy.step"
+  },
+  {
+    "id": "adafruit-4631",
+    "name": "Adafruit Mini Mag Feet",
+    "category": "component",
+    "path": "4631 Mini Mag Feet/4631 Mini Mag Feet.step"
+  },
+  {
+    "id": "adafruit-4632",
+    "name": "Adafruit PMSA003I",
+    "category": "component",
+    "path": "4632 PMSA003I/4632 PMSA003I.step"
+  },
+  {
+    "id": "adafruit-4636",
+    "name": "Adafruit SHTC3",
+    "category": "component",
+    "path": "4636 SHTC3/4636 SHTC3.step"
+  },
+  {
+    "id": "adafruit-4646",
+    "name": "Adafruit BNO055 Stemma",
+    "category": "component",
+    "path": "4646 BNO055 Stemma/4646 BNO055 Stemma.step"
+  },
+  {
+    "id": "adafruit-4650",
+    "name": "Adafruit OLED FeatherWing",
+    "category": "display",
+    "path": "4650 OLED FeatherWing/4650 OLED FeatherWing.step"
+  },
+  {
+    "id": "adafruit-4654",
+    "name": "Adafruit MiniBoost 5V",
+    "category": "component",
+    "path": "4654 MiniBoost 5V/4654 MiniBoost 5V.step"
+  },
+  {
+    "id": "adafruit-4682",
+    "name": "Adafruit Micro SD Breakout",
+    "category": "component",
+    "path": "4682 Micro SD Breakout/4682 Micro SD Breakout.step"
+  },
+  {
+    "id": "adafruit-4698",
+    "name": "Adafruit AS7341 Light Color Sensor",
+    "category": "sensor",
+    "path": "4698 AS7341 Light Color Sensor/4698 AS7341 Light Color Sensor.step"
+  },
+  {
+    "id": "adafruit-4701",
+    "name": "Adafruit ST25DV16K RFID",
+    "category": "component",
+    "path": "4701 ST25DV16K RFID/4701 ST25DV16K RFID.step"
+  },
+  {
+    "id": "adafruit-471",
+    "name": "Adafruit Arcade Button 30mm",
+    "category": "control",
+    "path": "471 Arcade Button 30mm/471 Arcade Button 30mm.step"
+  },
+  {
+    "id": "adafruit-4712",
+    "name": "Adafruit LC709203F Battey Monitor",
+    "category": "component",
+    "path": "4712 LC709203F Battey Monitor/4712 LC709203F.step"
+  },
+  {
+    "id": "adafruit-4739",
+    "name": "Adafruit MPM3610 5V Buck",
+    "category": "component",
+    "path": "4739 MPM3610 5V Buck/4739 MPM3610 5V Buck.step"
+  },
+  {
+    "id": "adafruit-4740",
+    "name": "Adafruit MIDI FeatherWing",
+    "category": "component",
+    "path": "4740 MIDI FeatherWing/4740 MIDI FeatherWing.step"
+  },
+  {
+    "id": "adafruit-4741",
+    "name": "Adafruit OLED 1.5in",
+    "category": "display",
+    "path": "4741 OLED 1.5in/4741 1.5-inch OLED.step"
+  },
+  {
+    "id": "adafruit-4745",
+    "name": "Adafruit Matrix Portal M4",
+    "category": "component",
+    "path": "4745 Matrix Portal M4/4745 Matrix Portal M4.step"
+  },
+  {
+    "id": "adafruit-4754",
+    "name": "Adafruit BNO085 STEMMA QT",
+    "category": "component",
+    "path": "4754 BNO085 STEMMA QT/4754 BNO085 STEMMA QT.step"
+  },
+  {
+    "id": "adafruit-4755",
+    "name": "Adafruit USB Solar Charger",
+    "category": "connector",
+    "path": "4755 USB Solar Charger/4755 USB Solar Charger.step"
+  },
+  {
+    "id": "adafruit-4756",
+    "name": "Adafruit LTC4311 I2C Extender",
+    "category": "component",
+    "path": "4756 LTC4311 I2C Extender/4756 LTC4311 I2C Extender.step"
+  },
+  {
+    "id": "adafruit-4759",
+    "name": "Adafruit Feather M4 CAN Express",
+    "category": "component",
+    "path": "4759 Feather M4 CAN Express/4759 Feather M4 CAN Express.step"
+  },
+  {
+    "id": "adafruit-4775",
+    "name": "Adafruit Metro ESP32-S2",
+    "category": "component",
+    "path": "4775 Metro ESP32-S2/4775 Metro ESP32-S2.step"
+  },
+  {
+    "id": "adafruit-4778",
+    "name": "Adafruit 2.9 inch E-Ink Featherwing",
+    "category": "component",
+    "path": "4778 2.9 inch E-Ink Featherwing/4778 2.9 inch E-Ink Featherwing.step"
+  },
+  {
+    "id": "adafruit-4800",
+    "name": "Adafruit MagTag",
+    "category": "component",
+    "path": "4800 MagTag/4800 MagTag.step"
+  },
+  {
+    "id": "adafruit-4808",
+    "name": "Adafruit EMC2101 STEMMA QT",
+    "category": "component",
+    "path": "4808 EMC2101 STEMMA QT/4808 EMC2101 STEMMA QT.step"
+  },
+  {
+    "id": "adafruit-4816",
+    "name": "Adafruit BMP390 QT",
+    "category": "component",
+    "path": "4816 BMP390 QT/4816 BMP390 QT.step"
+  },
+  {
+    "id": "adafruit-4829",
+    "name": "Adafruit SGP40 Sensor",
+    "category": "sensor",
+    "path": "4829 SGP40 Sensor/4829 SGP40 Sensor.step"
+  },
+  {
+    "id": "adafruit-4836",
+    "name": "Adafruit Wii Nunchuck Adapter",
+    "category": "component",
+    "path": "4836 Wii Nunchuck Adapter/4836-Wii-Nunchuck-Adapter.step"
+  },
+  {
+    "id": "adafruit-4862",
+    "name": "Adafruit CYBERDECK Bonnet",
+    "category": "component",
+    "path": "4862 CYBERDECK Bonnet/4862 CyberDeck Bonnet.step"
+  },
+  {
+    "id": "adafruit-4863",
+    "name": "Adafruit CYBERDECK Hat",
+    "category": "component",
+    "path": "4863 CYBERDECK Hat/4863 CyberDeck HAT.step"
+  },
+  {
+    "id": "adafruit-4867",
+    "name": "Adafruit SCD-30 C02 Sensor",
+    "category": "sensor",
+    "path": "4867 SCD-30 C02 Sensor/4867 Adafruit SCD30.step"
+  },
+  {
+    "id": "adafruit-4870",
+    "name": "Adafruit Neo Trinkey",
+    "category": "component",
+    "path": "4870 Neo Trinkey/4870 Neo Trinkey.step"
+  },
+  {
+    "id": "adafruit-4884",
+    "name": "Adafruit Feather RP2040",
+    "category": "component",
+    "path": "4884 Feather RP2040/4884 Feather RP2040.step"
+  },
+  {
+    "id": "adafruit-4885",
+    "name": "Adafruit SHT40 Sensor",
+    "category": "sensor",
+    "path": "4885 SHT40 Sensor/4485 SHT40.step"
+  },
+  {
+    "id": "adafruit-4886",
+    "name": "Adafruit AW9523 LED Driver",
+    "category": "component",
+    "path": "4886 AW9523 LED Driver/4886 AW9523 LED Driver.step"
+  },
+  {
+    "id": "adafruit-4888",
+    "name": "Adafruit ItsyBitsy RP2040",
+    "category": "component",
+    "path": "4888 ItsyBitsy RP2040/4888 ItsyBitsy RP2040.step"
+  },
+  {
+    "id": "adafruit-4900",
+    "name": "Adafruit QTPy RP2040",
+    "category": "component",
+    "path": "4900 QTPy RP2040/4900 QTPY-RP2040.step"
+  },
+  {
+    "id": "adafruit-4903",
+    "name": "Adafruit ISO1540 I2C Isolator",
+    "category": "component",
+    "path": "4903 ISO1540 I2C Isolator/4903 ISO1540 I2C Isolator.step"
+  },
+  {
+    "id": "adafruit-4918",
+    "name": "Adafruit TCA8418 Stemma",
+    "category": "component",
+    "path": "4918 TCA8418 Stemma/4918 TCA8418 Stemma.step"
+  },
+  {
+    "id": "adafruit-4964",
+    "name": "Adafruit Rotary Trinkey",
+    "category": "component",
+    "path": "4964 Rotary Trinkey/4964 Rotary Trinkey.step"
+  },
+  {
+    "id": "adafruit-4978",
+    "name": "Adafruit NeoKey Breakout",
+    "category": "component",
+    "path": "4978 NeoKey Breakout/4978 NeoKey Breakout.step"
+  },
+  {
+    "id": "adafruit-4979",
+    "name": "Adafruit NeoKey FeatherWing",
+    "category": "component",
+    "path": "4979 NeoKey FeatherWing/4979 NeoKey FeatherWing.step"
+  },
+  {
+    "id": "adafruit-4980",
+    "name": "Adafruit NeoKey 1x4 QT",
+    "category": "component",
+    "path": "4980 NeoKey 1x4 QT/4980 NeoKey 1x4 QT.step"
+  },
+  {
+    "id": "adafruit-4985",
+    "name": "Adafruit Funhouse",
+    "category": "component",
+    "path": "4985 Funhouse/4985 FunHouse.step"
+  },
+  {
+    "id": "adafruit-4991",
+    "name": "Adafruit QT Rotary Encoder",
+    "category": "control",
+    "path": "4991 QT Rotary Encoder/4991 QT Rotary Encoder.step"
+  },
+  {
+    "id": "adafruit-5020",
+    "name": "Adafruit NeoKey Trinkey",
+    "category": "component",
+    "path": "5020 NeoKey Trinkey/5020 NeoKey Trinkey.step"
+  },
+  {
+    "id": "adafruit-5021",
+    "name": "Adafruit Slide Trinkey",
+    "category": "component",
+    "path": "5021 Slide Trinkey/5021 Slide Trinkey.step"
+  },
+  {
+    "id": "adafruit-5027",
+    "name": "Adafruit MCP9808 Stemma",
+    "category": "component",
+    "path": "5027 MCP9808 Stemma/5027 MCP9808 Stemma.step"
+  },
+  {
+    "id": "adafruit-5036",
+    "name": "Adafruit RGB Matrix 2.5mm",
+    "category": "component",
+    "path": "5036 RGB Matrix 2.5mm/5036 RGB Matrix.step"
+  },
+  {
+    "id": "adafruit-5046",
+    "name": "Adafruit BME688 Sensor",
+    "category": "sensor",
+    "path": "5046 BME688 Sensor/5046 BME688 Sensor.step"
+  },
+  {
+    "id": "adafruit-5056",
+    "name": "Adafruit Trinkey QT2040",
+    "category": "component",
+    "path": "5056 Trinkey QT2040/5056 Trinkey QT2040.step"
+  },
+  {
+    "id": "adafruit-5100",
+    "name": "Adafruit MacroPad RP2040",
+    "category": "component",
+    "path": "5100 MacroPad RP2040/5100 MacroPad RP2040.step"
+  },
+  {
+    "id": "adafruit-512",
+    "name": "Adafruit Analog 2-axis Joystick",
+    "category": "control",
+    "path": "512 Analog 2-axis Joystick/512 Analog 2-axis Joystick.step"
+  },
+  {
+    "id": "adafruit-5128-446967ca",
+    "name": "Adafruit MacroPad RP2040-Assembly",
+    "category": "component",
+    "path": "5128 MacroPad RP2040 Kit/5128 MacroPad RP2040-Assembly.step"
+  },
+  {
+    "id": "adafruit-5128-fffa3128",
+    "name": "Adafruit MacroPad RP2040-Keyplate",
+    "category": "component",
+    "path": "5128 MacroPad RP2040 Kit/5128 MacroPad RP2040-Keyplate.step"
+  },
+  {
+    "id": "adafruit-5128-6e521e99",
+    "name": "Adafruit MacroPad RP2040-bottom-plate",
+    "category": "component",
+    "path": "5128 MacroPad RP2040 Kit/5128 MacroPad RP2040-bottom-plate.step"
+  },
+  {
+    "id": "adafruit-5146",
+    "name": "Adafruit 24LC32 I2C EEPROM",
+    "category": "component",
+    "path": "5146 24LC32 I2C EEPROM/5146 24LC32 I2C EEPROM.step"
+  },
+  {
+    "id": "adafruit-5187",
+    "name": "Adafruit SCD-40 C02 Sensor",
+    "category": "sensor",
+    "path": "5187 SCD-40 C02 Sensor/5187 SCD-40 C02 Sensor.step"
+  },
+  {
+    "id": "adafruit-5188",
+    "name": "Adafruit DS3231 RTC",
+    "category": "component",
+    "path": "5188 DS3231 RTC/5188 DS3231 RTC.step"
+  },
+  {
+    "id": "adafruit-5200",
+    "name": "Adafruit Proto PiCowbell",
+    "category": "component",
+    "path": "5200 Proto PiCowbell/5200 Proto PiCowbell.step"
+  },
+  {
+    "id": "adafruit-5201",
+    "name": "Adafruit IS31FL3741 STEMMA",
+    "category": "component",
+    "path": "5201 IS31FL3741 STEMMA/5201 IS31FL3741 STEMMA.step"
+  },
+  {
+    "id": "adafruit-5210",
+    "name": "Adafruit LED Glasses IS31FL3741",
+    "category": "component",
+    "path": "5210 LED Glasses IS31FL3741/5210 LED Glasses-IS31FL3741.step"
+  },
+  {
+    "id": "adafruit-5217",
+    "name": "Adafruit LED Glasses nRF52840",
+    "category": "component",
+    "path": "5217 LED Glasses nRF52840/5217-LED-Glasses-nRF52840.step"
+  },
+  {
+    "id": "adafruit-5221",
+    "name": "Adafruit ANO Rotary Encoder",
+    "category": "control",
+    "path": "5221 ANO Rotary Encoder/5221 ANO Rotary Encoder.step"
+  },
+  {
+    "id": "adafruit-5295",
+    "name": "Adafruit NeoSlider Stemma",
+    "category": "component",
+    "path": "5295 NeoSlider Stemma/5295 NeoSlider Stemma.step"
+  },
+  {
+    "id": "adafruit-5300",
+    "name": "Adafruit ESP32-S2 TFT Feather",
+    "category": "display",
+    "path": "5300 ESP32-S2 TFT Feather/5300 ESP32-S2 TFT Feather.step"
+  },
+  {
+    "id": "adafruit-5302",
+    "name": "Adafruit KB2040",
+    "category": "component",
+    "path": "5302 KB2040/5302 KB2040.step"
+  },
+  {
+    "id": "adafruit-5303",
+    "name": "Adafruit Feather ESP32-S2",
+    "category": "component",
+    "path": "5303 Feather ESP32-S2/5303 Feather ESP32-S2.step"
+  },
+  {
+    "id": "adafruit-5323",
+    "name": "Adafruit Feather ESP32-S3",
+    "category": "component",
+    "path": "5323 Feather ESP32-S3/5323 Feather ESP32-S3.step"
+  },
+  {
+    "id": "adafruit-5325",
+    "name": "Adafruit QTPy ESP32S2",
+    "category": "component",
+    "path": "5325 QTPy ESP32S2/5325 QTPy ESP32S2.step"
+  },
+  {
+    "id": "adafruit-5345",
+    "name": "Adafruit Feather ESP32-S2 TFT Reverse",
+    "category": "display",
+    "path": "5345 Feather ESP32-S2 TFT Reverse/5345 Feather ESP32-S2 TFT Reverse.step"
+  },
+  {
+    "id": "adafruit-5346",
+    "name": "Adafruit MCP23017 Expander",
+    "category": "component",
+    "path": "5346 MCP23017 Expander/5346-MCP23017-Expander.step"
+  },
+  {
+    "id": "adafruit-5358-57c97993",
+    "name": "Adafruit Mag Connector (4-pin, Right Angle, Pads)",
+    "category": "connector",
+    "path": "5358 Mag Connector (4-pin, Right Angle)/5358 Mag Connector (4-pin, Right Angle, Pads).step"
+  },
+  {
+    "id": "adafruit-5358-51873113",
+    "name": "Adafruit Mag Connector (4-pin, Right Angle, Pins)",
+    "category": "connector",
+    "path": "5358 Mag Connector (4-pin, Right Angle)/5358 Mag Connector (4-pin, Right Angle, Pins).step"
+  },
+  {
+    "id": "adafruit-5359-95732832",
+    "name": "Adafruit Mag Connector (5-pin, Right Angle, Pads)",
+    "category": "connector",
+    "path": "5359 Mag Connector (5-pin, Right Angle)/5359 Mag Connector (5-pin, Right Angle, Pads).step"
+  },
+  {
+    "id": "adafruit-5359-40d6041e",
+    "name": "Adafruit Mag Connector (5-pin, Right Angle, Pins)",
+    "category": "connector",
+    "path": "5359 Mag Connector (5-pin, Right Angle)/5359 Mag Connector (5-pin, Right Angle, Pins).step"
+  },
+  {
+    "id": "adafruit-5360-4bc06dc4",
+    "name": "Adafruit Mag Connector (3-pin, Right Angle, Pads)",
+    "category": "connector",
+    "path": "5360 Mag Connector (3-pin, Right Angle)/5360 Mag Connector (3-pin, Right Angle, Pads).step"
+  },
+  {
+    "id": "adafruit-5360-acb9f668",
+    "name": "Adafruit Mag Connector (3-pin, Right Angle, Pins)",
+    "category": "connector",
+    "path": "5360 Mag Connector (3-pin, Right Angle)/5360 Mag Connector (3-pin, Right Angle, Pins).step"
+  },
+  {
+    "id": "adafruit-5378",
+    "name": "Adafruit VEML7700 Lux Sensor",
+    "category": "sensor",
+    "path": "5378 VEML7700 Lux Sensor/5378 VEML7700 Lux Sensor.step"
+  },
+  {
+    "id": "adafruit-5394",
+    "name": "Adafruit 1.9in TFT Display",
+    "category": "display",
+    "path": "5394 1.9in TFT Display/5394 1.9in TFT Display.step"
+  },
+  {
+    "id": "adafruit-5395",
+    "name": "Adafruit QT Py ESP32 PICO",
+    "category": "component",
+    "path": "5395 QT Py ESP32 PICO/5395 QT Py ESP32 PICO.step"
+  },
+  {
+    "id": "adafruit-5396",
+    "name": "Adafruit VL53L4CD Sensor",
+    "category": "sensor",
+    "path": "5396 VL53L4CD Sensor/5396 Adafruit VL53L4CD.step"
+  },
+  {
+    "id": "adafruit-5397",
+    "name": "Adafruit Lipo Charger BFF",
+    "category": "battery",
+    "path": "5397 Lipo Charger BFF/5397 Lipo Charger BFF.step"
+  },
+  {
+    "id": "adafruit-5400",
+    "name": "Adafruit ESP32 Feather V2",
+    "category": "component",
+    "path": "5400 ESP32 Feather V2/5400 ESP32 Feather V2.step"
+  },
+  {
+    "id": "adafruit-5405",
+    "name": "Adafruit QTPy ESP32 C3",
+    "category": "component",
+    "path": "5405 QTPy ESP32 C3/5405 QTPy ESP32 C3.step"
+  },
+  {
+    "id": "adafruit-5412-3ca9d1b5",
+    "name": "Adafruit Mag Connector (4-pin)",
+    "category": "connector",
+    "path": "5412 Mag Connector (USB to 4-pin)/5412 Mag Connector (4-pin).step"
+  },
+  {
+    "id": "adafruit-5412-ef0f63fb",
+    "name": "Adafruit Mag Connector (USB Connector)",
+    "category": "connector",
+    "path": "5412 Mag Connector (USB to 4-pin)/5412 Mag Connector (USB Connector).step"
+  },
+  {
+    "id": "adafruit-5413-e5e33043",
+    "name": "Adafruit Mag Connector (5-pin, Straight, Pads)",
+    "category": "connector",
+    "path": "5413 Mag Connector (5-pin, Straight)/5413 Mag Connector (5-pin, Straight, Pads).step"
+  },
+  {
+    "id": "adafruit-5413-af652567",
+    "name": "Adafruit Mag Connector (5-pin, Straight, Pins)",
+    "category": "connector",
+    "path": "5413 Mag Connector (5-pin, Straight)/5413 Mag Connector (5-pin, Straight, Pins).step"
+  },
+  {
+    "id": "adafruit-5420",
+    "name": "Adafruit MEMENTO",
+    "category": "component",
+    "path": "5420 MEMENTO/5420 MEMENTO.step"
+  },
+  {
+    "id": "adafruit-5423",
+    "name": "Adafruit TSC2007 I2C Resistive Touch",
+    "category": "component",
+    "path": "5423 TSC2007 I2C Resistive Touch/5423 TSC2007 I2C Resistive Touch.step"
+  },
+  {
+    "id": "adafruit-5426",
+    "name": "Adafruit QT Py ESP32-S3",
+    "category": "component",
+    "path": "5426 QT Py ESP32-S3/5426 QT Py ESP32-S3.step"
+  },
+  {
+    "id": "adafruit-5483",
+    "name": "Adafruit Feather ESP32-S3 TFT",
+    "category": "display",
+    "path": "5483 Feather ESP32-S3 TFT/5483 Feather ESP32-S3 TFT.step"
+  },
+  {
+    "id": "adafruit-5499",
+    "name": "Adafruit PB86-A1R",
+    "category": "component",
+    "path": "5499 PB86-A1R/Adafruit PB86-1AR v1.step"
+  },
+  {
+    "id": "adafruit-5543",
+    "name": "Adafruit LSM6DS3-LIS3MDL",
+    "category": "component",
+    "path": "5543 LSM6DS3-LIS3MDL/5543 LSM6DS3-LIS3MDL.step"
+  },
+  {
+    "id": "adafruit-5579",
+    "name": "Adafruit MMC5603 Magnetometer",
+    "category": "component",
+    "path": "5579 MMC5603 Magnetometer/5579 MMC5603 Magnetometer.step"
+  },
+  {
+    "id": "adafruit-5580",
+    "name": "Adafruit MAX17048",
+    "category": "component",
+    "path": "5580 MAX17048/5580 MAX17048.step"
+  },
+  {
+    "id": "adafruit-5606",
+    "name": "Adafruit ENS160 Sensor",
+    "category": "sensor",
+    "path": "5606 ENS160 Sensor/5606 ENS160 Sensor.step"
+  },
+  {
+    "id": "adafruit-562",
+    "name": "Adafruit 10K Potentiometer",
+    "category": "control",
+    "path": "562 10K Potentiometer/562 10K Potentiometer.step"
+  },
+  {
+    "id": "adafruit-5625",
+    "name": "Adafruit Stemma 5 Port Hub",
+    "category": "component",
+    "path": "5625 Stemma 5 Port Hub/5625 Stemma 5 Port Hub.step"
+  },
+  {
+    "id": "adafruit-5626",
+    "name": "Adafruit PCA9548 Stemma",
+    "category": "component",
+    "path": "5626 PCA9548 Stemma/5626 PCA9548 Stemma.step"
+  },
+  {
+    "id": "adafruit-5628",
+    "name": "Adafruit Mini Joycon Thumbstick",
+    "category": "component",
+    "path": "5628 Mini Joycon Thumbstick/5628 Mini Joycon Thumbstick.step"
+  },
+  {
+    "id": "adafruit-5631",
+    "name": "Adafruit PB86 Breakout",
+    "category": "component",
+    "path": "5631 PB86 Breakout/5631 PB86 Breakout.step"
+  },
+  {
+    "id": "adafruit-5639",
+    "name": "Adafruit IR LED Emitter",
+    "category": "component",
+    "path": "5639 IR LED Emitter/5639 IR LED Emitter.step"
+  },
+  {
+    "id": "adafruit-5644",
+    "name": "Adafruit TPS61040 Boost",
+    "category": "component",
+    "path": "5644 TPS61040 Boost/5644 TPS61040 Boost.step"
+  },
+  {
+    "id": "adafruit-5645",
+    "name": "Adafruit NeoPixel Driver BFF",
+    "category": "component",
+    "path": "5645 NeoPixel Driver BFF/5645 NeoPixel Driver BFF.step"
+  },
+  {
+    "id": "adafruit-5646",
+    "name": "Adafruit NeoPixel Grid 5x5 BFF",
+    "category": "component",
+    "path": "5646 NeoPixel Grid 5x5 BFF/5646 NeoPixel Grid 5x5 BFF.step"
+  },
+  {
+    "id": "adafruit-5648",
+    "name": "Adafruit MOSFET Driver",
+    "category": "component",
+    "path": "5648 MOSFET Driver/5648 MOSFET Driver.step"
+  },
+  {
+    "id": "adafruit-5649",
+    "name": "Adafruit 3V to 5V Level Booster",
+    "category": "component",
+    "path": "5649 3V to 5V Level Booster/5649 3V to 5V Level Booster.step"
+  },
+  {
+    "id": "adafruit-5650",
+    "name": "Adafruit Feather RP2040 Scorpio",
+    "category": "component",
+    "path": "5650 Feather RP2040 Scorpio/5650 Feather RP2040 Scorpio.step"
+  },
+  {
+    "id": "adafruit-5663",
+    "name": "Adafruit PCA9546 Multiplexer",
+    "category": "component",
+    "path": "5663 PCA9546 Multiplexer/5663 PCA9546 Multiplexer.step"
+  },
+  {
+    "id": "adafruit-5664",
+    "name": "Adafruit PCA9546 Stemma QT",
+    "category": "component",
+    "path": "5664 PCA9546 Stemma QT/5664 PCA9546 Stemma QT.step"
+  },
+  {
+    "id": "adafruit-5665",
+    "name": "Adafruit SHT45 Sensor",
+    "category": "sensor",
+    "path": "5665 SHT45 Sensor/5665 SHT45 Sensor.step"
+  },
+  {
+    "id": "adafruit-5666",
+    "name": "Adafruit Iot Button NeoPixel BFF",
+    "category": "control",
+    "path": "5666 Iot Button NeoPixel BFF/5666 Iot Button NeoPixel BFF.step"
+  },
+  {
+    "id": "adafruit-5691",
+    "name": "Adafruit Feather ESP32 S3 Reverse TFT",
+    "category": "display",
+    "path": "5691 Feather ESP32 S3 Reverse TFT/5691 ESP32 S3 Reverse TFT Feather.step"
+  },
+  {
+    "id": "adafruit-5703",
+    "name": "Adafruit PiCowbell Adalogger",
+    "category": "component",
+    "path": "5703 PiCowbell Adalogger/5703 PiCowbell Adalogger.step"
+  },
+  {
+    "id": "adafruit-5708",
+    "name": "Adafruit CAN Pal",
+    "category": "component",
+    "path": "5708 CAN Pal/5708 CAN Pal.step"
+  },
+  {
+    "id": "adafruit-5710",
+    "name": "Adafruit Feather RP2040 DVI",
+    "category": "component",
+    "path": "5710 Feather RP2040 DVI/5710 Feather RP2040 DVI.step"
+  },
+  {
+    "id": "adafruit-5712",
+    "name": "Adafruit Feather RP2040 RFM69",
+    "category": "component",
+    "path": "5712 Feather RP2040 RFM69/5712 Feather RP2040 RFM69.step"
+  },
+  {
+    "id": "adafruit-5723",
+    "name": "Adafruit Feather RP2040 USB Host",
+    "category": "connector",
+    "path": "5723 Feather RP2040 USB Host/5723 Feather RP2040 USB Host.step"
+  },
+  {
+    "id": "adafruit-5724",
+    "name": "Adafruit Feather RP2040 CAN",
+    "category": "component",
+    "path": "5724 Feather RP2040 CAN/5724 Feather RP2040 CAN.step"
+  },
+  {
+    "id": "adafruit-5740",
+    "name": "Adafruit ANO Rotary Encoder QT",
+    "category": "control",
+    "path": "5740 ANO Rotary Encoder QT/5740 ANO Rotary Encoder QT.step"
+  },
+  {
+    "id": "adafruit-5743",
+    "name": "Adafruit Mini Gamepad STEMMA QT",
+    "category": "component",
+    "path": "5743 Mini Gamepad STEMMA QT/5743 Mini Gamepad STEMMA QT.step"
+  },
+  {
+    "id": "adafruit-5745",
+    "name": "Adafruit PiCowbell DVI",
+    "category": "component",
+    "path": "5745 PiCowbell DVI/5745 PiCowbell DVI.step"
+  },
+  {
+    "id": "adafruit-5752",
+    "name": "Adafruit Quad Rotary Breakout",
+    "category": "component",
+    "path": "5752 Quad Rotary Breakout/5752 Quad Rotary Breakout.step"
+  },
+  {
+    "id": "adafruit-5753",
+    "name": "Adafruit PC Joystick Adapter",
+    "category": "control",
+    "path": "5753 PC Joystick Adapter/5753 PC Joystick Adapter.step"
+  },
+  {
+    "id": "adafruit-5766",
+    "name": "Adafruit NeoDriver STEMMA QT",
+    "category": "component",
+    "path": "5766 NeoDriver STEMMA QT/5766 NeoDriver STEMMA QT.step"
+  },
+  {
+    "id": "adafruit-5768",
+    "name": "Adafruit Feather RP2040 PropMaker",
+    "category": "component",
+    "path": "5768 Feather RP2040 PropMaker/5768 Feather RP2040 PropMaker.step"
+  },
+  {
+    "id": "adafruit-5769",
+    "name": "Adafruit Audio BFF",
+    "category": "component",
+    "path": "5769 Audio BFF/5769 Audio BFF.step"
+  },
+  {
+    "id": "adafruit-5778",
+    "name": "Adafruit Matrix Portal S3",
+    "category": "component",
+    "path": "5778 Matrix Portal S3/5778 Matrix Portal S3.step"
+  },
+  {
+    "id": "adafruit-5800",
+    "name": "Adafruit Qualia ESP32-S3",
+    "category": "component",
+    "path": "5800 Qualia ESP32-S3/5800-Qualia-ESP32-S3.step"
+  },
+  {
+    "id": "adafruit-5807",
+    "name": "Adafruit HUSB238 Breakout",
+    "category": "connector",
+    "path": "5807 HUSB238 Breakout/5807 HUSB238 Breakout.step"
+  },
+  {
+    "id": "adafruit-5810",
+    "name": "Adafruit VCNL4020 Sensor",
+    "category": "sensor",
+    "path": "5810 VCNL4020 Sensor/5810 VCNL4020 Sensor.step"
+  },
+  {
+    "id": "adafruit-5832",
+    "name": "Adafruit INA228 STEMMA QT",
+    "category": "component",
+    "path": "5832 INA228 STEMMA QT/5832 INA228 STEMMA QT.step"
+  },
+  {
+    "id": "adafruit-5858",
+    "name": "Adafruit USB Host FeatherWing",
+    "category": "connector",
+    "path": "5858 USB Host FeatherWing/5858 USB Host FeatherWing.step"
+  },
+  {
+    "id": "adafruit-5877",
+    "name": "Adafruit CAN Bus BFF",
+    "category": "component",
+    "path": "5877 CAN Bus BFF/5877 CAN Bus BFF.step"
+  },
+  {
+    "id": "adafruit-5880",
+    "name": "Adafruit Rotary Encoder I2C STEMMA QT",
+    "category": "control",
+    "path": "5880 Rotary Encoder I2C STEMMA QT/5880 Rotary Encoder I2C STEMMA QT.step"
+  },
+  {
+    "id": "adafruit-5889",
+    "name": "Adafruit ItsyBitsy ESP32",
+    "category": "component",
+    "path": "5889 ItsyBitsy ESP32/5889 ItsyBitsy ESP32.step"
+  },
+  {
+    "id": "adafruit-5905",
+    "name": "Adafruit Proto PiCowBell",
+    "category": "component",
+    "path": "5905 Proto PiCowBell/5905 Proto PiCowBell.step"
+  },
+  {
+    "id": "adafruit-5906",
+    "name": "Adafruit Proto Doubler PiCowBell",
+    "category": "component",
+    "path": "5906 Proto Doubler PiCowBell/5906 Proto Doubler PiCowBell.step"
+  },
+  {
+    "id": "adafruit-5907",
+    "name": "Adafruit Terminal PiCowbell",
+    "category": "component",
+    "path": "5907 Terminal PiCowbell/5907 Terminal PiCowbell.step"
+  },
+  {
+    "id": "adafruit-5913",
+    "name": "Adafruit TCRT1000 Sensor",
+    "category": "sensor",
+    "path": "5913 TCRT1000 Sensor/5913 TCRT1000 Sensor.step"
+  },
+  {
+    "id": "adafruit-592",
+    "name": "Adafruit microUSB B Connector Cable",
+    "category": "connector",
+    "path": "592 microUSB B Connector Cable/592 microUSB B Connector Cable.step"
+  },
+  {
+    "id": "adafruit-5939",
+    "name": "Adafruit IR Remote Receiver",
+    "category": "component",
+    "path": "5939 IR Remote Receiver/5939 IR Remote Receiver.step"
+  },
+  {
+    "id": "adafruit-5945",
+    "name": "Adafruit PiCowbell Camera",
+    "category": "component",
+    "path": "5945 PiCowbell Camera/5945 PiCowbell Camera.step"
+  },
+  {
+    "id": "adafruit-5953",
+    "name": "Adafruit Pixel Trinkey",
+    "category": "component",
+    "path": "5953 Pixel Trinkey/5953 Pixel Trinkey.step"
+  },
+  {
+    "id": "adafruit-5954",
+    "name": "Adafruit TRRS Trinkey",
+    "category": "component",
+    "path": "5954 TRRS Trinkey/5954 TRRS Trinkey.step"
+  },
+  {
+    "id": "adafruit-5964",
+    "name": "Adafruit SEN5X Adapter Breakout",
+    "category": "component",
+    "path": "5964 SEN5X Adapter Breakout/5964 SEN5X Adapter Breakout.step"
+  },
+  {
+    "id": "adafruit-5967",
+    "name": "Adafruit Proto Tripler PiCowBell",
+    "category": "component",
+    "path": "5967 Proto Tripler PiCowBell/5967 Proto Tripler PiCowBell.step"
+  },
+  {
+    "id": "adafruit-5975",
+    "name": "Adafruit NeoPixel Breakout",
+    "category": "component",
+    "path": "5975 NeoPixel Breakout/5975 NeoPixel Breakout.step"
+  },
+  {
+    "id": "adafruit-5978",
+    "name": "Adafruit USB-C Plug Breakout",
+    "category": "connector",
+    "path": "5978 USB-C Plug Breakout/5978 USB-C Plug Breakout.step"
+  },
+  {
+    "id": "adafruit-5980",
+    "name": "Adafruit Feather RP2040 Adalogger",
+    "category": "component",
+    "path": "5980 Feather RP2040 Adalogger/5980 Feather RP2040 Adalogger.step"
+  },
+  {
+    "id": "adafruit-5981",
+    "name": "Adafruit TRRS Trinkey Case",
+    "category": "component",
+    "path": "5981 TRRS Trinkey Case/5981 TRRS Trinkey Case.step"
+  },
+  {
+    "id": "adafruit-5988",
+    "name": "Adafruit RS-232 Level Shifter",
+    "category": "component",
+    "path": "5988 RS-232 Level Shifter/5988 RS-232 Level Shifter.step"
+  },
+  {
+    "id": "adafruit-5991",
+    "name": "Adafruit HUSB238 USBC",
+    "category": "connector",
+    "path": "5991 HUSB238 USBC/5991 HUSB238 USBC.step"
+  },
+  {
+    "id": "adafruit-5993",
+    "name": "Adafruit USB-C Vertical Breakout",
+    "category": "connector",
+    "path": "5993 USB-C Vertical Breakout/5993 USB-C Vertical Breakout.step"
+  },
+  {
+    "id": "adafruit-5997",
+    "name": "Adafruit CH334F 4-Port Hub",
+    "category": "component",
+    "path": "5997 CH334F 4-Port Hub/5997-CH334F-4-Port-Hub.step"
+  },
+  {
+    "id": "adafruit-5998",
+    "name": "Adafruit Pixel Trinkey Case",
+    "category": "component",
+    "path": "5998 Pixel Trinkey Case/5998 Pixel Trinkey Case.step"
+  },
+  {
+    "id": "adafruit-5999",
+    "name": "Adafruit CH334F 2-Port HUB",
+    "category": "component",
+    "path": "5999 CH334F 2-Port HUB/5999 CH334F 2-Port HUB.step"
+  },
+  {
+    "id": "adafruit-6000",
+    "name": "Adafruit Feather RP2350",
+    "category": "component",
+    "path": "6000 Feather RP2350/6000 Feather RP2350.step"
+  },
+  {
+    "id": "adafruit-6002",
+    "name": "Adafruit QT Py Case",
+    "category": "component",
+    "path": "6002 QT Py Case/6002 QTPy Case.step"
+  },
+  {
+    "id": "adafruit-6003",
+    "name": "Adafruit Metro RP2350",
+    "category": "component",
+    "path": "6003 Metro RP2350/6003 Metro RP2350.step"
+  },
+  {
+    "id": "adafruit-6049",
+    "name": "Adafruit I2S MEMS Microphone",
+    "category": "component",
+    "path": "6049 I2S MEMS Microphone/6049 I2S MEMS Microphone.step"
+  },
+  {
+    "id": "adafruit-6055",
+    "name": "Adafruit HSTX to DVI Adapter",
+    "category": "component",
+    "path": "6055 HSTX to DVI Adapter/6055 HSTX to DVI Adapter.step"
+  },
+  {
+    "id": "adafruit-6057",
+    "name": "Adafruit Feather RP2040 USB Case",
+    "category": "connector",
+    "path": "6057 Feather RP2040 USB Case/6057 Feather RP2040 USB Case.step"
+  },
+  {
+    "id": "adafruit-6062",
+    "name": "Adafruit INA3221 Power Monitor",
+    "category": "component",
+    "path": "6062 INA3221 Power Monitor/6062 INA3221 Power Monitor.step"
+  },
+  {
+    "id": "adafruit-6064",
+    "name": "Adafruit VCNL4200 Breakout",
+    "category": "component",
+    "path": "6064 VCNL4200 Breakout/6064 VCNL4200 Breakout.step"
+  },
+  {
+    "id": "adafruit-6066",
+    "name": "Adafruit Pixel Shifter",
+    "category": "component",
+    "path": "6066 Pixel Shifter/6066 Pixel Shifter.step"
+  },
+  {
+    "id": "adafruit-6067",
+    "name": "Adafruit LPS28 Pressure Sensor",
+    "category": "sensor",
+    "path": "6067 LPS28 Pressure Sensor/Adafruit LPS28 Pressure Sensor.step"
+  },
+  {
+    "id": "adafruit-6091",
+    "name": "Adafruit bq25185 USB Charger",
+    "category": "connector",
+    "path": "6091 bq25185 USB Charger/6091 bq25185 USB Charger.step"
+  },
+  {
+    "id": "adafruit-6092",
+    "name": "Adafruit BQ25185 3V Buck",
+    "category": "component",
+    "path": "6092 BQ25185 3V Buck/6092 BQ25185 3V Buck.step"
+  },
+  {
+    "id": "adafruit-610",
+    "name": "Adafruit DC Jack",
+    "category": "connector",
+    "path": "610 DC Jack/610 DC Jack.step"
+  },
+  {
+    "id": "adafruit-6100",
+    "name": "Adafruit Sparkle Motion",
+    "category": "component",
+    "path": "6100 Sparkle Motion/6100 Sparkle Motion.step"
+  },
+  {
+    "id": "adafruit-6106",
+    "name": "Adafruit BQ25185 5V",
+    "category": "component",
+    "path": "6106 BQ25185 5V/6106 BQ25185 5V.step"
+  },
+  {
+    "id": "adafruit-6109",
+    "name": "Adafruit A4988 Driver",
+    "category": "component",
+    "path": "6109 A4988 Driver/6109 A4988 Driver.step"
+  },
+  {
+    "id": "adafruit-6114",
+    "name": "Adafruit USB Solar Charger Case",
+    "category": "connector",
+    "path": "6114 USB Solar Charger Case/6114 USB Solar Charger Case.step"
+  },
+  {
+    "id": "adafruit-6118",
+    "name": "Adafruit USB-C HDMI Extension Cable",
+    "category": "connector",
+    "path": "6118 USB-C HDMI Extension Cable/6118 USB-C HDMI Extension Cable.step"
+  },
+  {
+    "id": "adafruit-6121",
+    "name": "Adafruit TMC2209 Driver",
+    "category": "component",
+    "path": "6121 TMC2209 Driver/6121 TMC2209 Driver.step"
+  },
+  {
+    "id": "adafruit-6124",
+    "name": "Adafruit BQ25185 3V Case",
+    "category": "component",
+    "path": "6124 BQ25185 3V Case/6124 BQ25185 3V Buck Case.step"
+  },
+  {
+    "id": "adafruit-6126",
+    "name": "Adafruit BQ26185 5V Case",
+    "category": "component",
+    "path": "6126 BQ26185 5V Case/6126 BQ25185 5V Buck Case.step"
+  },
+  {
+    "id": "adafruit-6160",
+    "name": "Adafruit Sparkle Motion Mini",
+    "category": "component",
+    "path": "6160 Sparkle Motion Mini/6160 Sparkle Motion Mini.step"
+  },
+  {
+    "id": "adafruit-6178",
+    "name": "Adafruit 1.28in Round TFT",
+    "category": "display",
+    "path": "6178 1.28in Round TFT/6178 1.28in Round TFT.step"
+  },
+  {
+    "id": "adafruit-6200",
+    "name": "Adafruit Fruit Jam",
+    "category": "component",
+    "path": "6200 Fruit Jam/6200 Fruit Jam.step"
+  },
+  {
+    "id": "adafruit-6223",
+    "name": "Adafruit DAC7578 Breakout",
+    "category": "component",
+    "path": "6223 DAC7578 Breakout/6223 DAC7578 Breakout.step"
+  },
+  {
+    "id": "adafruit-6241",
+    "name": "Adafruit Feather DVI Case",
+    "category": "component",
+    "path": "6241 Feather DVI Case/6241 Feather DVI Case.step"
+  },
+  {
+    "id": "adafruit-6250",
+    "name": "Adafruit PCM510x I2S DAC",
+    "category": "component",
+    "path": "6250 PCM510x I2S DAC/6250 PCM510x I2S DAC.step"
+  },
+  {
+    "id": "adafruit-6252",
+    "name": "Adafruit Pico Case",
+    "category": "component",
+    "path": "6252 Pico Case/6252 Pico Case.step"
+  },
+  {
+    "id": "adafruit-6280",
+    "name": "Adafruit TPS65131 Boost Converter",
+    "category": "component",
+    "path": "6280 TPS65131 Boost Converter/6280 TPS65131 Boost Converter.step"
+  },
+  {
+    "id": "adafruit-6299",
+    "name": "Adafruit Mini Sparkle Motion Case",
+    "category": "component",
+    "path": "6299 Mini Sparkle Motion Case/6299 Mini Sparkle Motion Case.step"
+  },
+  {
+    "id": "adafruit-6301",
+    "name": "Adafruit Sparkle Motion Case",
+    "category": "component",
+    "path": "6301 Sparkle Motion Case/6301 Sparkle Motion Case.step"
+  },
+  {
+    "id": "adafruit-6309",
+    "name": "Adafruit TLV320DAC3100 I2S DAC",
+    "category": "component",
+    "path": "6309 TLV320DAC3100 I2S DAC/6309 TLV320DAC3100 I2S DAC.step"
+  },
+  {
+    "id": "adafruit-6318",
+    "name": "Adafruit Solenoid Driver 8 Channel",
+    "category": "component",
+    "path": "6318 Solenoid Driver 8 Channel/6318 Solenoid Driver 8 Channel.step"
+  },
+  {
+    "id": "adafruit-6323",
+    "name": "Adafruit USB C Fixer",
+    "category": "connector",
+    "path": "6323 USB C Fixer/6323 USB C Fixer.step"
+  },
+  {
+    "id": "adafruit-6331",
+    "name": "Adafruit SEN6X Breakout",
+    "category": "component",
+    "path": "6331 SEN6X Breakout/6331 SEN6X Breakout.step"
+  },
+  {
+    "id": "adafruit-6332",
+    "name": "Adafruit Sparkle Motion Stick",
+    "category": "component",
+    "path": "6332 Sparkle Motion Stick/6332 Sparkle Motion Stick.step"
+  },
+  {
+    "id": "adafruit-6335",
+    "name": "Adafruit OPT4048 XYZ Color Sensor",
+    "category": "sensor",
+    "path": "6335 OPT4048 XYZ Color Sensor/6335 OPT4048 XYZ Color Sensor.step"
+  },
+  {
+    "id": "adafruit-6340",
+    "name": "Adafruit INA237 Power Monitor",
+    "category": "component",
+    "path": "6340 INA237 Power Monitor/6340 INA237 Power Monitor.step"
+  },
+  {
+    "id": "adafruit-6348",
+    "name": "Adafruit Wiz5500 Ethernet Breakout",
+    "category": "component",
+    "path": "6348 Wiz5500 Ethernet Breakout/6348 Wiz5500 Ethernet Breakout.step"
+  },
+  {
+    "id": "adafruit-6353",
+    "name": "Adafruit STSPIN220 Stepper Motor Driver",
+    "category": "motor",
+    "path": "6353 STSPIN220 Stepper Motor Driver/6353 STSPIN220 Stepper Motor Driver.step"
+  },
+  {
+    "id": "adafruit-6354",
+    "name": "Adafruit TPS61169 Constant Current",
+    "category": "component",
+    "path": "6354 TPS61169 Constant Current/6354 TPS61169 Constant Current.step"
+  },
+  {
+    "id": "adafruit-6357",
+    "name": "Adafruit AS5600 Magnetic Sensor",
+    "category": "sensor",
+    "path": "6357 AS5600 Magnetic Sensor/6357 AS5600 Magnetic Sensor.step"
+  },
+  {
+    "id": "adafruit-6358",
+    "name": "Adafruit Triple LED Matrix Bonnet",
+    "category": "component",
+    "path": "6358 Triple LED Matrix Bonnet/6358 Triple LED Matrix Bonnet.step"
+  },
+  {
+    "id": "adafruit-6359",
+    "name": "Adafruit LM73100 Ideal Diode",
+    "category": "component",
+    "path": "6359 LM73100 Ideal Diode/6359 LM73100 Ideal Diode.step"
+  },
+  {
+    "id": "adafruit-6362",
+    "name": "Adafruit Simple Soil Moisture Sensor",
+    "category": "sensor",
+    "path": "6362 Simple Soil Moisture Sensor/6362 Simple Soil Moisture Sensor.step"
+  },
+  {
+    "id": "adafruit-6363",
+    "name": "Adafruit PiCowBell HSTX DVI",
+    "category": "component",
+    "path": "6363 PiCowBell HSTX DVI/6363 PiCowBell HSTX DVI.step"
+  },
+  {
+    "id": "adafruit-6365",
+    "name": "Adafruit Pi STEMMA QT Breakout",
+    "category": "component",
+    "path": "6365 Pi STEMMA QT Breakout/6365 Pi STEMMA QT Breakout.step"
+  },
+  {
+    "id": "adafruit-6366",
+    "name": "Adafruit 2.13in Tri-Color eInk",
+    "category": "display",
+    "path": "6366 2.13in Tri-Color eInk/6366 2.13in Tri-Color eInk.step"
+  },
+  {
+    "id": "adafruit-6387",
+    "name": "Adafruit NeoPot",
+    "category": "component",
+    "path": "6387 NeoPot/6387 NeoPot.step"
+  },
+  {
+    "id": "adafruit-6388",
+    "name": "Adafruit QMC5883P Magnetometer",
+    "category": "component",
+    "path": "6388 QMC5883P Magnetometer/6388 QMC5883P Magnetometer.step"
+  },
+  {
+    "id": "adafruit-64",
+    "name": "Adafruit Halfsize Breadboard",
+    "category": "component",
+    "path": "64 Halfsize Breadboard/64 Halfsize Breadboard.step"
+  },
+  {
+    "id": "adafruit-6403",
+    "name": "Adafruit MLX90632 FIR Sensor",
+    "category": "sensor",
+    "path": "6403 MLX90632 FIR Sensor/6403 MLX90632 FIR Sensor.step"
+  },
+  {
+    "id": "adafruit-6413",
+    "name": "Adafruit BMP585 Pressure Sensor",
+    "category": "sensor",
+    "path": "6413 BMP585 Pressure Sensor/6413 BMP585 Pressure Sensor.step"
+  },
+  {
+    "id": "adafruit-6418",
+    "name": "Adafruit E-Ink Bonnet",
+    "category": "component",
+    "path": "6418 E-Ink Bonnet/6418 E-Ink Bonnet.step"
+  },
+  {
+    "id": "adafruit-6420",
+    "name": "Adafruit SPA006-003 Temp Pressure Sensor",
+    "category": "sensor",
+    "path": "6420 SPA006-003 Temp Pressure Sensor/6420 SPA006-003 Temp Pressure Sensor.step"
+  },
+  {
+    "id": "adafruit-6421",
+    "name": "Adafruit PCM5122 I2S DAC",
+    "category": "component",
+    "path": "6421 PCM5122 I2S DAC/6421 PCM5122 I2S DAC.step"
+  },
+  {
+    "id": "adafruit-6425",
+    "name": "Adafruit Fruit Jam Case",
+    "category": "component",
+    "path": "6425 Fruit Jam Case/6425 Fruit Jam Case.step"
+  },
+  {
+    "id": "adafruit-6426",
+    "name": "Adafruit STHS34PF80 IR Presence Sensor",
+    "category": "sensor",
+    "path": "6426 STHS34PF80 IR Presence Sensor/6426 STHS34PF80 IR Presence Sensor.step"
+  },
+  {
+    "id": "adafruit-6431",
+    "name": "Adafruit ENS161 MOX Gas Sensor",
+    "category": "sensor",
+    "path": "6431 ENS161 MOX Gas Sensor/6431 ENS161 MOX Gas Sensor.step"
+  },
+  {
+    "id": "adafruit-6494",
+    "name": "Adafruit ADS7128 ADC GPIO Expander",
+    "category": "component",
+    "path": "6494 ADS7128 ADC GPIO Expander/6494 ADS7128 ADC GPIO Expander.step"
+  },
+  {
+    "id": "adafruit-6495",
+    "name": "Adafruit Terminal Block BFF",
+    "category": "component",
+    "path": "6495 Terminal Block BFF/6495 Terminal Block BFF.step"
+  },
+  {
+    "id": "adafruit-6498",
+    "name": "Adafruit MAX44009 Light Sensor",
+    "category": "sensor",
+    "path": "6498 MAX44009 Light Sensor/6498 MAX44009 Light Sensor.step"
+  },
+  {
+    "id": "adafruit-6501",
+    "name": "Adafruit TMF8806 ToF Sensor",
+    "category": "sensor",
+    "path": "6501 TMF8806 ToF Sensor/6501 TMF8806 ToF Sensor.step"
+  },
+  {
+    "id": "adafruit-6513",
+    "name": "Adafruit MAX98357 Stereo Amp",
+    "category": "component",
+    "path": "6513 MAX98357 Stereo Amp/6513 MAX98357 Stereo Amp.step"
+  },
+  {
+    "id": "adafruit-6516",
+    "name": "Adafruit GP8403 I2C DAC",
+    "category": "component",
+    "path": "6516 GP8403 I2C DAC/6516 GP8403 I2C DAC.step"
+  },
+  {
+    "id": "adafruit-6522",
+    "name": "Adafruit TMF8801 ToF Sensor",
+    "category": "sensor",
+    "path": "6522 TMF8801 ToF Sensor/6522 TMF8801 ToF Sensor.step"
+  },
+  {
+    "id": "adafruit-6524",
+    "name": "Adafruit TSL2585 UVA Ambient Light Sensor",
+    "category": "sensor",
+    "path": "6524 TSL2585 UVA Ambient Light Sensor/6524 TSL2585 UVA Ambient Light Sensor.step"
+  },
+  {
+    "id": "adafruit-6525",
+    "name": "Adafruit TCS3448 Light Color Sensor",
+    "category": "sensor",
+    "path": "6525 TCS3448 Light Color Sensor/6525 TCS3448 Light Color Sensor.step"
+  },
+  {
+    "id": "adafruit-6536",
+    "name": "Adafruit Metro ESP32-P4 rev A1",
+    "category": "component",
+    "path": "6536 Metro ESP32-P4 rev A1/6536 Metro ESP32-P4 rev A1.step"
+  },
+  {
+    "id": "adafruit-6538",
+    "name": "Adafruit RV-8803 RTC Breakout",
+    "category": "component",
+    "path": "6538 RV-8803 RTC Breakout/6538 RV-8803 RTC Breakout.step"
+  },
+  {
+    "id": "adafruit-6539",
+    "name": "Adafruit LT8912B DSI to DVI Converter",
+    "category": "component",
+    "path": "6539 LT8912B DSI to DVI Converter/6539 LT8912B DSI to DVI Converter.step"
+  },
+  {
+    "id": "adafruit-67",
+    "name": "Adafruit 9V Battery Holder",
+    "category": "battery",
+    "path": "67 9V Battery Holder/67 9V battery holder.step"
+  },
+  {
+    "id": "adafruit-711",
+    "name": "Adafruit DC Toy Motor",
+    "category": "motor",
+    "path": "711 DC Toy Motor/711 DC Toy Motor.step"
+  },
+  {
+    "id": "adafruit-723",
+    "name": "Adafruit Minty Perma-Proto",
+    "category": "component",
+    "path": "723 Minty Perma-Proto/723 Minty Perma-Proto.step"
+  },
+  {
+    "id": "adafruit-727",
+    "name": "Adafruit 3x AAA Battery Holder",
+    "category": "battery",
+    "path": "727 3x AAA Battery Holder/727 3xAAA JST Battery Holder.step"
+  },
+  {
+    "id": "adafruit-770",
+    "name": "Adafruit 2xAA battery holder",
+    "category": "battery",
+    "path": "770 2xAA battery holder/770 2xAA battery holder.step"
+  },
+  {
+    "id": "adafruit-805",
+    "name": "Adafruit slide switch",
+    "category": "control",
+    "path": "805 slide switch/805 slide switch.step"
+  },
+  {
+    "id": "adafruit-815",
+    "name": "Adafruit Servo Driver 16 Channel",
+    "category": "motor",
+    "path": "815 Servo Driver 16 Channel/815 Servo Driver 16 Channel.step"
+  },
+  {
+    "id": "adafruit-817",
+    "name": "Adafruit Zippy Micro Switch",
+    "category": "control",
+    "path": "817 Zippy Micro Switch/817 micro switch ZIPPY.step"
+  },
+  {
+    "id": "adafruit-830",
+    "name": "Adafruit Battery Holder",
+    "category": "battery",
+    "path": "830 Battery Holder/830 Battery Holder 4xAA.step"
+  },
+  {
+    "id": "adafruit-858",
+    "name": "Adafruit Stepper Motor 5VDC",
+    "category": "motor",
+    "path": "858 Stepper Motor 5VDC/858 Stepper Motor 5VDC.step"
+  },
+  {
+    "id": "adafruit-870",
+    "name": "Adafruit Mini 8x8 LED Matrix Backpack",
+    "category": "component",
+    "path": "870 Mini 8x8 LED Matrix Backpack/870 Mini 8x8 LED Matrix Backpack.step"
+  },
+  {
+    "id": "adafruit-875",
+    "name": "Adafruit 8x AA Battery Holder",
+    "category": "battery",
+    "path": "875 8x AA Battery Holder/875 8xAA Battery Holder.step"
+  },
+  {
+    "id": "adafruit-878",
+    "name": "Adafruit 7-segment display backpack",
+    "category": "display",
+    "path": "878 7-segment display backpack/878 7-segment display backpack.step"
+  },
+  {
+    "id": "adafruit-904",
+    "name": "Adafruit INA219 Stemma",
+    "category": "component",
+    "path": "904 INA219 Stemma/904 INA219 Stemma.step"
+  },
+  {
+    "id": "adafruit-916",
+    "name": "Adafruit metal button",
+    "category": "control",
+    "path": "916 metal button/916 Metal Button.step"
+  },
+  {
+    "id": "adafruit-931",
+    "name": "Adafruit OLED 128x32 I2C",
+    "category": "display",
+    "path": "931 OLED 128x32 I2C/931 OLED 128x32 I2C.step"
+  },
+  {
+    "id": "adafruit-937",
+    "name": "Adafruit Panel Mount USB Cable",
+    "category": "connector",
+    "path": "937 Panel Mount USB Cable/937 USB Panel Plug.step"
+  },
+  {
+    "id": "adafruit-938",
+    "name": "Adafruit Mono 128x64 OLED Stemma",
+    "category": "display",
+    "path": "938 Mono 128x64 OLED Stemma/938 Mono 128x64 OLED Stemma.step"
+  },
+  {
+    "id": "adafruit-987",
+    "name": "Adafruit MAX98306 Stereo Amp",
+    "category": "component",
+    "path": "987 MAX98306 Stereo Amp/987 MAX98306 Stereo Amp.step"
+  }
+]

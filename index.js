@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { deflateRawSync } from 'node:zlib'
+import partSources from './part-sources.json' with {type:'json'}
 import sources from './sources.json' with {type:'json'}
 
 const notice=readFileSync(new URL('NOTICE',import.meta.url),'utf8')
@@ -94,7 +95,7 @@ function connectors(parts,center,w,d){
 
 // Quantized triangle soup, board-centred in hundredths of a millimetre.
 // Runs of triangles retain their STEP body colours.
-function preview(parts,origin){
+function preview(parts,origin,scale=100){
   const count=parts.reduce((sum,p)=>sum+p.mesh.index.array.length,0)
   const bytes=Buffer.alloc(count*6), groups=[]
   let offset=0
@@ -103,16 +104,15 @@ function preview(parts,origin){
     const color=rgb.reduce((n,v)=>n*256+Math.round(255*Math.min(1,Math.max(0,v))),0)
     const vertices=mesh.attributes.position.array
     for(const i of mesh.index.array)for(let j=0;j<3;j++){
-      bytes.writeInt16LE(Math.round(100*(vertices[3*i+j]-origin[j])),offset)
+      bytes.writeInt16LE(Math.round(scale*(vertices[3*i+j]-origin[j])),offset)
       offset+=2
     }
     groups.push([color,mesh.index.array.length])
   }
-  return {format:'xyz-i16le-0.01mm-deflate',groups,triangles:count/3,data:deflateRawSync(bytes,{level:7}).toString('base64')}
+  return {format:scale===100?'xyz-i16le-0.01mm-deflate':'xyz-i16le-deflate',...(scale===100?{}:{scale}),groups,triangles:count/3,data:deflateRawSync(bytes,{level:7}).toString('base64')}
 }
 let kernel
-export async function build(id,download=fetch){
-  const ref=sources.candidates.find(x=>x.id===id)
+async function importStep(ref,download){
   if(!ref)throw Error('No matching public STEP source. Search by product name or ID.')
   const path=ref.path.split('/').map(encodeURIComponent).join('/')
   const url='https://raw.githubusercontent.com/'+sources.repo+'/'+sources.sha+'/'+path
@@ -125,6 +125,34 @@ export async function build(id,download=fetch){
   })
   if(!data.success||!data.meshes.length)throw Error('The STEP reader could not load this assembly.')
   const parts=data.meshes.map(bounds).sort((a,b)=>b.area-a.area)
+  return {parts,url,sha256:createHash('sha256').update(input).digest('hex')}
+}
+
+export const partCandidates=partSources.map(({id,name,category})=>({id,name,category}))
+export function findParts(query){
+  const q=normalize(query)
+  const exact=partCandidates.filter(p=>normalize(p.id)===q||normalize(p.name)===q)
+  if(exact.length)return exact
+  const words=query.toLowerCase().replace(/adafruit/g,'').split(/[^a-z0-9]+/).filter(Boolean)
+  return partCandidates.filter(p=>words.every(w=>normalize(p.name+p.category+p.id).includes(w)))
+}
+export async function buildPart(id,download=fetch){
+  const ref=partSources.find(p=>p.id===id)
+  const {parts,url,sha256}=await importStep(ref,download)
+  const axes=[0,1,2]
+  const lo=axes.map(i=>Math.min(...parts.map(b=>b.lo[i])))
+  const hi=axes.map(i=>Math.max(...parts.map(b=>b.hi[i])))
+  const sizeMm=axes.map(i=>round(hi[i]-lo[i]))
+  const center=axes.map(i=>(hi[i]+lo[i])/2)
+  const scale=Math.min(100,65000/Math.max(...sizeMm))
+  return {id,name:ref.name,category:ref.category,shape:'cad',sizeMm,source:url,
+    cad:{provider:'adafruit',id,sha256,revision:sources.sha,license:'MIT'},
+    notice,mesh:preview(parts,center,scale)}
+}
+
+export async function build(id,download=fetch){
+  const ref=sources.candidates.find(x=>x.id===id)
+  const {parts,url,sha256}=await importStep(ref,download)
   const board=parts.find(p=>/^(pcb|board)$/i.test(p.name)&&p.area>parts[0].area*.65)??parts[0]
   const [w,d,t]=board.size
   const origin=[board.lo[0]+w/2,board.lo[1]+d/2,board.lo[2]]
@@ -138,6 +166,6 @@ export async function build(id,download=fetch){
   if(below>.5)warnings.push('Components project '+below+' mm below the PCB.')
   if(t<.4||t>3||Math.min(w,d)<12||Math.max(w,d)>140)warnings.push('Unusual PCB bounds. Verify board orientation and scale.')
   return {schema:1,id,name:ref.name,w,d,t,h,below,bore,holes,diameters,ports,warnings,
-    source:url,revision:sources.sha,sha256:createHash('sha256').update(input).digest('hex'),
+    source:url,revision:sources.sha,sha256,
     license:'MIT',notice,mesh:preview(parts,origin)}
 }

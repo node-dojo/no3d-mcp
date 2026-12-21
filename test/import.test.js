@@ -21,3 +21,23 @@ test('real STEP produces precise board geometry and a viewable mesh',async()=>{
   assert.equal(p.mesh.triangles*18,inflateRawSync(Buffer.from(p.mesh.data,'base64')).length)
   assert.ok(p.notice.includes('Adafruit Industries'))
 })
+
+import {partCandidates,buildPart,findParts} from '../index.js'
+test('component IDs preserve variants and names',()=>{
+  assert.equal(new Set(partCandidates.map(x=>x.id)).size,partCandidates.length)
+  assert.ok(partCandidates.length>400)
+  assert.equal(findParts('Mini oval speaker')[0].id,'adafruit-3923')
+  assert.ok(findParts('rotary encoder').length>1)
+  assert.ok(findParts('3346').length>1)
+})
+test('STEP envelope spans all solids in the assembly',async()=>{
+  const result=await buildPart('adafruit-3923')
+  const raw=inflateRawSync(Buffer.from(result.mesh.data,'base64'))
+  const points=new Int16Array(raw.buffer,raw.byteOffset,raw.byteLength/2)
+  assert.equal(points.length,result.mesh.triangles*9)
+  for(let i=0;i<3;i++){
+    const a=points.filter((_,k)=>k%3===i)
+    assert.ok(Math.abs((Math.max(...a)-Math.min(...a))/100-result.sizeMm[i])<.011)
+  }
+  assert.equal(result.cad.provider,'adafruit')
+})

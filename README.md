@@ -1,28 +1,172 @@
-# NO3D MCP
+[![NO3D MCP — Design enclosures and bins with your agent. Exploded view of the CrowPanel stand.](docs/images/no3d-mcp.png)](https://no3d.app/agents)
 
-Ask your agent to design a case for a board or lay out bins for a drawer. It returns an editable [NO3Dfinity](https://no3d.app) link. Open the 3D model, check clearances, adjust the design and export from your browser.
+<p align="center">
+  <strong><a href="https://no3d.app/agents">Get started ↗</a></strong> ·
+  <a href="#connect-an-agent">Connect an agent</a> ·
+  <a href="#enclosure-generator">Enclosures</a> ·
+  <a href="#bin-generator">Bins</a> ·
+  <a href="#tools">Tools</a> ·
+  <a href="#troubleshooting">Troubleshooting</a>
+</p>
 
-**[Get started at no3d.app/agents](https://no3d.app/agents)** · [Plain-text setup](https://no3d.app/agents/setup.md) · [Component library](LIBRARY.md)
+**NO3D MCP** turns a board name or drawer measurements into an editable 3D design. Tell your agent what needs to fit. It sends you a link to the [NO3Dfinity](https://no3d.app) editor, where you can compare variations, adjust the model and export STL files.
 
-> Use NO3D to make a desktop stand for my 5-inch CrowPanel with a lattice back and a bezel. Give me an editable link. Then try a solid back and keep both versions.
+> Use NO3D to make a desk stand for my 5-inch CrowPanel. Give it a bezel and a lattice back. Keep the same fit and show me a solid back too.
+
+**Open a live example** · [Lattice stand ↗][lattice] · [Solid stand ↗][solid] · [14-bin organizer ↗][drawer]
 
 ## Connect an agent
 
-The public MCP server uses Streamable HTTP at `https://no3d.app/mcp`. No API key is needed. Connect it once, then ask for a design. For desktop apps that support remote MCP, add the URL as a custom connector. [Setup by client](https://no3d.app/agents#connect).
+**[Copy the setup prompt](https://no3d.app/agents)** and paste it into your agent, or add the server below. The hosted Model Context Protocol (MCP) server uses **Streamable HTTP**. You can connect without a local installation, NO3D account or API key.
 
-### Codex
+```text
+https://no3d.app/mcp
+```
+
+<details>
+<summary><strong>Codex</strong> · terminal command</summary>
+
+Run once, then start a new Codex thread.
 
 ```sh
 codex mcp add no3d-public --url https://no3d.app/mcp
 ```
 
-### Claude Code
+Run `codex mcp get no3d-public` to confirm the URL. [Codex MCP guide ↗](https://developers.openai.com/codex/mcp/)
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong> · terminal command</summary>
+
+Run in the project where you want to use NO3D.
 
 ```sh
 claude mcp add --transport http no3d-public https://no3d.app/mcp
 ```
 
-### Local stdio with Node.js 24+
+Open Claude Code and check the connection with `/mcp`. [Claude Code MCP guide ↗](https://code.claude.com/docs/en/mcp)
+
+</details>
+
+<details>
+<summary><strong>Claude Desktop</strong> · custom connector</summary>
+
+1. In Claude, go to **Settings → Connectors** and add a custom web connector.
+2. Name it **NO3D**, enter `https://no3d.app/mcp` and choose no authentication.
+3. Connect and enable NO3D in your conversation.
+
+A workspace owner may need to add the connector for your team. [Claude connector guide ↗](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)
+
+</details>
+
+<details>
+<summary><strong>ChatGPT</strong> · custom MCP server on the web</summary>
+
+1. In ChatGPT on the web, open **Plugins → + → Add custom MCP server**.
+2. Use **NO3D** for the name and **Design editable enclosures and drawer organizers** for the description.
+3. Enter `https://no3d.app/mcp` as the public endpoint and select no authentication.
+4. Review the connection, create the plugin and check the six tools below.
+
+Custom servers depend on your account and workspace permissions. [ChatGPT connection guide ↗](https://developers.openai.com/apps-sdk/deploy/connect-chatgpt)
+
+</details>
+
+<details>
+<summary><strong>GitHub Copilot in VS Code</strong> · HTTP configuration</summary>
+
+For the Copilot harness, merge the `no3d-public` entry into the existing `mcpServers` object in `~/.copilot/mcp-config.json` or use the full file below for a new configuration.
+
+```json
+{
+  "mcpServers": {
+    "no3d-public": {
+      "type": "http",
+      "url": "https://no3d.app/mcp"
+    }
+  }
+}
+```
+
+If you set `COPILOT_HOME`, use its `mcp-config.json`. [VS Code MCP configuration ↗](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
+
+</details>
+
+<details>
+<summary><strong>Other clients</strong> · remote HTTP or local stdio</summary>
+
+Choose a remote MCP server, select Streamable HTTP, enter `https://no3d.app/mcp` and leave authentication unset. For clients that launch a process, see [local stdio](#local-stdio-with-nodejs-24).
+
+</details>
+
+**Check the connection** by asking your agent to run `list_boards` and find the CrowPanel 5″. Look for ID `hud` and a **132 × 80.3 × 1.6 mm** PCB. Then try either design below.
+
+[Plain-text setup for agents ↗](https://no3d.app/agents/setup.md) · [Local setup](#local-stdio-with-nodejs-24) · [Parameter reference](docs/tools.md)
+
+## Enclosure Generator
+
+> Use NO3D to make a 15° desktop stand for my 5-inch CrowPanel with a bezel and a 28 mm desk gap. Give it a lattice back with a 3.2 mm rib radius and seed 44. Try a solid back too. Send me both links.
+
+[![Enclosure Generator showing the yellow lattice stand, CrowPanel and controls for the bezel, tilt and desk gap](docs/images/enclosure-generator.png)][lattice]
+
+`create_enclosure` · **[Open the lattice stand ↗][lattice]** · [Compare the solid back ↗][solid]
+
+Choose **Exploded** to see how the bezel, board and back fit together. In **Plugged in**, select **USB-C** under **Connections**, then choose **Removal**. The orange outline shows where the plug could catch on the case. Check the opening against your board and cable before printing.
+
+<p>
+  <img src="docs/images/enclosure-exploded.png" width="49%" alt="Exploded view of the lattice back, CrowPanel, bezel and mounting screws">
+  <img src="docs/images/enclosure-usb-c.png" width="49%" alt="The USB-C plug’s removal path overlaps the enclosure edge">
+</p>
+
+## Bin Generator
+
+> Use NO3D to lay out bins for a 336 × 210 mm drawer. Make the walls 36 mm high, leave 1 mm between bins and use seed 24. Send me the editable link.
+
+[![Bin Generator showing 14 bins and the drawer width, depth and wall height controls](docs/images/bin-generator.png)][drawer]
+
+`create_bins` · **[Open the 14-bin layout ↗][drawer]**
+
+The drawer fits 8 × 5 cells on a 42 mm grid. Select the 3 × 3 bin at the front and choose **Split**. It becomes two bins, 3 × 2 and 3 × 1. Expand **Parts** to see all 15 bins grouped by size.
+
+<p>
+  <img src="docs/images/bin-split.png" width="49%" alt="The 3 × 3 bin selected with Split above it">
+  <img src="docs/images/bin-parts.png" width="49%" alt="Parts after the split, showing 15 bins in five sizes">
+</p>
+
+[drawer]: https://no3d.app/bins/#no3d=1&width=336&depth=210&height=36&gap=1&seed=24
+[lattice]: https://no3d.app/enclosures/#no3d=1&board=hud&back=lattice&front=bezel&placement=desk&stand=true&lean=15&footGap=28&ribRadius=3.2&seed=44
+[solid]: https://no3d.app/enclosures/#no3d=1&board=hud&back=solid&front=bezel&placement=desk&stand=true&lean=15&footGap=28&ribRadius=3.2&seed=44
+
+## Tools
+
+| Ask your agent to… | Tool | What you get |
+| --- | --- | --- |
+| Find a board the editor can fit | `list_boards` | Preset IDs and PCB dimensions in mm |
+| Look up a connector, board or fastener | `search_components` | Matching hardware, model references and published measurements where available |
+| Make a case or stand | `create_enclosure` | An editable link with board, cover, placement and clearance settings |
+| Organize a drawer | `create_bins` | A link with drawer dimensions, bin wall height, spacing and layout seed |
+| Read an existing link | `inspect_design` | The starting parameters encoded in the URL |
+| Try a change and keep the original | `update_design` | A new link that preserves the other parameters |
+
+[Tool inputs, ranges and example calls →](docs/tools.md)
+
+### Keep a design editable
+
+- **For another variation**, give your agent the full URL including everything after `#`. Ask it to change just one setting with `update_design`. Keep both links for comparison.
+- **For edits you make by hand**, download the design from the editor. The URL describes the starting settings. The agent cannot see later changes in your browser.
+- **Before printing**, check the reported adjustments, board revision, mounting holes and cable clearances. The browser generates the export files.
+
+## Component library
+
+Use `list_boards` for enclosure presets. Use `search_components` for the wider [component library](LIBRARY.md). A matching STEP file can help you check dimensions even when the editor has no fitted preset for that part.
+
+Hosted search checks the published board and hardware indexes on demand and caches results for five minutes. The local server uses the snapshot in your checkout. To improve the library, [request an indexed board](LIBRARY.md#request-a-board) or [document a hardware correction](parts/README.md).
+
+**Privacy** · The hosted service receives the arguments your client sends. Search queries stay out of GitHub. The six public tools never post designs or write to the repository. Anyone with a design URL can read its parameters.
+
+## Local stdio with Node.js 24+
+
+Use this when your agent launches a local program or you want to work on the server.
 
 ```sh
 git clone https://github.com/node-dojo/no3d-mcp.git
@@ -31,25 +175,40 @@ npm ci
 npm test
 ```
 
-Set the client command to `node` and its single argument to the absolute path of `bin/no3d-mcp.js` in that checkout. The local server constructs links offline. Open them online to render and export. No npm registry release is required.
+For Codex on macOS or Linux, run this from the checkout.
 
-## Tools
+```sh
+codex mcp add no3d-local -- node "$PWD/bin/no3d-mcp.js"
+```
 
-| Tool | Result |
+<details>
+<summary><strong>Local JSON configuration</strong> for stdio clients</summary>
+
+Replace the path with the absolute path to your checkout. If your client cannot find Node, give `command` the full path to the Node.js 24+ executable.
+
+```json
+{
+  "mcpServers": {
+    "no3d-local": {
+      "command": "node",
+      "args": ["/absolute/path/to/no3d-mcp/bin/no3d-mcp.js"]
+    }
+  }
+}
+```
+
+</details>
+
+The local tools can build links offline. You need internet access to open the editor and run the manufacturer CAD tests. To update a clean checkout, run `git pull --ff-only` and `npm ci`, then restart the server.
+
+## Troubleshooting
+
+| Symptom | What to check |
 | --- | --- |
-| `list_boards` | Supported enclosure IDs and PCB dimensions in mm |
-| `create_enclosure` | Editable case link with board, front, back, mounting, clearance and lattice settings |
-| `create_bins` | Editable bin layout from drawer dimensions, wall height, spacing and seed |
-| `inspect_design` | Starting parameters encoded in a link |
-| `update_design` | Another link with specific changes, preserving the original |
-| `search_components` | Hardware records, dimensions and manufacturer STEP references and the data source |
+| The browser shows HTTP 405 at `/mcp` | Paste the address into your MCP client. For the website, open [no3d.app/agents](https://no3d.app/agents). |
+| The agent sees no tools | Confirm the full URL ends in `/mcp`, enable the connector and open a fresh conversation. Check workspace permissions. |
+| A component appears in search but cannot be selected | Compare the exact board revision with `list_boards`. Only listed IDs work with `create_enclosure`. |
+| A revision opens with unexpected settings | Check that the full fragment survived copying and review `warnings`. Local edits can also reopen with the same link. |
+| A published correction is missing | Check `source` in the search result. `cached` or `bundled` indicates a fallback on the hosted server. Refresh a local checkout separately. |
 
-Always share the full URL including the fragment. Later edits live in the browser. Download the design to preserve a complete copy. Tool results report adjustments to the editor's parameter ranges. Verify the board revision, connector openings and fit before printing.
-
-## Component library
-
-The [library](LIBRARY.md) supports the tools with manufacturer references, derived board models and versioned corrections. A catalog record alone does not add a fitted editor preset. Use `list_boards` for supported presets. See [component revisions](parts/README.md) for the correction format.
-
-Hosted search refreshes the public [board](catalog.json) and [component](parts/index.json) indexes at five-minute intervals on demand. Searches run on the server. No query or design goes to GitHub. Check the returned source (`github`, `cached` or `bundled`) if a recent correction is missing. Local stdio uses the bundled snapshot. Pull the latest changes to update it.
-
-The six public tools never publish a design or submit a library change. Shared additions use the [public contribution workflow](LIBRARY.md#request-a-board). Send only the parameters needed for the design to the hosted service. People with a link can see those parameters.
+[Report an issue](https://github.com/node-dojo/no3d-mcp/issues) with the client, transport, tool name and a minimal public example. Keep credentials and private project details out of issues.

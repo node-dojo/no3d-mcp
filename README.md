@@ -11,7 +11,7 @@
 
 **NO3D MCP** turns a board name or drawer measurements into an editable 3D design. Tell your agent what needs to fit. It sends you a link to the [NO3Dfinity](https://no3d.app) editor, where you can compare variations, adjust the model and export STL files.
 
-> Use NO3D to make a desk stand for my 5-inch CrowPanel. Give it a bezel and a lattice back. Keep the same fit and show me a solid back too.
+> Use NO3D to make a desk stand for my 5-inch CrowPanel. Give it a bezel, a lattice back and a 25.5° tilt. Show me a solid back too.
 
 **Open a live example** · [Lattice stand ↗][lattice] · [Solid stand ↗][solid] · [14-bin organizer ↗][drawer]
 
@@ -105,16 +105,18 @@ Choose a remote MCP server, select Streamable HTTP, enter `https://no3d.app/mcp`
 
 ## Enclosure Generator
 
-> Use NO3D to make a 15° desktop stand for my 5-inch CrowPanel with a bezel and a 28 mm desk gap. Give it a lattice back with a 3.2 mm rib radius and seed 44. Try a solid back too. Send me both links.
+> Make a desktop stand for my 5-inch CrowPanel with a bezel and a lattice back. Use a 2.3 mm rib radius, 26 mm back depth, 25.5° tilt, 0 mm desk gap and seed 27. Keep those settings and show me a solid version as well.
 
-[![Enclosure Generator showing the yellow lattice stand, CrowPanel and controls for the bezel, tilt and desk gap](docs/images/enclosure-generator.png)][lattice]
+[![Exploded CrowPanel desktop stand showing the bezel, PCB, lattice back and mounting screws in the Enclosure Generator](docs/images/enclosure-generator.png)][lattice]
 
-`create_enclosure` · **[Open the lattice stand ↗][lattice]** · [Compare the solid back ↗][solid]
+`create_enclosure` · **[Open the lattice stand ↗][lattice]** · [Compare the solid back ↗][solid] · [View exploded render](docs/images/enclosure-exploded.png)
 
-Choose **Exploded** to see how the bezel, board and back fit together. In **Plugged in**, select **USB-C** under **Connections**, then choose **Removal**. The orange outline shows where the plug could catch on the case. Check the opening against your board and cable before printing.
+Choose **Exploded** to separate the bezel, board and lattice back. Switch to **Assembled** to check the fit. Under **Plugged In → Connections**, select **USB-C → Removal** to see where the plug could catch on the cover.
+
+**Check the bottom ports before printing.** With a 0 mm desk gap, the editor reports a 19.9 mm clearance shortfall. If you need those ports, try the suggested 22 mm gap and recheck your cables.
 
 <p>
-  <img src="docs/images/enclosure-exploded.png" width="49%" alt="Exploded view of the lattice back, CrowPanel, bezel and mounting screws">
+  <img src="docs/images/enclosure-assembled.png" width="49%" alt="Assembled CrowPanel stand with a 25.5° back tilt and the lattice resting on the desk">
   <img src="docs/images/enclosure-usb-c.png" width="49%" alt="The USB-C plug’s removal path overlaps the enclosure edge">
 </p>
 
@@ -134,8 +136,8 @@ The drawer fits 8 × 5 cells on a 42 mm grid. Select the 3 × 3 bin at the front
 </p>
 
 [drawer]: https://no3d.app/bins/#no3d=1&width=336&depth=210&height=36&gap=1&seed=24
-[lattice]: https://no3d.app/enclosures/#no3d=1&board=hud&back=lattice&front=bezel&placement=desk&stand=true&lean=15&footGap=28&ribRadius=3.2&seed=44
-[solid]: https://no3d.app/enclosures/#no3d=1&board=hud&back=solid&front=bezel&placement=desk&stand=true&lean=15&footGap=28&ribRadius=3.2&seed=44
+[lattice]: https://no3d.app/enclosures/#no3d=1&board=hud&back=lattice&front=bezel&placement=desk&stand=true&lean=25.5&footGap=0&ribRadius=2.3&depth=26&seed=27
+[solid]: https://no3d.app/enclosures/#no3d=1&board=hud&back=solid&front=bezel&placement=desk&stand=true&lean=25.5&footGap=0&ribRadius=2.3&depth=26&seed=27
 
 ## Tools
 

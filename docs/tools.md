@@ -45,15 +45,16 @@ Search by keywords, part number or category. `query` is required. Each page has 
     "front": "bezel",
     "placement": "desk",
     "stand": true,
-    "lean": 15,
-    "footGap": 28,
-    "ribRadius": 3.2,
-    "seed": 44
+    "lean": 25.5,
+    "footGap": 0,
+    "ribRadius": 2.3,
+    "depth": 26,
+    "seed": 27
   }
 }
 ```
 
-[Open this lattice stand](https://no3d.app/enclosures/#no3d=1&board=hud&back=lattice&front=bezel&placement=desk&stand=true&lean=15&footGap=28&ribRadius=3.2&seed=44)
+[Open this lattice stand](https://no3d.app/enclosures/#no3d=1&board=hud&back=lattice&front=bezel&placement=desk&stand=true&lean=25.5&footGap=0&ribRadius=2.3&depth=26&seed=27)
 
 | Field | Accepted values | Meaning |
 | --- | --- | --- |
@@ -111,13 +112,13 @@ All fields are optional. Start with the usable drawer interior. Cells are packed
 {
   "name": "update_design",
   "arguments": {
-    "url": "https://no3d.app/enclosures/#no3d=1&board=hud&back=lattice&front=bezel&placement=desk&stand=true&lean=15&footGap=28&ribRadius=3.2&seed=44",
+    "url": "https://no3d.app/enclosures/#no3d=1&board=hud&back=lattice&front=bezel&placement=desk&stand=true&lean=25.5&footGap=0&ribRadius=2.3&depth=26&seed=27",
     "changes": {"back":"solid"}
   }
 }
 ```
 
-[Compare the solid version](https://no3d.app/enclosures/#no3d=1&board=hud&back=solid&front=bezel&placement=desk&stand=true&lean=15&footGap=28&ribRadius=3.2&seed=44)
+[Compare the solid version](https://no3d.app/enclosures/#no3d=1&board=hud&back=solid&front=bezel&placement=desk&stand=true&lean=25.5&footGap=0&ribRadius=2.3&depth=26&seed=27)
 
 The design tools return `kind`, `url`, `parameters`, `warnings` and `next`. Show the user a clickable link and explain any adjustments. Keep the original link when offering a variation. The server reads the URL fragment directly, so it cannot see hand edits saved in another browser. To continue from those edits, ask for a downloaded design and review its settings.
 

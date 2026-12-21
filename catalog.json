@@ -1,4 +1,14 @@
 {
   "schema": 1,
-  "items": []
+  "items": [
+    {
+      "id": "adafruit-4884",
+      "name": "Adafruit Feather RP2040",
+      "w": 50.8,
+      "d": 22.86,
+      "t": 1.57,
+      "sha256": "de85fb7f6644cdea17808208d888e64264d691573da8cd0fee808e2fd44d477f",
+      "revision": "0be074c1c4855bdb660f1d18809d5897756d6f3c"
+    }
+  ]
 }

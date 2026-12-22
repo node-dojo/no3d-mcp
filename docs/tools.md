@@ -126,6 +126,10 @@ The design tools return `kind`, `url`, `parameters`, `warnings` and `next`. Show
 
 ## Find a missing STEP model
 
+[Open the Keystone 1058 example in NO3D](https://no3d.app/enclosures/#no3d=1&board=hud&back=solid&depth=26&parts=W3siaW5zdGFuY2UiOiJwMSIsImF0IjpbLTE5LDAsLTEwXSwicm90IjpbMTgwLDAsMF0sImFjdGlvbnMiOlsiY2xlYXIiLCJjYXB0dXJlIl0sImNvbXBvbmVudCI6eyJpZCI6ImtpY2FkLWJhdHRlcnlob2xkZXIta2V5c3RvbmUtMTA1OC0xeDIwMzIiLCJyZXZpc2lvbiI6MSwibmFtZSI6IktleXN0b25lIDEwNTggQ1IyMDMyIGJhdHRlcnkgaG9sZGVyIiwic2l6ZU1tIjpbMzEuODYsMTYsNS4wOF0sImNhdGVnb3J5IjoiQmF0dGVyeSBob2xkZXIiLCJzaGFwZSI6ImNhZCIsIm1vZGVsU2l6ZU1tIjpbMzEuODYsMTYsNS4wOF0sImRpZ2VzdCI6ImJmZTI1ZTM2MTQ4M2ZiMTM1MGVjYTNhNzlkZmRlNWEzNTc2NmI5MjEwZDVjZTQ4MjM1YmFiYTNmMzdiYzI1NzkiLCJzdGVwIjp7InVybCI6Imh0dHBzOi8vZ2l0bGFiLmNvbS9raWNhZC9saWJyYXJpZXMva2ljYWQtcGFja2FnZXMzRC8tL3Jhdy83MDZlYmY4MzhiYzQzNmZiZmQ4ZmYxOWFkOWRhNDRlODk1NzRiYzExL0JhdHRlcnkuM2RzaGFwZXMvQmF0dGVyeUhvbGRlcl9LZXlzdG9uZV8xMDU4XzF4MjAzMi5zdGVwIn19fV0) · [Shared record and original STEP](../parts/kicad-batteryholder-keystone-1058-1x2032/)
+
+For a view of the holder, choose **Edit assembly**, hide **Shell** and orbit to the back of the board. This example turns the holder 180° so the battery faces the rear. Check clearance and mounting before printing.
+
 Search `search_components` first. If the part has no model, use a manufacturer and part number in the live KiCad search.
 
 ```json

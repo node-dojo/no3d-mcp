@@ -17,10 +17,10 @@
 
 Choose a preview to open the interactive 3D model. Drag to rotate, scroll or pinch to zoom, and double-click to reset.
 
-| [CrowPanel 5″ stand · View in 3D ↗](https://no3d.app/embed/enclosure/) | [14-bin organizer · View in 3D ↗](https://no3d.app/embed/bins/) |
+| [Stand in 3D&nbsp;↗](https://no3d.app/embed/enclosure/) | [Bins in 3D&nbsp;↗](https://no3d.app/embed/bins/) |
 | :---: | :---: |
 | [![Assembled CrowPanel stand rotating from its lattice back to its screen and bezel](docs/images/enclosure-orbit.webp)](https://no3d.app/embed/enclosure/) | [![All 14 white bins fitted together in the 336 × 210 mm drawer layout](docs/images/bins-orbit.webp)](https://no3d.app/embed/bins/) |
-| Edit the [lattice stand ↗][lattice] or [solid stand ↗][solid] | [Edit the bin layout ↗][drawer] |
+| Edit [lattice][lattice] · [solid][solid] | [Edit 14 bins][drawer] |
 
 <details>
 <summary>Embed these 3D models on your site</summary>

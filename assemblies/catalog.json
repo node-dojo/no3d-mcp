@@ -1,0 +1,318 @@
+[
+  {
+    "id": "crowpanel-audio",
+    "revision": 1,
+    "name": "CrowPanel battery and speaker",
+    "board": "hud",
+    "depth": 26,
+    "parts": [
+      {
+        "instance": "p1",
+        "at": [
+          -25.5,
+          4,
+          -13
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "actions": [
+          "clear",
+          "clear",
+          "pad"
+        ],
+        "kind": "cell",
+        "size": [
+          49,
+          32,
+          6
+        ],
+        "zones": [
+          {
+            "type": "Clearance",
+            "size": [
+              50,
+              33,
+              6.6
+            ],
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "on": true,
+            "action": "clear"
+          },
+          {
+            "type": "Lead exit",
+            "size": [
+              9,
+              8,
+              5
+            ],
+            "at": [
+              29,
+              -8,
+              0
+            ],
+            "on": true,
+            "action": "clear"
+          },
+          {
+            "type": "Mounting surface",
+            "size": [
+              47,
+              28,
+              2
+            ],
+            "at": [
+              0,
+              0,
+              -4.45
+            ],
+            "on": true,
+            "action": "pad"
+          }
+        ]
+      },
+      {
+        "instance": "p2",
+        "at": [
+          42,
+          12,
+          -13
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "actions": [
+          "open",
+          "capture"
+        ],
+        "kind": "speaker",
+        "size": [
+          28,
+          28,
+          7
+        ],
+        "zones": [
+          {
+            "type": "Sound path",
+            "size": [
+              25,
+              25,
+              10
+            ],
+            "at": [
+              0,
+              0,
+              -8.5
+            ],
+            "on": true,
+            "action": "open",
+            "shape": "round",
+            "direction": "-Z"
+          },
+          {
+            "type": "Retention",
+            "size": [
+              28,
+              28,
+              7
+            ],
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "on": true,
+            "action": "capture",
+            "gap": 0.35,
+            "wall": 1.8
+          }
+        ]
+      }
+    ],
+    "layout": {
+      "seq": 5,
+      "zones": [
+        {
+          "type": "Access",
+          "size": [
+            11.5,
+            12,
+            11
+          ],
+          "at": [
+            28.5,
+            -11.8,
+            -5.5
+          ],
+          "on": true
+        },
+        {
+          "type": "Access",
+          "size": [
+            10,
+            10,
+            12
+          ],
+          "at": [
+            28.45,
+            -33.85,
+            -6
+          ],
+          "on": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w3",
+          "from": "base.0",
+          "to": "p1.0",
+          "via": [
+            [
+              22,
+              -15,
+              -14
+            ],
+            [
+              9,
+              -13,
+              -14
+            ]
+          ],
+          "diameter": 1.6,
+          "color": "Power",
+          "path": "clear",
+          "margin": 0.8
+        },
+        {
+          "id": "w4",
+          "from": "base.1",
+          "to": "p2.0",
+          "via": [
+            [
+              44,
+              -33,
+              -17
+            ],
+            [
+              50,
+              -19,
+              -20
+            ],
+            [
+              46,
+              -7,
+              -19.5
+            ]
+          ],
+          "diameter": 1.6,
+          "color": "Audio",
+          "path": "channel",
+          "wall": 1.4,
+          "margin": 0.8
+        }
+      ]
+    }
+  },
+  {
+    "id": "holder-speaker",
+    "revision": 1,
+    "name": "Coin cell holder and oval speaker",
+    "board": "hud",
+    "depth": 26,
+    "parts": [
+      {
+        "instance": "p1",
+        "at": [
+          -19,
+          0,
+          -10
+        ],
+        "rot": [
+          180,
+          0,
+          0
+        ],
+        "actions": [
+          "clear",
+          "capture"
+        ],
+        "component": {
+          "id": "kicad-batteryholder-keystone-1058-1x2032",
+          "revision": 1,
+          "name": "Keystone 1058 CR2032 battery holder",
+          "sizeMm": [
+            31.86,
+            16,
+            5.08
+          ],
+          "category": "Battery holder",
+          "shape": "cad",
+          "modelSizeMm": [
+            31.86,
+            16,
+            5.08
+          ],
+          "digest": "bfe25e361483fb1350eca3a79dfde5a35766b9210d5ce48235baba3f37bc2579",
+          "step": {
+            "url": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/706ebf838bc436fbfd8ff19ad9da44e89574bc11/Battery.3dshapes/BatteryHolder_Keystone_1058_1x2032.step"
+          }
+        }
+      },
+      {
+        "instance": "p2",
+        "at": [
+          32,
+          12,
+          -12
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "actions": [
+          "clear",
+          "open",
+          "capture"
+        ],
+        "component": {
+          "id": "adafruit-3923",
+          "revision": 2,
+          "name": "Adafruit Mini Oval Speaker",
+          "sizeMm": [
+            19.9,
+            32.472,
+            6.499
+          ],
+          "category": "speaker",
+          "shape": "cad",
+          "spec": {
+            "bodyMm": [
+              20,
+              30,
+              5
+            ],
+            "leadLengthMm": 30,
+            "massG": 3,
+            "pitchMm": 1.25
+          },
+          "modelSizeMm": [
+            19.9,
+            32.472,
+            6.499
+          ],
+          "digest": "d2f8e1981d47382d63b105b375fc113a4278b3500cd80900a7f82500fc9b7120"
+        }
+      }
+    ],
+    "layout": {}
+  }
+]

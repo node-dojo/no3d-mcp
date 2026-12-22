@@ -30,6 +30,12 @@ Use Node 24. `npm ci --ignore-scripts` installs the STEP reader. `npm test` incl
 
 Upstream Adafruit CAD data and derivatives retain the [Adafruit MIT notice](NOTICE). This repository contains the component importer and public model data. The enclosure application and users’ design files live separately.
 
+## Reusable assemblies
+
+[Examples](assemblies/catalog.json) · [Shared relative layouts](parts/assemblies/index.json) · [Tool guide](docs/tools.md#reuse-an-assembly)
+
+Every contributed group references exact public part revisions. The publisher verifies them against Git before adding a layout. The identifier comes from the arrangement, so a repeated submission can reuse an existing record. The public copy preserves relative placement. Use the original design link or downloaded file to keep board-specific work.
+
 ## Components and hardware
 
 [Component history](parts/) · [Searchable STEP sources](part-sources.json) · [Revision format](parts/README.md)

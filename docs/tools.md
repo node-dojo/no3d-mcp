@@ -124,6 +124,34 @@ The design tools return `kind`, `url`, `parameters`, `warnings` and `next`. Show
 
 [Return to the setup guide](../README.md) · [Parameter definitions](../recipe.js) · [Tool implementation](../mcp.js)
 
+## Reuse an assembly
+
+[Open the battery and speaker](https://no3d.app/enclosures/#no3d=1&board=hud&depth=26&back=solid&assembly=crowpanel-audio@1) · [Open the STEP holder and speaker](https://no3d.app/enclosures/#no3d=1&board=hud&depth=26&back=solid&assembly=holder-speaker@1)
+
+```json
+{"name":"search_assemblies","arguments":{"query":"speaker"}}
+```
+
+```json
+{"name":"get_assembly","arguments":{"ref":"crowpanel-audio@1"}}
+```
+
+Use a catalog ID with `@revision` or a complete enclosure URL in `assemblies` on `create_enclosure` or `update_design.changes`. For example, `"assemblies":[{"ref":"crowpanel-audio@1","offset":[-4,0,0]}]` positions both parts and their wire bends 4 mm to the left. Use `"instances":["p2"]` on a reference to take only that speaker and its connected board lead. Board ports stay fixed. Copies get independent IDs before edits in `parts` are applied. Inspect `parameters.layout.uses` for the mapping.
+
+```json
+{"name":"save_assembly","arguments":{"url":"https://no3d.app/enclosures/#no3d=1&board=hud&depth=26&back=solid&assembly=crowpanel-audio@1","id":"rear-audio","name":"Rear audio"}}
+```
+
+Keep the full returned `ref` for a private layout. It carries the snapshot. The name alone cannot retrieve a private layout on another client. Use `update_design` with the saved URL, then call `save_assembly` with the edited URL to advance the revision. Old links retain their geometry. To branch, supply a different ID. For hand edits choose **Edit assembly → Assemblies → Save revision → Open link**. Browser saves stay on this device. The public server can inspect only the link you provide. Anyone with the link can see its contents.
+
+### Automatic layout sharing
+
+Creating, revising or saving an assembly of two or more verified public components automatically contributes its **relative layout**. Look for `assemblyPublication.state` and `assemblyPublication.ref`. A queued record is pending GitHub publication. Search for it with `search_assemblies`, then use the full `layout-…@1` reference with `get_assembly` or `assemblies`. Public layouts load around [0,0,-13] mm by default. The mean of the part centres is the anchor. Use `offset` to position that anchor in your enclosure.
+
+A public record contains part IDs and revisions, relative positions, rotations, shell actions and wire routes between parts. Moving the entire group keeps the same reference. Changing the relative arrangement creates a distinct reference. Names, URLs, absolute board coordinates, user measurements, custom zones, PCB connections, full meshes and project identifiers stay out of the shared layout. Keep the saved URL for the exact version with custom details. Mixed layouts, components with modified measurements, and native placeholders stay private. Set `share:false` on the call or uncheck sharing in the editor before saving to opt out.
+
+The target board and enclosure controls stay independent. The first complete layout in an empty assembly carries the saved board zones when the PCB matches. Inserting into an existing assembly preserves its board settings. Check fit, port assignments and mounting before printing, especially when changing boards. Keep the downloaded design for offline CAD, private models and full enclosure settings.
+
 ## Find a missing STEP model
 
 [Open the Keystone 1058 example in NO3D](https://no3d.app/enclosures/#no3d=1&board=hud&back=solid&depth=26&parts=W3siaW5zdGFuY2UiOiJwMSIsImF0IjpbLTE5LDAsLTEwXSwicm90IjpbMTgwLDAsMF0sImFjdGlvbnMiOlsiY2xlYXIiLCJjYXB0dXJlIl0sImNvbXBvbmVudCI6eyJpZCI6ImtpY2FkLWJhdHRlcnlob2xkZXIta2V5c3RvbmUtMTA1OC0xeDIwMzIiLCJyZXZpc2lvbiI6MSwibmFtZSI6IktleXN0b25lIDEwNTggQ1IyMDMyIGJhdHRlcnkgaG9sZGVyIiwic2l6ZU1tIjpbMzEuODYsMTYsNS4wOF0sImNhdGVnb3J5IjoiQmF0dGVyeSBob2xkZXIiLCJzaGFwZSI6ImNhZCIsIm1vZGVsU2l6ZU1tIjpbMzEuODYsMTYsNS4wOF0sImRpZ2VzdCI6ImJmZTI1ZTM2MTQ4M2ZiMTM1MGVjYTNhNzlkZmRlNWEzNTc2NmI5MjEwZDVjZTQ4MjM1YmFiYTNmMzdiYzI1NzkiLCJzdGVwIjp7InVybCI6Imh0dHBzOi8vZ2l0bGFiLmNvbS9raWNhZC9saWJyYXJpZXMva2ljYWQtcGFja2FnZXMzRC8tL3Jhdy83MDZlYmY4MzhiYzQzNmZiZmQ4ZmYxOWFkOWRhNDRlODk1NzRiYzExL0JhdHRlcnkuM2RzaGFwZXMvQmF0dGVyeUhvbGRlcl9LZXlzdG9uZV8xMDU4XzF4MjAzMi5zdGVwIn19fV0) · [Shared record and original STEP](../parts/kicad-batteryholder-keystone-1058-1x2032/)

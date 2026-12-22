@@ -170,6 +170,7 @@ The drawer fits 8 × 5 cells on a 42 mm grid. Select the 3 × 3 bin at the front
 | Ask your agent to… | Tool | What you get |
 | --- | --- | --- |
 | Find a board the editor can fit | `list_boards` | Preset IDs and PCB dimensions in mm |
+| Reuse a group of parts | `search_assemblies`, `get_assembly`, `save_assembly` | Inspect a layout, save a link or place independent copies |
 | Look up a connector, board or fastener | `search_components` | Matching hardware, model references and published measurements where available |
 | Inspect a part or a prior revision | `get_component` | Dimensions, source and publication status |
 | Find a missing 3D model | `find_step` | KiCad matches or STEP and ZIP download links on a supplied product page |
@@ -188,6 +189,14 @@ The drawer fits 8 × 5 cells on a 42 mm grid. Select the 3 × 3 bin at the front
 - **For edits you make by hand**, download the design from the editor. The URL describes the starting settings. The agent cannot see later changes in your browser.
 - **Before printing**, check the reported adjustments, board revision, mounting holes and cable clearances. The browser generates the export files.
 
+## Reuse an assembly
+
+[Battery and wired speaker](https://no3d.app/enclosures/#no3d=1&board=hud&depth=26&back=solid&assembly=crowpanel-audio@1) · [STEP holder and oval speaker](https://no3d.app/enclosures/#no3d=1&board=hud&depth=26&back=solid&assembly=holder-speaker@1) · [Assembly reference](docs/tools.md#reuse-an-assembly)
+
+> Start with the CrowPanel audio assembly. Move the speaker 4 mm to the left, keep the original wiring, and give me the new assembly link for my next enclosure.
+
+Use the catalog reference `crowpanel-audio@1` or any complete NO3D enclosure link. In **Edit assembly → Assemblies**, save a named revision and use **Insert copy** to reuse it. **Open link** gives your agent the revision with your manual edits. The named revision stays in this browser. Anyone with the full link can inspect the layout. When all parts match public component records, the reusable relative layout also gets a shared reference automatically. Use `share:false` or clear the sharing checkbox before saving to keep it private.
+
 ## Component library
 
 Ask for a board from `list_boards`, then add hardware from the [library](LIBRARY.md). For unlisted parts, your agent can [find and import a STEP model](docs/tools.md#find-a-missing-step-model), measure it and place the actual mesh in the assembly. If no model is available, use the supplier drawing for a dimensional envelope.
@@ -200,7 +209,7 @@ Open **Edit assembly** to arrange parts, check clearance and change openings. A 
 
 **Public contributions** · Sourcing or placing public hardware automatically contributes reusable facts. Corrections append a revision. The shared queue feeds GitHub in batches. Look for `queued`, `published`, or `design-only` in the tool result. Treat community measurements as unverified until you check the original drawing.
 
-**Privacy** · Use `share: false` for private measurements. Keep private files, links, project names and credentials out of part fields. The hosted service receives your tool arguments. The queue and repository receive only public component data, including its source. Placement and fit settings stay in the design link, visible to anyone with that link.
+**Privacy** · Use `share: false` for private measurements. Keep private files, links, project names and credentials out of part fields. The hosted service receives your tool arguments. The queue and repository receive only public component data, including its source. Public layouts include the relative spacing of parts, rotations, shell actions and connections between parts. Exact enclosure positions, board wiring, custom dimensions and user labels stay in the design link, visible to anyone with that link.
 
 ## Local stdio with Node.js 24+
 

@@ -1,7 +1,8 @@
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { archiveStep, isKiCad } from '../step.js'
+import { expandLayout, verifyLayout } from '../sharing.js'
 import { contribution } from '../component-schema.js'
 import { candidates, build } from '../index.js'
 import { hardware } from '../hardware.js'
@@ -48,3 +49,35 @@ for (const input of records.sort((a,b)=>a.revision-b.revision)) {
   }catch{skipped++}
 }
 console.log('New revisions',added,'pending retries',skipped)
+
+// The same queue carries a distinct, text-free record type for layouts.
+// Check every pinned dependency against the local Git tree before publication.
+const layouts=endpoint+'?kind=assembly'
+const folder=join('parts','assemblies')
+const pending=await fetch(layouts,{redirect:'error',signal:AbortSignal.timeout(15000)})
+if(pending.ok){
+  let changed=false
+  const read=path=>JSON.parse(readFileSync(path,'utf8'))
+  for(const data of await pending.json()){
+    if(data.kind!=='assembly')continue
+    try{
+      const row=await verifyLayout(data)
+      const path=join(folder,row.id+'.json')
+      if(existsSync(path)){
+        if(isDeepStrictEqual(read(path),row)){
+          await fetch(layouts,{method:'DELETE',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({id:row.id,revision:1}),signal:AbortSignal.timeout(8000),redirect:'error'})
+        }
+        continue
+      }
+      await expandLayout(row,(id,n)=>read(join('parts',id,n+'.json')))
+      writeFileSync(path,JSON.stringify(row,null,2)+'\n',{flag:'wx'})
+      changed=true
+    }catch{console.log('Assembly awaiting verification')}
+  }
+  if(changed){
+    const index=readdirSync(folder).filter(name=>/^layout-[a-f0-9]{32}\.json$/.test(name)).sort().map(name=>read(join(folder,name)))
+    writeFileSync(join(folder,'index.json'),JSON.stringify(index,null,2)+'\n')
+    console.log('Published assemblies',index.length)
+  }
+}

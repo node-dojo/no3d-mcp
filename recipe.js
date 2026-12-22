@@ -1,6 +1,8 @@
 // Shared by the MCP server and the browser. Links contain only named design
 // parameters, in millimetres/degrees. Never forward arbitrary settings.
-import { placed, boardProfile, pack, unpack } from './component-schema.js'
+import examples from './assemblies/catalog.json' with { type:'json' }
+import { item, layout, asParameters } from './assembly.js'
+import { boardProfile, pack, unpack } from './component-schema.js'
 import { indexedBoards } from './indexed-boards.js'
 import { boards } from './boards.js'
 
@@ -68,8 +70,15 @@ export function design(kind, input) {
         params.set('profile',pack(value))
       }
     }
+    if (input.layout) {
+      const value=layout.parse(unpack(input.layout))
+      if(Object.keys(value).length){
+        parameters.layout=value
+        params.set('layout',pack(value))
+      }
+    }
     if (input.parts) {
-      const items=placed.array().parse(unpack(input.parts))
+      const items=item.array().parse(unpack(input.parts))
       if (items.length) {
         parameters.parts=items
         params.set('parts',pack(items))
@@ -84,5 +93,11 @@ export function design(kind, input) {
 export function readDesign(kind, hash) {
   const params = new URLSearchParams(hash.replace(/^#/, ''))
   if (params.get('no3d') !== '1' || !Object.hasOwn(fields, kind)) return null
-  return design(kind, Object.fromEntries(params))
+  const input=Object.fromEntries(params)
+  if(kind==='enclosures'&&input.assembly){
+    const record=examples.find(r=>r.id+'@'+r.revision===input.assembly)
+    if(!record)throw Error('Unknown assembly revision.')
+    return design(kind,{...asParameters(record),...input})
+  }
+  return design(kind,input)
 }

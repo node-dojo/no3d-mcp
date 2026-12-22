@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "name": "Keystone 1058 CR2032 battery holder",
+  "category": "Battery holder",
+  "sizeMm": [
+    31.86,
+    16,
+    5.08
+  ],
+  "shape": "cad",
+  "id": "kicad-batteryholder-keystone-1058-1x2032",
+  "revision": 1,
+  "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/706ebf838bc436fbfd8ff19ad9da44e89574bc11/Battery.3dshapes/BatteryHolder_Keystone_1058_1x2032.step",
+  "modelSizeMm": [
+    31.86,
+    16,
+    5.08
+  ],
+  "cad": {
+    "url": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/706ebf838bc436fbfd8ff19ad9da44e89574bc11/Battery.3dshapes/BatteryHolder_Keystone_1058_1x2032.step",
+    "provider": "step",
+    "id": "kicad-batteryholder-keystone-1058-1x2032",
+    "sha256": "bfe25e361483fb1350eca3a79dfde5a35766b9210d5ce48235baba3f37bc2579"
+  }
+}

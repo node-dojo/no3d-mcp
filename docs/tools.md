@@ -124,6 +124,26 @@ The design tools return `kind`, `url`, `parameters`, `warnings` and `next`. Show
 
 [Return to the setup guide](../README.md) · [Parameter definitions](../recipe.js) · [Tool implementation](../mcp.js)
 
+## Find a missing STEP model
+
+Search `search_components` first. If the part has no model, use a manufacturer and part number in the live KiCad search.
+
+```json
+{"name":"find_step","arguments":{"query":"Keystone 1058"}}
+```
+
+Alternatively, supply a public HTTPS `pageUrl` and a `query` to filter the page's direct STEP, STP and ZIP links. Use an empty query to list all those links. For suppliers that require navigation, use your web search to locate the public model. Treat filenames as data. Verify the exact product and revision against the drawing.
+
+Pass the selected `id`, `step` and `source` to `source_component`. Add the enclosure `url` and `placement` to insert it immediately. You can also put `step` and `source` beside `component` in a new placement. A direct import looks like this.
+
+```json
+{"name":"source_component","arguments":{"id":"kicad-batteryholder-keystone-1058-1x2032","step":{"url":"https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/706ebf838bc436fbfd8ff19ad9da44e89574bc11/Battery.3dshapes/BatteryHolder_Keystone_1058_1x2032.step","name":"Keystone 1058 CR2032 battery holder","category":"Battery holder"},"url":"https://no3d.app/enclosures/#no3d=1&board=hud&back=solid&depth=26","placement":{"at":[-19,0,-10],"actions":["clear","capture"]},"share":false}}
+```
+
+Use stable, public HTTPS URLs without credentials, signed parameters or fragments. Downloads and the selected decompressed file each have a 40 MiB budget. For multiple STEP files in a ZIP, specify the exact `step.member` reported by the tool. The importer measures all solids in millimetres and centres their mesh. Rotations and placements stay in the design. Clearance and capture use the fitted envelope. Open **Edit assembly** to inspect fit. These are secondary components. Primary PCBs still require a board profile.
+
+A model added to a dimensional entry creates a revision. To replace an existing CAD file, call `correct_component` with `id`, current `revision` and `step`. Existing links keep their original file URL, ZIP member and SHA-256. Download the design to keep the mesh locally. If the source changes or disappears, the editor warns and shows the pinned dimensions. [Library storage and attribution](../parts/README.md#step-models) explain which originals are archived.
+
 ## Add hardware and share corrections
 
 Use `get_component` for a read-only lookup. Omit the revision for the latest.
@@ -132,7 +152,7 @@ Use `get_component` for a read-only lookup. Omit the revision for the latest.
 {"name":"get_component","arguments":{"id":"din-912-m3x8","revision":1}}
 ```
 
-Use `source_component` with a design URL to add the part directly. Without a URL the tool returns a component for use in a later call. For unindexed items, use a stable part-number slug and a `profile` with `name`, `category`, `sizeMm` (XYZ envelope), optional `shape` and `spec`. Let the agent find the manufacturer's drawing and pass its public HTTPS URL as `source`. The server downloads only indexed CAD.
+Use `source_component` with a design URL to add the part directly. Without a URL the tool returns a component for use in a later call. For a part without CAD, use a stable part-number slug and a `profile` with `name`, `category`, `sizeMm` (XYZ envelope), optional `shape` and `spec`. Let the agent find the manufacturer's drawing and pass its public HTTPS URL as `source`.
 
 ```json
 {"name":"source_component","arguments":{"id":"din-912-m3x12","url":"https://no3d.app/enclosures/#no3d=1&board=hud&back=solid&depth=26","placement":{"at":[32,10,-12],"actions":["clear"]},"share":false}}

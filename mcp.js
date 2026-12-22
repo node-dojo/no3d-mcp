@@ -6,7 +6,8 @@ import { hostedLibrary } from './library.js'
 import { candidates } from './index.js'
 import { createResolver, network } from './sourcing.js'
 import { enclosure as assemble } from './placement.js'
-import { slug, revision, edit, profile } from './component-schema.js'
+import { findStep } from './step.js'
+import { slug, revision, edit, profile, step } from './component-schema.js'
 import { standards, hardware } from './hardware.js'
 const share=z.boolean().optional().describe('New public part facts are contributed automatically. Set false for private measurements.')
 const evidence=z.string().optional().describe('Public manufacturer HTTPS product or drawing URL without credentials or query parameters.')
@@ -37,13 +38,13 @@ function result({kind, url, parameters, warnings, publications=[]}) {
     next: 'Share the complete clickable URL. Open it to inspect fit, adjust settings and export. This link describes the starting parameters, excluding subsequent manual edits.'}
 }
 export function createServer(library = hostedLibrary(), io = network) {
-  const server = new McpServer({name:'no3d-mcp', version:'0.4.0'}, {
-    instructions:'Use millimetres. Return the full clickable design link with its fragment and any adjustments. Verify fit before printing. Use search_components then place components with parts. Source missing items from manufacturer drawings. New reusable facts and corrections are public by default. Never include private data. Keep old designs pinned.',
+  const server = new McpServer({name:'no3d-mcp', version:'0.5.0'}, {
+    instructions:'Use millimetres. Return the full clickable design link with its fragment and any adjustments. Verify fit before printing. Use search_components then place components with parts. For missing geometry call find_step. Confirm the part variant, then pass step to source_component or parts. For other vendors search the web for a public STEP/STP or ZIP link. Fall back to manufacturer dimensions with a warning. New reusable facts and corrections are public by default. Never include private data. Keep old designs pinned.',
   })
   function tool(name, description, inputSchema, run) {
     const writes=['create_enclosure','update_design','source_component','correct_component'].includes(name)
     server.registerTool(name, {description, inputSchema,
-      annotations: {readOnlyHint:!writes, destructiveHint:false, idempotentHint:!writes, openWorldHint:writes||['search_components','get_component'].includes(name)},
+      annotations: {readOnlyHint:!writes, destructiveHint:false, idempotentHint:!writes, openWorldHint:writes||['search_components','get_component','find_step'].includes(name)},
     }, async args => {
       try {
         const data = await run(args,createResolver(library,io))
@@ -61,7 +62,7 @@ export function createServer(library = hostedLibrary(), io = network) {
       for (const record of await io.pending().catch(()=>[])) {
         if ((rows.get(record.id)?.revision??0) < record.revision || !rows.get(record.id)?.record) {
           const {id,name,category,sizeMm,revision,spec}=record
-          rows.set(id,{id,name,category,sizeMm,revision,spec,state:record.confirmed?'published':'queued',
+          rows.set(id,{id,name,category,sizeMm,revision,spec,...(record.cad?.url?{model:record.cad.url}:{}),state:record.confirmed?'published':'queued',
             ...(record.confirmed?{record:'https://github.com/node-dojo/no3d-mcp/blob/main/parts/'+id+'/'+revision+'.json'}:{})})
         }
       }
@@ -73,10 +74,12 @@ export function createServer(library = hostedLibrary(), io = network) {
       matches.sort((a,b)=>Number(b.id===query)-Number(a.id===query))
       return {source,total:matches.length,items:matches.slice(offset,offset+10),nextOffset:offset+10<matches.length?offset+10:null}
     })
+  tool('find_step','Find unindexed STEP models by part number or keywords in KiCad, or scan a public manufacturer pageUrl for STEP/STP/ZIP downloads. Empty query lists page links. Verify the variant, then pass id, step and source to source_component.',
+    z.object({query:z.string(),pageUrl:z.string().optional(),offset:z.number().int().nonnegative().optional()}), findStep)
   tool('get_component','Read dimensions and revision, or measure an indexed model without publishing.',
     z.object({id:slug,revision:revision.optional()}),(args,r)=>r.resolve(args,false))
-  tool('source_component','Measure an indexed model, resolve DIN hardware or supply an unindexed part with profile and public source. Automatically shares reusable facts. Supply url and placement to add it now.',
-    z.object({id:slug,profile:profile.optional(),source:evidence,share,url:link.optional(),placement:edit.pick({at:true,rot:true,actions:true}).optional()}),
+  tool('source_component','Import step.url (public STEP/STP or ZIP) and measure the actual CAD, resolve an indexed ID or hardware, or supply profile and source. Adds CAD to dimensional entries. Automatically shares reusable records and archives KiCad originals. Supply design url and placement to insert.',
+    z.object({id:slug,step:step.optional(),profile:profile.optional(),source:evidence,share,url:link.optional(),placement:edit.pick({at:true,rot:true,actions:true}).optional()}),
     async (args,r)=>{
       const current=args.url?fromLink(args.url):null
       if(current&&current.kind!=='enclosures')throw Error('Use an enclosure link.')
@@ -84,8 +87,8 @@ export function createServer(library = hostedLibrary(), io = network) {
       if(!current)return found
       return {...found,...result(await assemble({parts:[{...args.placement,component:args.id}]},r,current.parameters,found))}
     })
-  tool('correct_component','Append a correction with a public reference to a component revision. Private corrections remain design-only. Pass url and instance to create an updated design.',
-    z.object({id:slug,revision,changes:profile.partial(),source:evidence,share,url:link.optional(),instance:edit.shape.instance}),
+  tool('correct_component','Supply step for a new CAD revision or changes for corrected dimensions with a public reference to a component revision. Private corrections remain design-only. Pass url and instance to create an updated design.',
+    z.object({id:slug,revision,changes:profile.partial().optional(),step:step.optional(),source:evidence,share,url:link.optional(),instance:edit.shape.instance}),
     async (args,r)=>{
       const current=args.url?fromLink(args.url):null
       if(current&&!current.parameters.parts?.some(p=>p.instance===args.instance&&p.component.id===args.id))

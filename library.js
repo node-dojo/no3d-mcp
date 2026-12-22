@@ -16,8 +16,8 @@ function combine(catalog, records) {
   for (const {id, name, w, d, t} of catalog.items) {
     refs.set(id, {...refs.get(id), id, name, category:'pcb', pcbMm:[w,d,t], record:github + 'devices/' + id + '.json'})
   }
-  for (const {id, name, category, sizeMm, revision, spec} of records.items) {
-    refs.set(id, {...refs.get(id), id, name, category, sizeMm, revision, spec,
+  for (const {id, name, category, sizeMm, revision, spec, model} of records.items) {
+    refs.set(id, {...refs.get(id), id, name, category, sizeMm, revision, spec,...(model?{model}:{}),
       record:github + 'parts/' + id + '/' + revision + '.json'})
   }
   return [...refs.values()].sort((a,b) => Number(!!b.record) - Number(!!a.record))

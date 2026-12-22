@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
+import { archiveStep, isKiCad } from '../step.js'
 import { contribution } from '../component-schema.js'
 import { candidates, build } from '../index.js'
 import { hardware } from '../hardware.js'
@@ -32,6 +33,14 @@ for (const input of records.sort((a,b)=>a.revision-b.revision)) {
     if(candidates.some(c=>c.id===id)&&!existsSync(device)){
       const board=await build(id)
       writeFileSync(device,JSON.stringify(board,null,2)+'\n',{flag:'wx'})
+    }
+    if(record.cad?.provider==='step' && isKiCad(record.cad.url) && !record.cad.member){
+      const asset=join(directory,record.cad.sha256+'.step')
+      if(!existsSync(asset)){
+        const original=await archiveStep(record.cad)
+        mkdirSync(directory,{recursive:true})
+        writeFileSync(asset,original,{flag:'wx'})
+      }
     }
     mkdirSync(directory,{recursive:true})
     writeFileSync(path,JSON.stringify(record,null,2)+'\n',{flag:'wx'})

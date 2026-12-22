@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from 'node:util'
 import { build, buildPart, candidates, partCandidates } from './index.js'
 import { contribution, facts, publicSource, slug, revision, snapshot } from './component-schema.js'
+import { loadStep } from './step.js'
 import { hardware } from './hardware.js'
 
 const root = 'https://raw.githubusercontent.com/node-dojo/no3d-mcp/main/'
@@ -79,19 +80,41 @@ export function createResolver(library, io=network) {
     }catch{}
     return summary(component,'design-only','Could not confirm publication. The dimensions are still usable in this design.')
   }
-  async function resolve({id,revision:n,profile,source,share=true}, publish=true) {
+  async function geometry(id,step) {
+    const {cad,sizeMm}=await (io.loadStep??loadStep)(id,step)
+    return {cad,shape:'cad',sizeMm,modelSizeMm:sizeMm}
+  }
+  async function resolve({id,revision:n,profile,source,step,share=true}, publish=true) {
     const found=await existing(id,n)
-    if(found)return found
-    let item=await derive(id)
+    if(found){
+      const {component:c}=found
+      if(!step||!publish)return found
+      if(!c.cad&&!n)return correct({id,revision:c.revision,changes:{},step,source,share})
+      if(c.cad?.url!==step.url||(step.member&&c.cad.member!==step.member))
+        throw Error('That ID already has a pinned revision. Use correct_component with step to replace a model, or choose a different product ID.')
+      return found
+    }
+    let item
+    if(step){
+      const geometryData=await geometry(id,step)
+      item=facts.parse({id,revision:1,name:step.name||profile?.name||id,category:step.category||profile?.category||'component',
+        spec:profile?.spec,...geometryData,source:source===undefined?step.url:publicSource(source)?source:undefined})
+    }else item=await derive(id)
     if(!item&&profile)item=facts.parse({...profile,id,revision:1,shape:profile.shape||'box',source:publicSource(source)?source:undefined})
-    if(!item)throw Error('No indexed model for '+id+'. Find a manufacturer drawing and supply profile with measured sizeMm and the source URL.')
+    if(!item)throw Error('No indexed model for '+id+'. Try find_step and pass step, or supply profile with measured sizeMm and a public source URL.')
     if(!publish)return summary(item,'available')
     return save(item,share)
   }
-  async function correct({id,revision:n,changes,source,share=true}) {
+  async function correct({id,revision:n,changes={},step,source,share=true}) {
     const current=await resolve({id},false)
     const part=current.component
     const delta={...changes}
+    if(step){
+      Object.assign(delta,await geometry(id,step))
+      if(step.name)delta.name=step.name
+      if(step.category)delta.category=step.category
+      source??=step.url
+    }
     if(changes.spec){
       delta.spec={...part.spec,...changes.spec}
       if(changes.spec.dimensionsMm) delta.spec.dimensionsMm={...part.spec?.dimensionsMm,...changes.spec.dimensionsMm}
@@ -126,5 +149,5 @@ export function createResolver(library, io=network) {
 }
 
 export function pin(component) {
-  return snapshot.parse({...component,digest:component.cad?.sha256})
+  return snapshot.parse({...component,digest:component.cad?.sha256,step:component.cad?.provider==='step'?component.cad:undefined})
 }

@@ -172,6 +172,7 @@ The drawer fits 8 × 5 cells on a 42 mm grid. Select the 3 × 3 bin at the front
 | Find a board the editor can fit | `list_boards` | Preset IDs and PCB dimensions in mm |
 | Look up a connector, board or fastener | `search_components` | Matching hardware, model references and published measurements where available |
 | Inspect a part or a prior revision | `get_component` | Dimensions, source and publication status |
+| Find a missing 3D model | `find_step` | KiCad matches or STEP and ZIP download links on a supplied product page |
 | Add missing hardware | `source_component` | A measured STEP model, standard fastener or a part from a supplier drawing |
 | Correct shared measurements | `correct_component` | A new revision and an optional revised design link |
 | Make a case or stand | `create_enclosure` | An editable link with board, cover, placement and clearance settings |
@@ -189,7 +190,9 @@ The drawer fits 8 × 5 cells on a 42 mm grid. Select the 3 × 3 bin at the front
 
 ## Component library
 
-Ask for a board from `list_boards`, then add hardware from the [library](LIBRARY.md). The server can measure indexed manufacturer STEP models and look up common DIN fasteners. For an unlisted part, your agent can use a supplier drawing to supply the dimensions and a public reference.
+Ask for a board from `list_boards`, then add hardware from the [library](LIBRARY.md). For unlisted parts, your agent can [find and import a STEP model](docs/tools.md#find-a-missing-step-model), measure it and place the actual mesh in the assembly. If no model is available, use the supplier drawing for a dimensional envelope.
+
+> Find the Keystone 1058 CR2032 holder, import its STEP file and fit it behind a CrowPanel. Check the variant, share the part with the library and give me the editable enclosure link.
 
 > Fit a 5-inch CrowPanel, add the Adafruit 3923 speaker behind the board, and make a rear sound opening. Check the fit and give me the link.
 

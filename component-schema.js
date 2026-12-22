@@ -18,12 +18,22 @@ export const spec = z.object({
 const fields = {name:label, category:label, sizeMm:xyz, shape:z.enum(['box','cylinder','screw','nut','washer','pcb']).optional(),spec:spec.optional()}
 export const profile = z.object(fields)
 export const revision = z.number().int().positive()
+export const digest = z.string().regex(/^[0-9a-f]{64}$/)
+export function stepSource(raw) {
+  return publicSource(raw) && !new URL(raw).port && !/[?#\\\s]/.test(raw)
+}
+const stepFile = z.object({
+  url:z.string().refine(stepSource,'Use a public HTTPS STEP or ZIP URL without secrets or query strings.'),
+  member:z.string().max(512).regex(/^[^<>\u0000-\u001f\\]+\.st(?:e)?p$/i).optional(),
+})
+export const step = stepFile.extend({name:label.optional(), category:label.optional()})
+const stepCad = stepFile.extend({provider:z.literal('step'), id:slug, sha256:digest})
 export const facts = profile.extend({
   id:slug, shape:z.enum(['box','cylinder','screw','nut','washer','cad','pcb']),
-  revision, previous:revision.optional(), changed:z.array(z.enum(Object.keys(fields))).optional(),
+  revision, previous:revision.optional(), changed:z.array(z.enum([...Object.keys(fields),'cad','modelSizeMm'])).optional(),
   source:z.string().optional(), modelSizeMm:xyz.optional(),
-  cad:z.object({provider:z.literal('adafruit'),id:slug,sha256:z.string().regex(/^[0-9a-f]{64}$/),
-    revision:z.string().regex(/^[0-9a-f]{40}$/), license:z.literal('MIT')}).optional(),
+  cad:z.discriminatedUnion('provider',[stepCad,z.object({provider:z.literal('adafruit'),id:slug,sha256:digest,
+    revision:z.string().regex(/^[0-9a-f]{40}$/), license:z.literal('MIT')})]).optional(),
 })
 export function publicSource(raw) {
   try {
@@ -34,7 +44,7 @@ export function publicSource(raw) {
   } catch { return false }
 }
 export const snapshot = facts.pick({id:true,revision:true,name:true,sizeMm:true,category:true,shape:true,spec:true,modelSizeMm:true})
-  .extend({digest:z.string().regex(/^[0-9a-f]{64}$/).optional()})
+  .extend({digest:digest.optional(),step:stepFile.optional()})
 const instance = z.string().regex(/^p[1-9][0-9]*$/)
 const location = {at:point.describe('Centre XYZ in mm relative to PCB underside. Negative Z is behind the PCB.'),
   rot:point.describe('XYZ degrees'),actions:z.array(z.enum(['clear','open','capture','pad','reference']))}
@@ -43,6 +53,7 @@ export const placed = placement.extend({component:snapshot})
 export const edit = placement.partial().extend({
   component:slug.optional().describe('Part ID, such as din-912-m3x10 or adafruit-3923.'),
   revision:revision.optional(), remove:z.boolean().optional(),
+  step:step.optional().describe('Public STEP/STP file or ZIP. Set member for a multi-model archive.'),
   profile:profile.optional().describe('Dimensions for an unindexed item. Omit for known or sourced items.'),
   source:z.string().optional().describe('Public manufacturer page for a reusable part. Never send signed URLs.'),
   share:z.boolean().optional().describe('False keeps this part out of the public library.'),

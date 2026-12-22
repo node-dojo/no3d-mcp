@@ -13,6 +13,6 @@ for (const id of readdirSync('parts').sort()) {
   const data = JSON.parse(readFileSync('parts/' + id + '/' + revision + '.json','utf8'))
   if (data.id !== id || data.revision !== revision) throw Error('Unexpected part identity for ' + id)
   const {name, category, sizeMm, spec} = data
-  items.push({id, name, category, revision, sizeMm, spec})
+  items.push({id, name, category, revision, sizeMm, spec, ...(data.cad?.provider==='step'?{model:data.cad.url}:{})})
 }
 writeFileSync('parts/index.json', JSON.stringify({schema:1, items}, null, 2) + '\n')

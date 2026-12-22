@@ -11,7 +11,7 @@ async function verify(transport) {
   await client.connect(transport)
   try {
     const {tools} = await client.listTools()
-    assert.equal(tools.length, 9)
+    assert.equal(tools.length, 10)
     const call = async (name, args = {}) => {
       const data = await client.callTool({name,arguments:args})
       assert.ok(!data.isError, data.content[0].text)

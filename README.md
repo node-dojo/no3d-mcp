@@ -2,6 +2,7 @@
 
 <p align="center">
   <strong><a href="https://no3d.app/agents">Get started ↗</a></strong> ·
+  <a href="#start-on-your-phone">Phone quickstart</a> ·
   <a href="#connect-an-agent">Connect an agent</a> ·
   <a href="#enclosure-generator">Enclosures</a> ·
   <a href="#bin-generator">Bins</a> ·
@@ -13,6 +14,16 @@
 
 > Use NO3D to make a desk stand for my 5-inch CrowPanel. Give it a bezel, a lattice back and a 25.5° tilt. Show me a solid back too.
 
+## Start on your phone
+
+1. Open **[no3d.app/agents](https://no3d.app/agents)** and tap **Copy design prompt**. Paste it into ChatGPT, Claude or another chat with your board model or drawer measurements. **Copy example** includes a ready-to-try request.
+2. Tap the link in the reply. Check the 3D model, dimensions and connector clearance before printing.
+3. After adjusting the model, choose **File → Copy for chat → Copy message**. Paste it into the conversation and add your next request. For example, “Keep the 22 mm cable gap and change only the back to solid.”
+
+The prompt uses connected tools when available. A chat without MCP can build [direct links](https://no3d.app/agents/setup.md) for preset boards, rectangular samples and drawer layouts. No terminal, installation or browser automation is required. Connect MCP for component search, CAD sourcing and assembly tools.
+
+**Keep your edits.** The address bar can still contain the original settings. Review the message before sharing it. Anyone with the link can read those values. Download the editable design to keep details such as placed hardware or manual bin splits.
+
 ## Explore the finished designs
 
 | CrowPanel desk stand | Nine-bin drawer organizer |
@@ -22,7 +33,7 @@
 
 ## Connect an agent
 
-**[Copy the setup prompt](https://no3d.app/agents)** and paste it into your agent, or add the server below. The hosted Model Context Protocol (MCP) server uses **Streamable HTTP**. You can connect without a local installation, NO3D account or API key.
+The hosted Model Context Protocol (MCP) server uses **Streamable HTTP**. You can connect without a local installation, NO3D account or API key.
 
 ```text
 https://no3d.app/mcp
@@ -231,11 +242,23 @@ Replace the path with the absolute path to your checkout. If your client cannot 
 
 The local tools can build preset links offline. Sourcing, shared records and publication use the network. You need internet access to open the editor and run the manufacturer CAD tests. To update a clean checkout, run `git pull --ff-only` and `npm ci`, then restart the server.
 
+<details>
+<summary><strong>Plugin development</strong> · ChatGPT and Codex</summary>
+
+The [portable plugin source](plugin) bundles the hosted connection and a [design skill](plugin/skills/no3d-design/SKILL.md). This is a development draft. For phone access today, use the [design prompt](https://no3d.app/agents).
+
+Run `npm test` to check the example links against the local server. Use `NO3D_TEST_HOSTED=1 node --test test/plugin.test.js` to check revisions against the hosted server with sharing disabled for enclosures.
+
+From the repository root, `python3 scripts/package-plugin.py` creates a local ZIP with the [OpenAI submission metadata](https://developers.openai.com/plugins/deploy/submission#configure-authentication-for-submission) for a server without sign-in. The portable MCP file keeps just the transport fields. Building the ZIP does not publish it.
+
+</details>
+
 ## Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
 | The browser shows HTTP 405 at `/mcp` | Paste the address into your MCP client. For the website, open [no3d.app/agents](https://no3d.app/agents). |
+| A mobile chat asks for a terminal or tries to operate the editor | [Copy the design prompt](https://no3d.app/agents) and ask for a direct link. Keep everything after `#no3d=1`. |
 | The agent sees no tools | Confirm the full URL ends in `/mcp`, enable the connector and open a fresh conversation. Check workspace permissions. |
 | A component appears in search but cannot be selected | Compare the exact board revision with `list_boards`. Only listed IDs work with `create_enclosure`. |
 | A revision opens with unexpected settings | Check that the full fragment survived copying and review `warnings`. Local edits can also reopen with the same link. |

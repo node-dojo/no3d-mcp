@@ -1,2 +1,4 @@
 node_modules/
 .DS_Store
+
+/no3d-plugin-*.zip

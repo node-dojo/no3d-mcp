@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "no3d",
+  "version": "0.1.0",
+  "description": "Create editable enclosures for electronics and modular drawer bins, then revise the designs in chat.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "NO3D",
+        "shortDescription": "Design enclosures and drawer bins in chat",
+        "longDescription": "Describe a board or measure the inside of a drawer. Open the 3D model on your phone, adjust the design and bring your latest settings back to chat.",
+        "websiteURL": "https://no3d.app/agents",
+        "defaultPrompt": [
+          "Make a desk stand for a 5-inch CrowPanel with a bezel and a lattice back.",
+          "Lay out 36 mm tall bins for a 336 × 210 mm drawer.",
+          "Make a solid-back variant of this NO3D link and keep the cable gap."
+        ],
+        "brandColor": "#F5FF00"
+      }
+    }
+  }
+}

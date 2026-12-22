@@ -13,7 +13,33 @@
 
 > Use NO3D to make a desk stand for my 5-inch CrowPanel. Give it a bezel, a lattice back and a 25.5° tilt. Show me a solid back too.
 
-**Open a live example** · [Lattice stand ↗][lattice] · [Solid stand ↗][solid] · [14-bin organizer ↗][drawer]
+## Explore the finished designs
+
+Choose a preview to open the interactive 3D model. Drag to rotate, scroll or pinch to zoom, and double-click to reset.
+
+| [CrowPanel 5″ stand · View in 3D ↗](https://no3d.app/embed/enclosure/) | [14-bin organizer · View in 3D ↗](https://no3d.app/embed/bins/) |
+| :---: | :---: |
+| [![Assembled CrowPanel stand rotating from its lattice back to its screen and bezel](docs/images/enclosure-orbit.webp)](https://no3d.app/embed/enclosure/) | [![All 14 white bins fitted together in the 336 × 210 mm drawer layout](docs/images/bins-orbit.webp)](https://no3d.app/embed/bins/) |
+| Edit the [lattice stand ↗][lattice] or [solid stand ↗][solid] | [Edit the bin layout ↗][drawer] |
+
+<details>
+<summary>Embed these 3D models on your site</summary>
+
+Copy either iframe into an HTML page. Each shows the same finished design as the [agents page](https://no3d.app/agents), with no editor controls. Browsers without WebGL display a still image.
+
+```html
+<iframe src="https://no3d.app/embed/enclosure/"
+  title="CrowPanel 5-inch lattice desk stand in 3D"
+  loading="lazy" style="display:block;width:100%;aspect-ratio:8/5;border:0"></iframe>
+```
+
+```html
+<iframe src="https://no3d.app/embed/bins/"
+  title="14-bin drawer organizer in 3D"
+  loading="lazy" style="display:block;width:100%;aspect-ratio:8/5;border:0"></iframe>
+```
+
+</details>
 
 ## Connect an agent
 

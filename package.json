@@ -1,6 +1,6 @@
 {
   "name": "no3d-mcp",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Create and revise editable NO3D enclosures and bin layouts with MCP.",
   "type": "module",
   "exports": {
@@ -12,6 +12,7 @@
     "./sourcing": "./sourcing.js",
     "./step": "./step.js",
     "./assembly": "./assembly.js",
+    "./matching": "./matching.js",
     "./assemblies": "./assemblies.js",
     "./sharing": "./sharing.js"
   },
@@ -31,6 +32,7 @@
     "step.js",
     "assembly.js",
     "assemblies.js",
+    "matching.js",
     "sharing.js",
     "assemblies",
     "LIBRARY.md",

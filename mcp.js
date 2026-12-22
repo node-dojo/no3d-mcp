@@ -28,6 +28,10 @@ function shape(kind) {
     [name, name === 'board' ? schema(field) : schema(field).optional()]))
 }
 const enclosure = z.object({...shape('enclosures'),...placement})
+const creation=enclosure.extend({
+  goal:z.string().optional().describe('Positive accessory keywords, e.g. battery, speaker, fan. Omit personal information. Provide exact models and quantities in parts.'),
+  autoMatch:z.boolean().optional().describe('Defaults to true. False starts without an automatic layout.')
+})
 const bins = z.object(shape('bins'))
 const link = z.string().describe('Full editor URL, including the #no3d=1 fragment.')
 function fromLink(url) {
@@ -36,13 +40,13 @@ function fromLink(url) {
   if (!recipe) throw Error('Use the full NO3D link from create_enclosure or create_bins, including its fragment.')
   return recipe
 }
-function result({kind, url, parameters, warnings, publications=[]}) {
-  return {kind, url, parameters, warnings, publications,
+function result({kind, url, parameters, warnings, assemblyMatch, publications=[]}) {
+  return {kind, url, parameters, warnings, publications,...(assemblyMatch?{assemblyMatch}:{}),
     next: 'Share the complete clickable URL. Open it to inspect fit, adjust settings and export. This link describes the starting parameters, excluding subsequent manual edits.'}
 }
 export function createServer(library = hostedLibrary(), io = network) {
-  const server = new McpServer({name:'no3d-mcp', version:'0.6.0'}, {
-    instructions:'Use millimetres. Return the full clickable design link with its fragment and any adjustments. Verify fit before printing. Use search_components then place components with parts. For missing geometry call find_step. Confirm the part variant, then pass step to source_component or parts. For other vendors search the web for a public STEP/STP or ZIP link. Fall back to manufacturer dimensions with a warning. New reusable facts, corrections and relative layouts made entirely of public parts are public by default. Use share:false for private layouts. Never include private data. Keep old designs pinned. Use search_assemblies to find layouts or pass any enclosure URL in assemblies[].ref. Use save_assembly to preserve edits for reuse.',
+  const server = new McpServer({name:'no3d-mcp', version:'0.7.0'}, {
+    instructions:'Use millimetres. Return the full clickable design link with its fragment and any adjustments. Verify fit before printing. Use search_components then place components with parts. For missing geometry call find_step. Confirm the part variant, then pass step to source_component or parts. For other vendors search the web for a public STEP/STP or ZIP link. Fall back to manufacturer dimensions with a warning. New reusable facts, corrections and relative layouts made entirely of public parts are public by default. Use share:false for private layouts. Never include private data. Keep old designs pinned. On create_enclosure pass goal keywords and all known requested parts. The closest matching layout is applied automatically, even for partial matches. With parts, only listed items are used. Check assemblyMatch, source any missing accessories, and finish with update_design. Use search_assemblies to compare layouts or pass any enclosure URL in assemblies[].ref. Use save_assembly to preserve edits for reuse.',
   })
   function tool(name, description, inputSchema, run) {
     const writes=['save_assembly','create_enclosure','update_design','source_component','correct_component'].includes(name)
@@ -53,7 +57,7 @@ export function createServer(library = hostedLibrary(), io = network) {
         const data = await run(args,createResolver(library,io))
         const changes=args.changes??args
         const target=name==='save_assembly'?data.assembly:data.kind==='enclosures'?data.parameters:null
-        if(target&&writes&&(changes.parts||changes.assemblies||name==='save_assembly'||name==='correct_component'||name==='source_component')){
+        if(target&&writes&&(data.assemblyMatch?.ref||changes.parts||changes.assemblies||name==='save_assembly'||name==='correct_component'||name==='source_component')){
           data.assemblyPublication=changes.share===false?{state:'private'}:await shareLayout(target,io.assemblies)
           if(data.assemblyPublication.ref)data.assemblyPublication.note='Public relative layout only. Use the full design link to preserve exact placement and manual settings.'
         }
@@ -64,7 +68,7 @@ export function createServer(library = hostedLibrary(), io = network) {
     })
   }
   tool('search_assemblies','Find reusable assemblies by component, board or name. Use the returned ref to pin a revision.',
-    z.object({query:z.string().optional()}),async({query})=>({items:await discover(query)}))
+    z.object({query:z.string().optional(),board:slug.optional()}),async({query,board})=>({items:await discover(query,board)}))
   tool('get_assembly','Inspect a reusable assembly by ref or any NO3D enclosure URL. Returns pinned parts, zones, wires and an editable URL.',
     z.object({ref:insertion.shape.ref}),async({ref})=>assemblyLink(await readAssembly(ref)))
   tool('save_assembly','Save a named layout from an enclosure URL for reuse. Omit instances for the whole assembly. Keep the full ref for exact settings. Relative layouts of public parts publish automatically unless share is false.',
@@ -112,7 +116,7 @@ export function createServer(library = hostedLibrary(), io = network) {
       if(!current)return found
       return {...found,...result(await assemble({share:args.share,parts:[{instance:args.instance,component:args.id}]},r,current.parameters,found))}
     })
-  tool('create_enclosure','Create a design using a preset or indexed PCB. Use assemblies with a saved ref and optional offset before part edits. Add parts by ID, XYZ centre at [x,y,z] in mm and clearance actions. New public profiles are contributed automatically.',enclosure,
+  tool('create_enclosure','Automatically start from the closest assembly. Pass positive goal keywords and all requested parts by ID. Review assemblyMatch and finish missing items. Use assemblies with a saved ref and optional offset before part edits. Add parts by ID, XYZ centre at [x,y,z] in mm and clearance actions. New public profiles are contributed automatically.',creation,
     async (args,r)=>result(await assemble(args,r)))
   tool('create_bins', 'Make an editable bin layout link from drawer dimensions and wall height in mm. Cells use a 42 mm grid.', bins,
     args => result(design('bins', args)))

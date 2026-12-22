@@ -2,10 +2,11 @@ import { design } from './recipe.js'
 import { boards } from './boards.js'
 import { insertAssembly, trimReferences } from './assembly.js'
 import { readAssembly } from './assemblies.js'
+import { start, candidates } from './matching.js'
 import { pin } from './sourcing.js'
 
 export async function enclosure(input, resolver, previous={}, replacement) {
-  const {parts:edits=[],assemblies=[],share=true,...config}=input
+  const {goal,autoMatch,parts:requested=[],assemblies=[],share=true,...config}=input
   const params={...previous,...config}
   const publications=[], warnings=[]
   if(!previous.board || params.board!==previous.board){
@@ -19,6 +20,9 @@ export async function enclosure(input, resolver, previous={}, replacement) {
     }
   }
   const layout=structuredClone({...previous.layout,parts:previous.parts||[]})
+  const seed=previous.board?undefined:await start(input,layout,readAssembly,candidates,warnings)
+  if(seed?.depth&&params.depth===undefined)params.depth=seed.depth
+  const edits=seed?.edits??requested
   for(const request of assemblies){
     const record=await readAssembly(request.ref)
     insertAssembly(layout,record,request,params.board,warnings)
@@ -71,5 +75,5 @@ export async function enclosure(input, resolver, previous={}, replacement) {
   }
   const recipe=design('enclosures',{...params,parts,layout})
   recipe.warnings.push(...warnings,...publications.flatMap(p=>p.warning?[p.warning]:[]))
-  return {...recipe,publications}
+  return {...recipe,publications,...(seed?{assemblyMatch:seed.match}:{})}
 }

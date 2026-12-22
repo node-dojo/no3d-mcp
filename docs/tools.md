@@ -126,6 +126,12 @@ The design tools return `kind`, `url`, `parameters`, `warnings` and `next`. Show
 
 ## Reuse an assembly
 
+For a new enclosure, send short positive accessory keywords in `goal` (for example, `battery, speaker, temperature sensor`) and a board. Omit project names, exclusions and private text. NO3D ranks the examples and shared layouts, then copies the matching subset, including wires whose endpoints are present. The example can start with the wired pair and leave the sensor for the agent to source. Check `assemblyMatch.ref`, `reused`, `remaining` and `positionsOnly`. Review the actual parts and finish the design with `update_design`. The match describes coverage of the request. Always check physical fit.
+
+If you know the models, supply the complete `parts` list with one entry per instance. Only those items are placed. IDs take priority over descriptive terms. Board, dimensions and optional X spacing such as `47 mm apart` help distinguish layouts. A similar role can suggest a position while keeping the requested model. A partial match leaves extra requested parts to the normal placement and sourcing tools. Explicit coordinates, rotations, actions and depth win. A target board alone starts empty.
+
+Use `search_assemblies` with `query` and optional `board` to compare partial matches. Explicit `assemblies` or `autoMatch:false` bypass automatic selection. Existing designs retain their layout on edits. Goal text stays out of design links and publications.
+
 [Open the battery and speaker](https://no3d.app/enclosures/#no3d=1&board=hud&depth=26&back=solid&assembly=crowpanel-audio@1) · [Open the STEP holder and speaker](https://no3d.app/enclosures/#no3d=1&board=hud&depth=26&back=solid&assembly=holder-speaker@1)
 
 ```json

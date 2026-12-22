@@ -170,6 +170,10 @@ The drawer fits 8 × 5 cells on a 42 mm grid. Select the 3 × 3 bin at the front
 
 ## Reuse an assembly
 
+> Build me a CrowPanel enclosure with a battery, a speaker and a temperature sensor.
+
+Your agent can pass the accessory names as `goal` to `create_enclosure`. NO3D finds the closest layout, uses the matching parts and wiring, and tells the agent what still needs sourcing. For specific models, pass the full list of `parts`. Explicit placements take priority. [How automatic matching works](docs/tools.md#reuse-an-assembly)
+
 [Battery and wired speaker](https://no3d.app/enclosures/#no3d=1&board=hud&depth=26&back=solid&assembly=crowpanel-audio@1) · [STEP holder and oval speaker](https://no3d.app/enclosures/#no3d=1&board=hud&depth=26&back=solid&assembly=holder-speaker@1) · [Assembly reference](docs/tools.md#reuse-an-assembly)
 
 > Start with the CrowPanel audio assembly. Move the speaker 4 mm to the left, keep the original wiring, and give me the new assembly link for my next enclosure.

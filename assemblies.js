@@ -1,4 +1,5 @@
-import {sharedIndex, sharedRecord, layoutID} from './sharing.js'
+import {candidates, candidate, searchRows} from './matching.js'
+import {sharedRecord, layoutID} from './sharing.js'
 import catalog from './assemblies/catalog.json' with { type:'json' }
 import { assembly, asParameters, savedAssembly, trimReferences } from './assembly.js'
 import { design, readDesign } from './recipe.js'
@@ -8,18 +9,11 @@ export function describe(record) {
   return {id,revision,name,board,parts:parts.length,wires:layout?.wires?.length??0,
     components:parts.map(p=>p.component?.id??p.kind)}
 }
-export function searchAssemblies(query=''){
-  const words=query.toLowerCase().split(/\s+/)
-  return catalog.map(record=>({...describe(record),ref:record.id+'@'+record.revision}))
-    .filter(item=>words.every(w=>[item.id,item.name,item.board,...item.components].join(' ').toLowerCase().includes(w)))
+export function searchAssemblies(query='',board){
+  return searchRows(catalog.map(c=>candidate(c)),query,board)
 }
-export async function discover(query=''){
-  const rows=await sharedIndex()
-  const words=query.toLowerCase().split(/\s+/)
-  const items=rows.filter(r=>words.every(w=>[r.id,...r.parts.map(p=>p.id)].join(' ').includes(w))).map(r=>({
-    id:r.id,revision:1,ref:r.id+'@1',name:r.parts.map(p=>p.id).join(' + ').slice(0,128),components:r.parts.map(p=>p.id),
-    parts:r.parts.length,wires:r.wires.length,placement:'Relative to the group centre at [0,0,-13] mm. Supply an offset to position it.'}))
-  return [...searchAssemblies(query),...items]
+export async function discover(query='',board){
+  return searchRows(await candidates(),query,board)
 }
 export function fromURL(ref){
   const target=new URL(ref)

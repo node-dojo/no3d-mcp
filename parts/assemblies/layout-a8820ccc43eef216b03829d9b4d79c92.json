@@ -1,0 +1,46 @@
+{
+  "parts": [
+    {
+      "id": "kicad-batteryholder-keystone-1058-1x2032",
+      "revision": 1,
+      "at": [
+        -25.5,
+        -6,
+        1
+      ],
+      "rot": [
+        180,
+        0,
+        0
+      ],
+      "actions": [
+        "clear",
+        "capture"
+      ]
+    },
+    {
+      "id": "adafruit-3923",
+      "revision": 2,
+      "at": [
+        25.5,
+        6,
+        -1
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "actions": [
+        "clear",
+        "open",
+        "capture"
+      ]
+    }
+  ],
+  "wires": [],
+  "id": "layout-a8820ccc43eef216b03829d9b4d79c92",
+  "kind": "assembly",
+  "revision": 1,
+  "source": "https://github.com/node-dojo/no3d-mcp/tree/main/parts/assemblies"
+}

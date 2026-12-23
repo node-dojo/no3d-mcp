@@ -11,5 +11,6 @@ export const boards = [
   {"id":"custom","name":"Custom PCB","pcbMm":[65,45,1.6]},
   {"id":"es3c28p","name":"LCDWiki 2.8″ Touch","pcbMm":[50,86,1.6]},
   {"id":"es3n28p","name":"LCDWiki 2.8″ Non-touch","pcbMm":[50,86,1.6]},
+  {"id":"es3c35p","name":"LCDWiki 3.5″ Touch","pcbMm":[54.5,101.5,1.6]},
   {"id":"hud","name":"HUD · CrowPanel 5″","pcbMm":[132,80.3,1.6]},
 ]

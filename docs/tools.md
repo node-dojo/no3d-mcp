@@ -19,8 +19,10 @@ Use `boards[]` for stock presets or `indexed[]` for boards measured on demand fr
 | Raspberry Pi | `pi4` (4 B), `zero` (Zero 2 W) |
 | ESP32 | `esp32` (DevKitC V4), `s3` (ESP32-S3 DevKitC-1) |
 | Arduino | `uno` (Uno R3), `nano` (Nano) |
-| Displays | `t18`, `t20`, `t28`, `es3c28p` (touch), `es3n28p` (non-touch), `hud` (CrowPanel 5″) |
+| Displays | `t18`, `t20`, `t28`, `es3c28p` (2.8″ touch), `es3n28p` (2.8″ non-touch), `es3c35p` (3.5″ touch), `hud` (CrowPanel 5″) |
 | Rectangular example | `custom` |
+
+For the LCDWiki ES3C35P, pass `{"board":"es3c35p"}` to `create_enclosure`. The primary PCB is 54.5 × 101.5 × 1.6 mm in portrait orientation, with USB-C on the bottom edge. Check the [LCDWiki outline drawing](https://www.lcdwiki.com/res/ES3C35P/3.5inch_ESP32-S3_touch_Size.pdf) and allow room for the plug.
 
 ### Look up other hardware
 

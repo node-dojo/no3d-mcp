@@ -58,7 +58,7 @@ export async function enclosure(input, resolver, previous={}, replacement) {
   delete layout.parts
   if(layout.seq)layout.seq=next
   if(layout.wires?.length){
-    const count=params.board==='hud'||['es3c28p','es3n28p'].includes(params.board)?3:2
+    const count=['hud','es3c28p','es3n28p','es3c35p'].includes(params.board)?3:2
     for(const w of layout.wires){
       if([w.from,w.to].some(x=>x.startsWith('base.')&&Number(x.split('.')[1])>=count))
         warnings.push(w.id+' needs a matching port. The editor will omit the disconnected wire.')

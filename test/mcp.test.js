@@ -17,7 +17,15 @@ async function verify(transport) {
       assert.ok(!data.isError, data.content[0].text)
       return data.structuredContent
     }
-    assert.ok((await call('list_boards')).boards.some(b => b.id === 'hud'))
+    const {boards} = await call('list_boards')
+    assert.ok(boards.some(b => b.id === 'hud'))
+    const board = 'es3c35p'
+    assert.deepEqual(boards.find(b => b.id === board)?.pcbMm, [54.5,101.5,1.6])
+    const lcd = await call('create_enclosure', {board})
+    assert.deepEqual(lcd.warnings, [])
+    assert.deepEqual(readDesign('enclosures', new URL(lcd.url).hash).settings, {board})
+    const bezel = await call('update_design', {url:lcd.url, changes:{front:'bezel'}})
+    assert.deepEqual((await call('inspect_design', {url:bezel.url})).parameters, {board,front:'bezel'})
     assert.equal((await call('search_components',{query:'din-912-m3x8'})).items[0].spec.pitchMm, 0.5)
     assert.equal((await call('search_components',{query:'adafruit-3923'})).items[0].revision >= 2, true)
     const input = {board:'hud', placement:'desk', stand:false, back:'lattice', seed:44}

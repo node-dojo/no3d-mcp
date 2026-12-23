@@ -62,7 +62,7 @@ Search by keywords, part number or category. `query` is required. Each page has 
 | --- | --- | --- |
 | `board` **required** | Preset ID | Select the PCB and starting geometry |
 | `back` | `lattice`, `solid` | Rear structure |
-| `front` | `bare`, `bezel`, `lattice` | Front cover |
+| `front` | `bare`, `bezel`, `lattice`, `lid` | Front cover |
 | `placement` | `desk`, `free`, `wall`, `floor` | Support or mounting position |
 | `stand` | `true`, `false` | Stand for desk or free placement |
 | `lean` | 0–36° | Stand tilt |
@@ -71,8 +71,10 @@ Search by keywords, part number or category. `query` is required. Each page has 
 | `wall` | 1.6–4.5 | Solid wall thickness |
 | `ribRadius` | 1–5.8 | Lattice rib radius |
 | `cornerRadius` | 1–12 | Corner radius |
-| `pcbWidth`, `pcbDepth` | 54–74, 36–52 | PCB size for `custom` only |
+| `pcbWidth`, `pcbDepth` | 54–135, 36–135 | PCB size for `custom` only |
 | `seed` | Integer 1–999 | Pattern variation |
+
+A board alone creates an empty assembly. Mix catalog IDs and editable parts in `parts`. Each entry can specify a `component` ID or a `kind` of `cell`, `speaker`, `module` or `box`. Supply `size` as [width, depth, height] in mm to model a measured part. Repeat entries for multiple instances. Set `at` and `rot` to place them explicitly. Check the fit before printing.
 
 A custom PCB starts with example connector and mounting geometry. Check the port positions, fasteners and keep-outs in the editor. If someone gives an exact **outside size**, confirm the assembled dimensions separately before promising a fit.
 

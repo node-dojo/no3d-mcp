@@ -28,6 +28,22 @@ async function verify(transport) {
     assert.deepEqual((await call('inspect_design', {url:bezel.url})).parameters, {board,front:'bezel'})
     assert.equal((await call('search_components',{query:'din-912-m3x8'})).items[0].spec.pitchMm, 0.5)
     assert.equal((await call('search_components',{query:'adafruit-3923'})).items[0].revision >= 2, true)
+    const custom={board:'custom',pcbWidth:135,pcbDepth:101.5,front:'lid',depth:27}
+    const parts=[{kind:'module'}, {kind:'speaker',at:[29,0,-12]}, {size:[11,8,4]},
+      {kind:'module'}, {component:'din-912-m3x8',at:[56,31,-12]}]
+    const mix=await call('create_enclosure',{...custom,parts,share:false})
+    assert.equal(mix.assemblyMatch,undefined)
+    assert.deepEqual(mix.parameters.parts.map(p=>p.kind??p.component.id),['module','speaker','box','module','din-912-m3x8'])
+    assert.equal(new Set(mix.parameters.parts.map(p=>p.instance)).size,5)
+    assert.deepEqual(mix.parameters.parts[1].at,parts[1].at)
+    assert.deepEqual(mix.parameters.parts[2].size,parts[2].size)
+    assert.deepEqual((await call('inspect_design',{url:mix.url})).parameters,mix.parameters)
+    const changed=await call('update_design',{url:mix.url,changes:{parts:[{instance:'p1',remove:true},{instance:'p4',size:[18,9,4]}],share:false}})
+    assert.deepEqual(changed.parameters.parts.map(p=>p.instance),['p2','p3','p4','p5'])
+    assert.deepEqual(changed.parameters.parts[2].size,[18,9,4])
+    assert.equal(changed.parameters.pcbDepth,101.5)
+    assert.equal(changed.parameters.pcbWidth,135)
+    assert.equal(changed.parameters.front,'lid')
     const input = {board:'hud', placement:'desk', stand:false, back:'lattice', seed:44}
     const {url} = await call('create_enclosure', input)
     const {settings} = readDesign('enclosures', new URL(url).hash)

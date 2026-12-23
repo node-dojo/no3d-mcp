@@ -50,7 +50,17 @@ const location = {at:point.describe('Centre XYZ in mm relative to PCB underside.
   rot:point.describe('XYZ degrees'),actions:z.array(z.enum(['clear','open','capture','pad','reference']))}
 const placement = z.object({instance, ...location})
 export const placed = placement.extend({component:snapshot})
+// Native editor parts can be used alone, repeated or mixed with indexed parts.
+export const nativeParts = {
+  cell: {size:[49,32,6], actions:['clear','pad']},
+  speaker: {size:[28,28,7], actions:['open','capture']},
+  module: {size:[26,18,5], actions:['clear']},
+  box: {size:[28,22,9], actions:['clear']},
+}
+export const nativeKind = z.enum(Object.keys(nativeParts))
 export const edit = placement.partial().extend({
+  kind:nativeKind.optional().describe('Editable native part. Use box for a measured component.'),
+  size:xyz.optional().describe('Native part dimensions XYZ in mm. A size alone creates a custom block.'),
   component:slug.optional().describe('Part ID, such as din-912-m3x10 or adafruit-3923.'),
   revision:revision.optional(), remove:z.boolean().optional(),
   step:step.optional().describe('Public STEP/STP file or ZIP. Set member for a multi-model archive.'),

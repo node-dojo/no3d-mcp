@@ -1,7 +1,7 @@
 // Portable assemblies contain geometry references and editable constraints.
 // The private Studio also uses insertAssembly with full native mesh snapshots.
 import { z } from 'zod'
-import { slug, revision, placed, snapshot, boardProfile } from './component-schema.js'
+import { slug, revision, placed, snapshot, boardProfile, nativeKind } from './component-schema.js'
 
 const point=z.array(z.number()).length(3)
 const partID=placed.shape.instance
@@ -31,7 +31,7 @@ export const layout=z.object({
   ribs:flag,shellRibs:flag,shellBlend:flag,shellStudy:label.optional(),vineStudy:label.optional()
 })
 export const item=placed.extend({
-  component:snapshot.optional(),kind:z.enum(['cell','speaker','module','box']).optional(),
+  component:snapshot.optional(),kind:nativeKind.optional(),
   size:point.optional(),zones:zone.array().optional(),autoPlace:flag,...flags
 }).refine(v=>!!v.component||!!(v.kind&&v.size),'Expected a component or sized native part.')
 export const assembly=identity.extend({

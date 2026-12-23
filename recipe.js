@@ -10,7 +10,7 @@ export const fields = {
   enclosures: {
     board: { choices: [...boards.map(b => b.id), ...indexedBoards], help: 'Choose a preset or indexed CAD board from list_boards.' },
     back: { choices: ['lattice', 'solid'] },
-    front: { choices: ['bare', 'bezel', 'lattice'] },
+    front: { choices: ['bare', 'bezel', 'lattice', 'lid'] },
     placement: { choices: ['desk', 'free', 'wall', 'floor'] },
     stand: { boolean: true, help: 'Applies to desk and free placements.' },
     lean: { range: [0, 36], help: 'Stand tilt in degrees.' },
@@ -19,8 +19,8 @@ export const fields = {
     wall: { key: 'skin', range: [1.6, 4.5], help: 'Solid wall thickness.' },
     ribRadius: { key: 'rib', range: [1, 5.8], help: 'Lattice rib radius.' },
     depth: { key: 'z', range: [8, 39], help: 'PCB underside height. This is not total case depth.' },
-    pcbWidth: { key: 'w', range: [54, 74], help: 'Width of custom PCB only.' },
-    pcbDepth: { key: 'd', range: [36, 52], help: 'Depth of custom PCB only.' },
+    pcbWidth: { key: 'w', range: [54, 135], help: 'Width of custom PCB only.' },
+    pcbDepth: { key: 'd', range: [36, 135], help: 'Depth of custom PCB only.' },
     seed: { range: [1, 999], integer: true },
   },
   bins: {
